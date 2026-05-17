@@ -1,0 +1,13 @@
+# Target labels
+ proj_external
+# Source files and their labels
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/proj_external
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/proj_external.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/proj_external-complete.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/proj_external-prefix/src/proj_external-stamp/proj_external-build.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/proj_external-prefix/src/proj_external-stamp/proj_external-configure.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/proj_external-prefix/src/proj_external-stamp/proj_external-download.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/proj_external-prefix/src/proj_external-stamp/proj_external-install.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/proj_external-prefix/src/proj_external-stamp/proj_external-mkdir.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/proj_external-prefix/src/proj_external-stamp/proj_external-patch.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/proj_external-prefix/src/proj_external-stamp/proj_external-update.rule

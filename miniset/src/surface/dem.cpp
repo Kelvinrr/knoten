@@ -2,6 +2,12 @@
 #include <cmath>
 #include <stdexcept>
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+// Forward declare GDAL/PROJ configuration function from bindings
+extern "C" void configure_gdal_proj();
+#endif
+
 namespace surface {
 
 EllipsoidDEM::EllipsoidDEM(double semi_major, double semi_minor)
@@ -41,19 +47,111 @@ double EllipsoidDEM::getRadius(double lat_rad, double lon_rad) const {
 }
 
 #ifdef MINISET_HAS_GDAL
-GdalDEM::GdalDEM(const std::string& dem_file, double semi_major, double semi_minor, DEMType dem_type)
-    : EllipsoidDEM(semi_major, semi_minor), dataset_(nullptr), dem_type_(dem_type), no_data_value_(0.0) {
+GdalDEM::GdalDEM(const std::string& dem_file, DEMType dem_type)
+    : EllipsoidDEM(6378137.0, 6356752.314245),  // Temporary - will be overwritten
+      dataset_(nullptr), dem_type_(dem_type), no_data_value_(0.0) {
 
+#ifdef __EMSCRIPTEN__
+    // Configure GDAL/PROJ after embedded files are loaded (lazy initialization)
+    configure_gdal_proj();
+
+    // Enable GDAL error logging
+    CPLSetConfigOption("CPL_DEBUG", "ON");
+    EM_ASM({ console.log('Opening GDAL file: ' + UTF8ToString($0)); }, dem_file.c_str());
+#else
     GDALAllRegister();
+#endif
+
     dataset_ = (GDALDataset*)GDALOpen(dem_file.c_str(), GA_ReadOnly);
 
     if (!dataset_) {
+#ifdef __EMSCRIPTEN__
+        const char* err = CPLGetLastErrorMsg();
+        EM_ASM({ console.error('GDALOpen failed: ' + UTF8ToString($0)); }, err);
+#endif
         throw std::runtime_error("Failed to open DEM file: " + dem_file);
     }
 
+    // Extract ellipsoid parameters from spatial reference
+#ifdef __EMSCRIPTEN__
+    EM_ASM({ console.log('About to call GetSpatialRef...'); });
+
+    // Install error handler to catch GDAL errors
+    CPLPushErrorHandler(CPLQuietErrorHandler);
+
+    // Try GetSpatialRef with error checking
+    const OGRSpatialReference* srs = nullptr;
+    try {
+        srs = dataset_->GetSpatialRef();
+        EM_ASM({ console.log('GetSpatialRef returned pointer: ' + $0); }, (void*)srs);
+
+        if (srs) {
+            EM_ASM({ console.log('SRS is not null, getting ellipsoid...'); });
+
+            OGRErr err;
+            double semi_major = srs->GetSemiMajor(&err);
+            EM_ASM({ console.log('GetSemiMajor: value=' + $0 + ', err=' + $1); }, semi_major, (int)err);
+
+            if (err == OGRERR_NONE && semi_major > 0) {
+                a_ = semi_major;
+                b_ = semi_major;
+                EM_ASM({ console.log('Set semi-major to: ' + $0); }, semi_major);
+            }
+
+            double semi_minor = srs->GetSemiMinor(&err);
+            EM_ASM({ console.log('GetSemiMinor: value=' + $0 + ', err=' + $1); }, semi_minor, (int)err);
+
+            if (err == OGRERR_NONE && semi_minor > 0) {
+                c_ = semi_minor;
+                EM_ASM({ console.log('Set semi-minor to: ' + $0); }, semi_minor);
+            }
+        } else {
+            EM_ASM({ console.warn('GetSpatialRef returned null, using default ellipsoid'); });
+        }
+    } catch (...) {
+        EM_ASM({ console.error('Exception caught in GetSpatialRef block'); });
+    }
+
+    CPLPopErrorHandler();
+
+    // Check for any CPL errors
+    if (CPLGetLastErrorType() != CE_None) {
+        const char* err_msg = CPLGetLastErrorMsg();
+        EM_ASM({ console.error('CPL Error: ' + UTF8ToString($0)); }, err_msg);
+        CPLErrorReset();
+    }
+
+    EM_ASM({ console.log('Spatial reference extraction complete'); });
+#else
+    // Native builds
+    const OGRSpatialReference* srs = dataset_->GetSpatialRef();
+    if (srs) {
+        OGRErr err;
+        double semi_major = srs->GetSemiMajor(&err);
+        if (err == OGRERR_NONE) {
+            a_ = semi_major;
+            b_ = semi_major;
+        }
+
+        double semi_minor = srs->GetSemiMinor(&err);
+        if (err == OGRERR_NONE) {
+            c_ = semi_minor;
+        }
+    }
+#endif
+
     // Get geotransform
-    if (dataset_->GetGeoTransform(geotransform_) != CE_None) {
-        throw std::runtime_error("Failed to get geotransform from DEM");
+    CPLErr geoerr = dataset_->GetGeoTransform(geotransform_);
+    if (geoerr != CE_None) {
+        std::string error_msg = "Failed to get geotransform from DEM: " + dem_file;
+        if (geoerr == CE_Failure) {
+            error_msg += " (CE_Failure - file may not have georeference info)";
+        } else if (geoerr == CE_Fatal) {
+            error_msg += " (CE_Fatal)";
+        }
+        GDALClose(dataset_);
+        dataset_ = nullptr;
+        throw std::runtime_error(error_msg);
     }
 
     // Get no-data value
@@ -65,6 +163,54 @@ GdalDEM::GdalDEM(const std::string& dem_file, double semi_major, double semi_min
             no_data_value_ = -9999.0;  // Default
         }
     }
+}
+
+double GdalDEM::extractSemiMajor(const std::string& dem_file) {
+    // This method is no longer used but kept for API compatibility
+    GDALAllRegister();
+    GDALDataset* temp_ds = (GDALDataset*)GDALOpen(dem_file.c_str(), GA_ReadOnly);
+
+    if (!temp_ds) {
+        return 6378137.0;  // Return default instead of throwing
+    }
+
+    const OGRSpatialReference* srs = temp_ds->GetSpatialRef();
+    double semi_major = 6378137.0;  // Default to WGS84
+
+    if (srs) {
+        OGRErr err;
+        semi_major = srs->GetSemiMajor(&err);
+        if (err != OGRERR_NONE) {
+            semi_major = 6378137.0;  // Fallback to WGS84
+        }
+    }
+
+    GDALClose(temp_ds);
+    return semi_major;
+}
+
+double GdalDEM::extractSemiMinor(const std::string& dem_file) {
+    // This method is no longer used but kept for API compatibility
+    GDALAllRegister();
+    GDALDataset* temp_ds = (GDALDataset*)GDALOpen(dem_file.c_str(), GA_ReadOnly);
+
+    if (!temp_ds) {
+        return 6356752.314245;  // Return default instead of throwing
+    }
+
+    const OGRSpatialReference* srs = temp_ds->GetSpatialRef();
+    double semi_minor = 6356752.314245;  // Default to WGS84
+
+    if (srs) {
+        OGRErr err;
+        semi_minor = srs->GetSemiMinor(&err);
+        if (err != OGRERR_NONE) {
+            semi_minor = 6356752.314245;  // Fallback to WGS84
+        }
+    }
+
+    GDALClose(temp_ds);
+    return semi_minor;
 }
 
 GdalDEM::~GdalDEM() {

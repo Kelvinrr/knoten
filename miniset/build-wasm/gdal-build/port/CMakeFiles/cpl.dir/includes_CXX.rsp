@@ -1,0 +1,1 @@
+-I/Users/krodriguez/repos/knoten/miniset/external/gdal/port -I"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/port" -I/Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson -I/Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/zlib/contrib/infback9

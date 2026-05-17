@@ -1,0 +1,29 @@
+frmts/gif/giflib/CMakeFiles/giflib.dir/gif_hash.c.o: \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gif/giflib/gif_hash.c \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/alltypes.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/alloca.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdio.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stddef.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stddef.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_header_macro.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_ptrdiff_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_size_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_wchar_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_null.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_offsetof.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdint.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdint.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stdint.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/string.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/string.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/strings.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gif/giflib/gif_lib.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gif/giflib/gdal_giflib_symbol_rename.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gif/giflib/gif_hash.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/inttypes.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/inttypes.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gif/giflib/gif_lib_private.h

@@ -1,4 +1,5 @@
 #include "csm/campt.hpp"
+#include "csm/campt_compute.hpp"
 
 #ifdef MINISET_HAS_CSMAPI
 #include "surface/ellipsoid.hpp"
@@ -46,101 +47,48 @@ CamptInfo campt(const ::csm::RasterGM* sensor,
     info.planetographic_lat = std::atan(std::tan(info.planetocentric_lat) / ((1.0 - f) * (1.0 - f)));
     info.height = height;
 
-    // Compute photometric angles
     // Surface normal
     Vec3 normal = ellipsoid::getSurfaceNormal(ellipsoid, info.ground_point);
 
-    // Vector from ground to sensor
-    Vec3 to_sensor = {
-        info.sensor_position.x - info.ground_point.x,
-        info.sensor_position.y - info.ground_point.y,
-        info.sensor_position.z - info.ground_point.z
-    };
-
-    // Emission angle (observer angle)
-    double cos_emission = math::dotProduct(normal, math::unitVector(to_sensor));
-    info.emission_angle = std::acos(std::clamp(cos_emission, -1.0, 1.0)) * 180.0 / M_PI;
-
-    // For phase and incidence, we'd need sun position
-    // Placeholder: assume zenith illumination for now
-    double cos_incidence = normal.z / math::magnitude(normal);
-    info.incidence_angle = std::acos(std::clamp(cos_incidence, -1.0, 1.0)) * 180.0 / M_PI;
-
-    // Phase angle (simplified - angle between sun and sensor as seen from ground)
-    info.phase_angle = std::abs(info.emission_angle - info.incidence_angle);
+    // Compute photometric angles
+    PhotometricAngles phot = computePhotometricAngles(sensor, ground_csm, normal, info.sensor_position);
+    info.phase_angle = phot.phase_angle;
+    info.emission_angle = phot.emission_angle;
+    info.incidence_angle = phot.incidence_angle;
 
     // Compute resolution
-    // Use finite difference: move 1 pixel and measure ground distance
-    ::csm::ImageCoord img_plus_sample(line, sample + 1.0);
-    ::csm::ImageCoord img_plus_line(line + 1.0, sample);
-
-    ::csm::EcefCoord ground_plus_sample = sensor->imageToGround(img_plus_sample, height);
-    ::csm::EcefCoord ground_plus_line = sensor->imageToGround(img_plus_line, height);
-
-    Vec3 gp_sample(ground_plus_sample.x, ground_plus_sample.y, ground_plus_sample.z);
-    Vec3 gp_line(ground_plus_line.x, ground_plus_line.y, ground_plus_line.z);
-
-    info.sample_resolution = math::distance(info.ground_point, gp_sample);
-    info.line_resolution = math::distance(info.ground_point, gp_line);
-    info.pixel_resolution = (info.sample_resolution + info.line_resolution) / 2.0;
+    Resolution res = computeResolution(sensor, line, sample, height, info.emission_angle);
+    info.sample_resolution = res.sample_resolution;
+    info.line_resolution = res.line_resolution;
+    info.pixel_resolution = res.pixel_resolution;
+    info.oblique_resolution = res.oblique_resolution;
 
     // Compute distances
     info.slant_distance = math::distance(info.sensor_position, info.ground_point);
     info.target_center_distance = math::magnitude(info.sensor_position);
     info.local_radius = math::magnitude(info.ground_point);
 
-    // Sub-spacecraft point (nadir point)
-    Vec3 nadir = ellipsoid::intersectSurface(ellipsoid, info.sensor_position,
-                                              math::scaleVector(info.sensor_position, -1.0));
-    LatLon sub_sc = utils::ecefToLatLon(nadir, ellipsoid.a, ellipsoid.c);
-    info.sub_spacecraft_lat = sub_sc.lat;
-    info.sub_spacecraft_lon = sub_sc.lon;
-    if (info.sub_spacecraft_lon < 0) info.sub_spacecraft_lon += 2.0 * M_PI;
+    // Compute spacecraft geometry
+    SpacecraftGeometry sc_geom = computeSpacecraftGeometry(
+        info.sensor_position, info.ground_point, info.look_direction, normal, ellipsoid);
+    info.sub_spacecraft_lat = sc_geom.sub_spacecraft_lat;
+    info.sub_spacecraft_lon = sc_geom.sub_spacecraft_lon;
+    info.spacecraft_altitude = sc_geom.spacecraft_altitude;
+    info.off_nadir_angle = sc_geom.off_nadir_angle;
+    info.spacecraft_azimuth = sc_geom.spacecraft_azimuth;
+    info.sub_spacecraft_ground_azimuth = sc_geom.sub_spacecraft_ground_azimuth;
+    info.north_azimuth = sc_geom.spacecraft_azimuth;
 
-    // Spacecraft altitude
-    info.spacecraft_altitude = math::distance(info.sensor_position, nadir);
-
-    // Off-nadir angle
-    Vec3 nadir_vec = math::unitVector(math::scaleVector(info.sensor_position, -1.0));
-    double cos_off_nadir = math::dotProduct(info.look_direction, nadir_vec);
-    info.off_nadir_angle = std::acos(std::clamp(cos_off_nadir, -1.0, 1.0)) * 180.0 / M_PI;
-
-    // North azimuth (azimuth of local north direction)
-    Vec3 north_pole = {0, 0, 1};
-    Vec3 east_dir = math::crossProduct(north_pole, normal);
-    east_dir = math::unitVector(east_dir);
-    Vec3 north_dir = math::crossProduct(normal, east_dir);
-    north_dir = math::unitVector(north_dir);
-
-    Vec3 ground_to_sensor_horiz = {
-        to_sensor.x - math::dotProduct(to_sensor, normal) * normal.x,
-        to_sensor.y - math::dotProduct(to_sensor, normal) * normal.y,
-        to_sensor.z - math::dotProduct(to_sensor, normal) * normal.z
-    };
-    ground_to_sensor_horiz = math::unitVector(ground_to_sensor_horiz);
-
-    double cos_north = math::dotProduct(ground_to_sensor_horiz, north_dir);
-    double sin_north = math::dotProduct(ground_to_sensor_horiz, east_dir);
-    info.north_azimuth = std::atan2(sin_north, cos_north) * 180.0 / M_PI;
-    if (info.north_azimuth < 0) info.north_azimuth += 360.0;
-
-    // Spacecraft azimuth and ground azimuth
-    info.spacecraft_azimuth = info.north_azimuth;
-    info.sub_spacecraft_ground_azimuth = info.spacecraft_azimuth;
-
-    // Oblique resolution (slant resolution perpendicular to look direction)
-    info.oblique_resolution = info.pixel_resolution / std::cos(info.emission_angle * M_PI / 180.0);
-
-    // Sun information - try to get from CSM if available
-    // For now, set defaults (would need SPICE or additional ISD data)
-    info.sun_position = {0, 0, 0};
-    info.sub_solar_lat = 0;
-    info.sub_solar_lon = 0;
-    info.solar_distance = 0;
-    info.sub_solar_azimuth = 0;
-    info.sub_solar_ground_azimuth = 0;
-    info.solar_longitude = 0;
-    info.local_solar_time = 0;
+    // Compute sun geometry
+    SunGeometry sun_geom = computeSunGeometry(sensor, ground_csm, normal, ellipsoid);
+    info.sun_position = sun_geom.sun_position;
+    info.sub_solar_lat = sun_geom.sub_solar_lat;
+    info.sub_solar_lon = sun_geom.sub_solar_lon;
+    info.solar_distance = sun_geom.solar_distance;
+    info.sub_solar_azimuth = sun_geom.sub_solar_azimuth;
+    info.sub_solar_ground_azimuth = sun_geom.sub_solar_ground_azimuth;
+    info.solar_longitude = 0;  // Requires orbital mechanics
+    info.local_solar_time = 0;  // Requires orbital mechanics
 
     // Celestial coordinates (RA/Dec) - would need J2000 transformation
     info.right_ascension = 0;

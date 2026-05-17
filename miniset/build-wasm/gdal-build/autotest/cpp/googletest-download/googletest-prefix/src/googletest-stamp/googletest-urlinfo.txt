@@ -1,0 +1,12 @@
+# This is a generated file and its contents are an internal implementation detail.
+# The download step will be re-executed if anything in this file changes.
+# No other meaning or use of this file is supported.
+
+method=url
+command=/Users/krodriguez/miniforge3/envs/miniset/bin/cmake;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-download/googletest-prefix/src/googletest-stamp/download-googletest.cmake;COMMAND;/Users/krodriguez/miniforge3/envs/miniset/bin/cmake;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-download/googletest-prefix/src/googletest-stamp/verify-googletest.cmake;COMMAND;/Users/krodriguez/miniforge3/envs/miniset/bin/cmake;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-download/googletest-prefix/src/googletest-stamp/extract-googletest.cmake
+source_dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-src
+work_dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp
+url(s)=https://github.com/google/googletest/archive/release-1.12.1.zip
+hash=SHA1=973e464e8936d4b79bb24f27b058aaef4150b06e
+      no_extract=
+

@@ -1,0 +1,1 @@
+/Users/krodriguez/miniforge3/envs/miniset/bin/python3.14

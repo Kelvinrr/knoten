@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/tests/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/examples/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

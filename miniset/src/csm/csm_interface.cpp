@@ -2,7 +2,11 @@
 #include <stdexcept>
 #include <fstream>
 #include <sstream>
+
+#ifndef __EMSCRIPTEN__
 #include <dlfcn.h>
+#endif
+
 #include <cstdlib>
 
 #ifdef MINISET_HAS_CSMAPI
@@ -48,8 +52,22 @@ SensorState getSensorState(const ::csm::RasterGM* sensor, double line, double sa
     return state;
 }
 
-::csm::RasterGM* createCsmFromISD(const std::string& isd_file) {
-    // Load USGSCSM plugin library if not already loaded
+::csm::RasterGM* createCsmFromISD(const std::string& isd_file_or_json) {
+#ifdef __EMSCRIPTEN__
+    // WASM: Plugin is statically linked, already registered via Embind
+    // Accept JSON string and write to virtual filesystem
+    std::string temp_file = "/tmp/model.json";
+    std::ofstream ofs(temp_file);
+    if (!ofs.is_open()) {
+        throw std::runtime_error("Failed to create temporary ISD file in virtual filesystem");
+    }
+    ofs << isd_file_or_json;
+    ofs.close();
+
+    // Create ISD from temporary file
+    ::csm::Isd isd(temp_file);
+#else
+    // Native: Load USGSCSM plugin library dynamically if not already loaded
     static void* plugin_handle = nullptr;
     if (!plugin_handle) {
         // Build plugin path from CONDA_PREFIX environment variable
@@ -96,7 +114,8 @@ SensorState getSensorState(const ::csm::RasterGM* sensor, double line, double sa
 
     // USGSCSM reads the JSON file directly when filename is set
     // The ISD object just needs the filename, and the plugin handles parsing
-    ::csm::Isd isd(isd_file);
+    ::csm::Isd isd(isd_file_or_json);
+#endif
 
     // Find the USGS CSM plugin
     const ::csm::Plugin* plugin = ::csm::Plugin::findPlugin("UsgsAstroPluginCSM");
@@ -151,6 +170,62 @@ SensorState getSensorState(const ::csm::RasterGM* sensor, double line, double sa
     for (const auto& warning : warnings) {
         // Could log these, but for now just ignore
         (void)warning;
+    }
+
+    return raster_model;
+}
+
+::csm::RasterGM* createCsmFromStateString(const std::string& state_string) {
+#ifdef __EMSCRIPTEN__
+    // WASM: Plugin is statically linked, already registered
+    const ::csm::Plugin* plugin = ::csm::Plugin::findPlugin("UsgsAstroPluginCSM");
+#else
+    // Native: Ensure plugin is loaded
+    static void* plugin_handle = nullptr;
+    if (!plugin_handle) {
+        const char* conda_prefix = std::getenv("CONDA_PREFIX");
+        std::string plugin_path;
+
+        if (conda_prefix) {
+#ifdef __APPLE__
+            plugin_path = std::string(conda_prefix) + "/lib/csmplugins/libusgscsm.dylib";
+#else
+            plugin_path = std::string(conda_prefix) + "/lib/csmplugins/libusgscsm.so";
+#endif
+            plugin_handle = dlopen(plugin_path.c_str(), RTLD_LAZY | RTLD_GLOBAL);
+        }
+
+        if (!plugin_handle) {
+            throw std::runtime_error("Failed to load USGSCSM plugin library");
+        }
+    }
+
+    const ::csm::Plugin* plugin = ::csm::Plugin::findPlugin("UsgsAstroPluginCSM");
+#endif
+
+    if (!plugin) {
+        throw std::runtime_error("Could not find UsgsAstroPluginCSM plugin");
+    }
+
+    // Construct model from state string
+    ::csm::WarningList warnings;
+    ::csm::Model* model = nullptr;
+
+    try {
+        model = plugin->constructModelFromState(state_string, &warnings);
+    } catch (const ::csm::Error& e) {
+        throw std::runtime_error(std::string("Failed to construct model from state: ") + e.getMessage());
+    }
+
+    if (!model) {
+        throw std::runtime_error("Failed to construct model from state string");
+    }
+
+    // Cast to RasterGM
+    ::csm::RasterGM* raster_model = dynamic_cast<::csm::RasterGM*>(model);
+    if (!raster_model) {
+        delete model;
+        throw std::runtime_error("Model is not a RasterGM");
     }
 
     return raster_model;

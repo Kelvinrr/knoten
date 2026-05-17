@@ -1,0 +1,1 @@
+ /Users/krodriguez/repos/usgscsm/wasm/csm/libcsmapi.a -Wl,--whole-archive /Users/krodriguez/repos/usgscsm/wasm/libusgscsm.a -Wl,--no-whole-archive -Wl,--whole-archive "wasm-deps/gdal/lib/libgdal.a" -Wl,--no-whole-archive "wasm-deps/proj/lib/libproj.a" -lsqlite3 

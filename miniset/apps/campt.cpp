@@ -1,40 +1,10 @@
 #include "csm/campt.hpp"
 #include "csm/csm_interface.hpp"
 #include "utils/coordinate_transforms.hpp"
+#include "../external/argparse.hpp"
 #include <iostream>
 #include <iomanip>
-#include <fstream>
-#include <sstream>
-#include <cstdlib>
-#include <string>
 #include <cmath>
-
-void print_usage(const char* prog_name) {
-    std::cerr << "Usage:\n";
-    std::cerr << "  Forward:  " << prog_name << " [--pvl|--json] <isd_file> <sample> <line> [height]\n";
-    std::cerr << "  Reverse:  " << prog_name << " [--pvl|--json] <isd_file> --latlon <lat> <lon> [height]\n";
-    std::cerr << "\n";
-    std::cerr << "Forward mode computes ground point from image coordinates.\n";
-    std::cerr << "Reverse mode computes image coordinates from ground lat/lon.\n";
-    std::cerr << "\n";
-    std::cerr << "Options:\n";
-    std::cerr << "  --pvl     - Output in PVL format (ISIS-compatible)\n";
-    std::cerr << "  --json    - Output in JSON format\n";
-    std::cerr << "  (default is human-readable text)\n";
-    std::cerr << "\n";
-    std::cerr << "Arguments:\n";
-    std::cerr << "  isd_file  - Path to CSM ISD JSON file\n";
-    std::cerr << "  sample    - Sample (x) coordinate in pixels\n";
-    std::cerr << "  line      - Line (y) coordinate in pixels\n";
-    std::cerr << "  lat       - Latitude in degrees\n";
-    std::cerr << "  lon       - Longitude in degrees\n";
-    std::cerr << "  height    - Optional height above ellipsoid (meters, default: 0)\n";
-    std::cerr << "\n";
-    std::cerr << "Examples:\n";
-    std::cerr << "  " << prog_name << " image.json 512 1024\n";
-    std::cerr << "  " << prog_name << " --pvl image.json 512 1024 1000.0\n";
-    std::cerr << "  " << prog_name << " --json image.json --latlon -28.5 116.8\n";
-}
 
 // Get ellipsoid from CSM sensor model
 Ellipsoid3 get_ellipsoid_from_sensor(const ::csm::RasterGM* sensor) {
@@ -208,54 +178,53 @@ void output_json(const csm::CamptInfo& info, const std::string& filename) {
 }
 
 int main(int argc, char** argv) {
-    // Parse arguments
-    if (argc < 4) {
-        print_usage(argv[0]);
-        return 1;
-    }
+    argparse::ArgumentParser program("campt", "1.0");
 
-    // Check for output format flag
-    int arg_offset = 1;
-    std::string output_format = "text";
-    if (std::string(argv[1]) == "--pvl") {
-        output_format = "pvl";
-        arg_offset = 2;
-    } else if (std::string(argv[1]) == "--json") {
-        output_format = "json";
-        arg_offset = 2;
-    }
+    program.add_description("Compute camera point information from CSM sensor models");
 
-    if (argc < arg_offset + 3) {
-        print_usage(argv[0]);
-        return 1;
-    }
+    program.add_argument("isd_file")
+        .help("Path to CSM ISD JSON file");
 
-    std::string isd_file = argv[arg_offset];
+    program.add_argument("--format", "-f")
+        .default_value(std::string("json"))
+        .choices("json", "pvl", "text")
+        .help("Output format (default: json)");
 
-    // Check for reverse mode (--latlon)
-    bool reverse_mode = false;
-    double lat_deg, lon_deg, height = 0.0;
-    double sample, line;
+    program.add_argument("--latlon", "-l")
+        .default_value(false)
+        .implicit_value(true)
+        .help("Reverse mode: compute image coordinates from lat/lon");
 
-    if (argc >= arg_offset + 4 && std::string(argv[arg_offset + 1]) == "--latlon") {
-        // Reverse mode: lat/lon -> image
-        if (argc < arg_offset + 4) {
-            print_usage(argv[0]);
-            return 1;
-        }
-        reverse_mode = true;
-        lat_deg = std::atof(argv[arg_offset + 2]);
-        lon_deg = std::atof(argv[arg_offset + 3]);
-        height = (argc > arg_offset + 4) ? std::atof(argv[arg_offset + 4]) : 0.0;
-    } else {
-        // Forward mode: image -> lat/lon
-        sample = std::atof(argv[arg_offset + 1]);
-        line = std::atof(argv[arg_offset + 2]);
-        height = (argc > arg_offset + 3) ? std::atof(argv[arg_offset + 3]) : 0.0;
-    }
+    program.add_argument("sample_or_lat")
+        .scan<'g', double>()
+        .help("Sample coordinate (pixels) or Latitude (degrees) if --latlon");
+
+    program.add_argument("line_or_lon")
+        .scan<'g', double>()
+        .help("Line coordinate (pixels) or Longitude (degrees) if --latlon");
+
+    program.add_argument("height")
+        .scan<'g', double>()
+        .default_value(0.0)
+        .nargs(argparse::nargs_pattern::optional)
+        .help("Height above ellipsoid (meters, default: 0)");
 
     try {
-        // Create CSM sensor from ISD
+        program.parse_args(argc, argv);
+    } catch (const std::exception& err) {
+        std::cerr << err.what() << std::endl;
+        std::cerr << program;
+        return 1;
+    }
+
+    std::string isd_file = program.get<std::string>("isd_file");
+    std::string output_format = program.get<std::string>("--format");
+    bool reverse_mode = program.get<bool>("--latlon");
+    double param1 = program.get<double>("sample_or_lat");
+    double param2 = program.get<double>("line_or_lon");
+    double height = program.get<double>("height");
+
+    try {
 #ifdef MINISET_HAS_CSMAPI
         ::csm::RasterGM* sensor = csm::createCsmFromISD(isd_file);
         if (!sensor) {
@@ -263,27 +232,23 @@ int main(int argc, char** argv) {
             return 1;
         }
 
-        // Get ellipsoid from sensor model
         Ellipsoid3 ellipsoid = get_ellipsoid_from_sensor(sensor);
 
-        // For both modes, compute full campt info at the result coordinate
         csm::CamptInfo info;
 
         if (reverse_mode) {
-            // Reverse: lat/lon -> image, then compute campt at that image location
-            double lat_rad = lat_deg * M_PI / 180.0;
-            double lon_rad = lon_deg * M_PI / 180.0;
+            // Reverse: lat/lon -> image
+            double lat_rad = param1 * M_PI / 180.0;
+            double lon_rad = param2 * M_PI / 180.0;
 
             Vec3 ecef_pt = utils::latLonToEcef(lat_rad, lon_rad, height, ellipsoid.a, ellipsoid.c);
             ::csm::EcefCoord ground_pt(ecef_pt.x, ecef_pt.y, ecef_pt.z);
             ::csm::ImageCoord img_coord = sensor->groundToImage(ground_pt);
 
-            // Compute full campt info at the computed image coordinate
             info = csm::campt(sensor, img_coord.samp, img_coord.line, ellipsoid, height);
-
         } else {
             // Forward: image -> lat/lon
-            info = csm::campt(sensor, sample, line, ellipsoid, height);
+            info = csm::campt(sensor, param1, param2, ellipsoid, height);
         }
 
         // Output based on format
@@ -292,64 +257,54 @@ int main(int argc, char** argv) {
         } else if (output_format == "json") {
             output_json(info, isd_file);
         } else {
-            // Text format (original output)
+            // Text format
             std::cout << std::fixed << std::setprecision(8);
-
-        std::cout << "\n=== Camera Point Information ===\n\n";
-
-        std::cout << "Input:\n";
-        std::cout << "  Sample:                 " << info.sample << " pixels\n";
-        std::cout << "  Line:                   " << info.line << " pixels\n";
-        std::cout << "  Height:                 " << info.height << " m\n";
-        std::cout << "\n";
-
-        std::cout << "Ground Point (ECEF):\n";
-        std::cout << "  X:                      " << info.ground_point.x << " m\n";
-        std::cout << "  Y:                      " << info.ground_point.y << " m\n";
-        std::cout << "  Z:                      " << info.ground_point.z << " m\n";
-        std::cout << "\n";
-
-        std::cout << "Ground Point (Geodetic):\n";
-        std::cout << "  Latitude:               " << (info.planetocentric_lat * 180.0 / M_PI) << " deg\n";
-        std::cout << "  Longitude:              " << (info.positive_east_lon * 180.0 / M_PI) << " deg\n";
-        std::cout << "  Radius:                 " << info.local_radius << " m\n";
-        std::cout << "\n";
-
-        std::cout << "Sensor Position (ECEF):\n";
-        std::cout << "  X:                      " << info.sensor_position.x << " m\n";
-        std::cout << "  Y:                      " << info.sensor_position.y << " m\n";
-        std::cout << "  Z:                      " << info.sensor_position.z << " m\n";
-        std::cout << "  Time:                   " << info.sensor_time << " s\n";
-        std::cout << "\n";
-
-        std::cout << "Look Direction:\n";
-        std::cout << "  X:                      " << info.look_direction.x << "\n";
-        std::cout << "  Y:                      " << info.look_direction.y << "\n";
-        std::cout << "  Z:                      " << info.look_direction.z << "\n";
-        std::cout << "\n";
-
-        std::cout << "Photometric Angles:\n";
-        std::cout << "  Phase Angle:            " << info.phase_angle << " deg\n";
-        std::cout << "  Emission Angle:         " << info.emission_angle << " deg\n";
-        std::cout << "  Incidence Angle:        " << info.incidence_angle << " deg\n";
-        std::cout << "\n";
-
-        std::cout << "Resolution:\n";
-        std::cout << "  Sample Resolution:      " << info.sample_resolution << " m/pixel\n";
-        std::cout << "  Line Resolution:        " << info.line_resolution << " m/pixel\n";
-        std::cout << "  Pixel Resolution:       " << info.pixel_resolution << " m/pixel\n";
-        std::cout << "\n";
-
-        std::cout << "Distances:\n";
-        std::cout << "  Slant Distance:         " << info.slant_distance << " m\n";
-        std::cout << "  Target Center Distance: " << info.target_center_distance << " m\n";
-        std::cout << "\n";
-
-        std::cout << "Sub-Spacecraft Point:\n";
-        std::cout << "  Latitude:               " << (info.sub_spacecraft_lat * 180.0 / M_PI) << " deg\n";
-        std::cout << "  Longitude:              " << (info.sub_spacecraft_lon * 180.0 / M_PI) << " deg\n";
-        std::cout << "\n";
-        }  // end text format
+            std::cout << "\n=== Camera Point Information ===\n\n";
+            std::cout << "Input:\n";
+            std::cout << "  Sample:                 " << info.sample << " pixels\n";
+            std::cout << "  Line:                   " << info.line << " pixels\n";
+            std::cout << "  Height:                 " << info.height << " m\n";
+            std::cout << "\n";
+            std::cout << "Ground Point (ECEF):\n";
+            std::cout << "  X:                      " << info.ground_point.x << " m\n";
+            std::cout << "  Y:                      " << info.ground_point.y << " m\n";
+            std::cout << "  Z:                      " << info.ground_point.z << " m\n";
+            std::cout << "\n";
+            std::cout << "Ground Point (Geodetic):\n";
+            std::cout << "  Latitude:               " << (info.planetocentric_lat * 180.0 / M_PI) << " deg\n";
+            std::cout << "  Longitude:              " << (info.positive_east_lon * 180.0 / M_PI) << " deg\n";
+            std::cout << "  Radius:                 " << info.local_radius << " m\n";
+            std::cout << "\n";
+            std::cout << "Sensor Position (ECEF):\n";
+            std::cout << "  X:                      " << info.sensor_position.x << " m\n";
+            std::cout << "  Y:                      " << info.sensor_position.y << " m\n";
+            std::cout << "  Z:                      " << info.sensor_position.z << " m\n";
+            std::cout << "  Time:                   " << info.sensor_time << " s\n";
+            std::cout << "\n";
+            std::cout << "Look Direction:\n";
+            std::cout << "  X:                      " << info.look_direction.x << "\n";
+            std::cout << "  Y:                      " << info.look_direction.y << "\n";
+            std::cout << "  Z:                      " << info.look_direction.z << "\n";
+            std::cout << "\n";
+            std::cout << "Photometric Angles:\n";
+            std::cout << "  Phase Angle:            " << info.phase_angle << " deg\n";
+            std::cout << "  Emission Angle:         " << info.emission_angle << " deg\n";
+            std::cout << "  Incidence Angle:        " << info.incidence_angle << " deg\n";
+            std::cout << "\n";
+            std::cout << "Resolution:\n";
+            std::cout << "  Sample Resolution:      " << info.sample_resolution << " m/pixel\n";
+            std::cout << "  Line Resolution:        " << info.line_resolution << " m/pixel\n";
+            std::cout << "  Pixel Resolution:       " << info.pixel_resolution << " m/pixel\n";
+            std::cout << "\n";
+            std::cout << "Distances:\n";
+            std::cout << "  Slant Distance:         " << info.slant_distance << " m\n";
+            std::cout << "  Target Center Distance: " << info.target_center_distance << " m\n";
+            std::cout << "\n";
+            std::cout << "Sub-Spacecraft Point:\n";
+            std::cout << "  Latitude:               " << (info.sub_spacecraft_lat * 180.0 / M_PI) << " deg\n";
+            std::cout << "  Longitude:              " << (info.sub_spacecraft_lon * 180.0 / M_PI) << " deg\n";
+            std::cout << "\n";
+        }
 
         delete sensor;
         return 0;

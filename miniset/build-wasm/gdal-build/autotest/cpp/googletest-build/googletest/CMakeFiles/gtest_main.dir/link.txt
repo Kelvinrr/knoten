@@ -1,0 +1,2 @@
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/emar qc ../../../../lib/libgtest_main.a CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/emranlib ../../../../lib/libgtest_main.a

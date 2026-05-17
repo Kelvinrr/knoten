@@ -1,0 +1,14 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/data/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/include/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/include/proj/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/src/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/src/apps/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/man/cmake_install.cmake",
+		"/Users/krodriguez/repos/knoten/miniset/build-wasm/proj-build/cmake/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

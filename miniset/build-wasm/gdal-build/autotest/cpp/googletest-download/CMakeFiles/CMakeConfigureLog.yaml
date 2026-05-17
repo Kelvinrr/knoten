@@ -1,0 +1,231 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/sbin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin/"
+      - "/Users/krodriguez/.local/bin/"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/"
+      - "/Users/krodriguez/miniforge3/condabin/"
+      - "/Users/krodriguez/.vscode/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts/"
+    searched_directories:
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/uname"
+      - "/Users/krodriguez/miniforge3/envs/miniset/sbin/uname"
+      - "/Users/krodriguez/miniforge3/envs/miniset/uname"
+      - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin/uname"
+      - "/Users/krodriguez/.local/bin/uname"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand/uname"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli/uname"
+      - "/usr/local/bin/uname"
+      - "/System/Cryptexes/App/usr/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/Users/krodriguez/miniforge3/envs/miniset"
+      ENV{PATH}:
+        - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin"
+        - "/Users/krodriguez/.local/bin"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/Users/krodriguez/.local/bin"
+        - "/Users/krodriguez/miniforge3/envs/miniset/bin"
+        - "/Users/krodriguez/miniforge3/condabin"
+        - "/Users/krodriguez/.vscode/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      The system is: Darwin - 24.6.0 - arm64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/sbin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin/"
+      - "/Users/krodriguez/.local/bin/"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/"
+      - "/Users/krodriguez/miniforge3/condabin/"
+      - "/Users/krodriguez/.vscode/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts/"
+    searched_directories:
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/gmake"
+      - "/Users/krodriguez/miniforge3/envs/miniset/sbin/gmake"
+      - "/Users/krodriguez/miniforge3/envs/miniset/gmake"
+      - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin/gmake"
+      - "/Users/krodriguez/.local/bin/gmake"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand/gmake"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli/gmake"
+      - "/usr/local/bin/gmake"
+      - "/System/Cryptexes/App/usr/bin/gmake"
+      - "/usr/bin/gmake"
+      - "/bin/gmake"
+      - "/usr/sbin/gmake"
+      - "/sbin/gmake"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/gmake"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/gmake"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/gmake"
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/gmake"
+      - "/Users/krodriguez/miniforge3/condabin/gmake"
+      - "/Users/krodriguez/.vscode/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts/gmake"
+    found: "/Users/krodriguez/miniforge3/envs/miniset/bin/make"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/Users/krodriguez/miniforge3/envs/miniset"
+      ENV{PATH}:
+        - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin"
+        - "/Users/krodriguez/.local/bin"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/Users/krodriguez/.local/bin"
+        - "/Users/krodriguez/miniforge3/envs/miniset/bin"
+        - "/Users/krodriguez/miniforge3/condabin"
+        - "/Users/krodriguez/.vscode/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/Platform/Darwin.cmake:66 (find_program)"
+      - "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake:32 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_INSTALL_NAME_TOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "install_name_tool"
+    candidate_directories:
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/sbin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin/"
+      - "/Users/krodriguez/.local/bin/"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/Users/krodriguez/miniforge3/envs/miniset/bin/"
+      - "/Users/krodriguez/miniforge3/condabin/"
+      - "/Users/krodriguez/.vscode/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts/"
+    found: "/Users/krodriguez/miniforge3/envs/miniset/bin/install_name_tool"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/Users/krodriguez/miniforge3/envs/miniset"
+      ENV{PATH}:
+        - "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/bin"
+        - "/Users/krodriguez/.local/bin"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/Users/krodriguez/Library/Application Support/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/Users/krodriguez/.local/bin"
+        - "/Users/krodriguez/miniforge3/envs/miniset/bin"
+        - "/Users/krodriguez/miniforge3/condabin"
+        - "/Users/krodriguez/.vscode/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+...

@@ -1,0 +1,1 @@
+-I/Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/jpeg/libjpeg -I/Users/krodriguez/repos/knoten/miniset/external/gdal/port -I"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/port"

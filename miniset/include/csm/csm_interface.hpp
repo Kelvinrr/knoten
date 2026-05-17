@@ -24,8 +24,11 @@ std::pair<double, double> getRadii(const ::csm::RasterGM* camera);
 // Get sensor state at image point
 SensorState getSensorState(const ::csm::RasterGM* sensor, double line, double sample);
 
-// Create CSM sensor from ISD file
+// Create CSM sensor from ISD file or JSON string
 ::csm::RasterGM* createCsmFromISD(const std::string& isd_file);
+
+// Create CSM sensor from state string
+::csm::RasterGM* createCsmFromStateString(const std::string& state_string);
 #endif
 
 } // namespace csm

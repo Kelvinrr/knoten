@@ -1,20 +1,38 @@
 # FindCSMAPI.cmake - Find the CSMAPI library
 
+# For WASM builds, configure to find static libraries in usgscsm/wasm
+if(EMSCRIPTEN)
+    # Override Emscripten's restrictive search mode
+    set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE BOTH)
+    set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY BOTH)
+
+    # Prefer static libraries for WASM
+    set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
+
+    # Add usgscsm/wasm to search paths
+    set(_WASM_CSM_PATH "/Users/krodriguez/repos/usgscsm/wasm/csm")
+endif()
+
 find_path(CSMAPI_INCLUDE_DIR
     NAMES csm/csm.h csm/RasterGM.h
     PATHS
+        ${_WASM_CSM_PATH}
+        ${CSMAPI_ROOT}
         ${CSMAPI_ROOT}/include
+        $ENV{CSMAPI_ROOT}
         $ENV{CSMAPI_ROOT}/include
+        $ENV{CONDA_PREFIX}/include
         /usr/local/include
         /usr/include
-    PATH_SUFFIXES csm
 )
 
 find_library(CSMAPI_LIBRARY
     NAMES csmapi libcsmapi
     PATHS
+        ${_WASM_CSM_PATH}
         ${CSMAPI_ROOT}/lib
         $ENV{CSMAPI_ROOT}/lib
+        $ENV{CONDA_PREFIX}/lib
         /usr/local/lib
         /usr/lib
 )

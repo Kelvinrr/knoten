@@ -1,0 +1,37 @@
+ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/debug.c.o: \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/debug.c \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/config.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/symbol_renames.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/strings.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/alltypes.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/port/cpl_config.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdarg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdarg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdarg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_list.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_arg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_copy.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdio.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stddef.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stddef.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_header_macro.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_ptrdiff_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_size_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_wchar_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_null.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_offsetof.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdint.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdint.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stdint.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/string.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/string.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/posix.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/debug.h

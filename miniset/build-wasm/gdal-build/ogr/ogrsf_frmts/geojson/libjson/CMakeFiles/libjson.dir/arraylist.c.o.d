@@ -1,0 +1,24 @@
+ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/arraylist.c.o: \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/arraylist.c \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/config.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/symbol_renames.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/strings.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/alltypes.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/port/cpl_config.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/limits.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/limits.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/limits.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/string.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/string.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/arraylist.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stddef.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stddef.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_header_macro.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_ptrdiff_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_size_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_wchar_t.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_null.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_offsetof.h

@@ -6,6 +6,8 @@
 
 #ifdef MINISET_HAS_GDAL
 #include <gdal_priv.h>
+#include <cpl_conv.h>
+#include <cpl_error.h>
 #endif
 
 namespace surface {
@@ -40,8 +42,7 @@ protected:
 // GDAL-backed DEM
 class GdalDEM : public EllipsoidDEM {
 public:
-    GdalDEM(const std::string& dem_file, double semi_major, double semi_minor = 0.0,
-            DEMType dem_type = DEMType::HEIGHT);
+    GdalDEM(const std::string& dem_file, DEMType dem_type = DEMType::HEIGHT);
     ~GdalDEM();
 
     // Disable copy (GDAL dataset is not copyable)
@@ -64,6 +65,10 @@ private:
     double geotransform_[6];
 
     void latLonToPixel(double lat_rad, double lon_rad, int& pixel_x, int& pixel_y) const;
+
+    // Helper methods to extract ellipsoid parameters from GeoTIFF metadata
+    static double extractSemiMajor(const std::string& dem_file);
+    static double extractSemiMinor(const std::string& dem_file);
 };
 #endif
 

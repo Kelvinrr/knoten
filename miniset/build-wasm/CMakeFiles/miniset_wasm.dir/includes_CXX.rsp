@@ -1,0 +1,1 @@
+-I/Users/krodriguez/repos/knoten/miniset/include -I/Users/krodriguez/repos/knoten/miniset/src -I"/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/include" -I"/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/include" -isystem /Users/krodriguez/miniforge3/envs/miniset/include

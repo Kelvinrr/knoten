@@ -1,0 +1,13 @@
+# Target labels
+ gdal_external
+# Source files and their labels
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/gdal_external
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/gdal_external.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/gdal_external-complete.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal_external-prefix/src/gdal_external-stamp/gdal_external-build.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal_external-prefix/src/gdal_external-stamp/gdal_external-configure.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal_external-prefix/src/gdal_external-stamp/gdal_external-download.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal_external-prefix/src/gdal_external-stamp/gdal_external-install.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal_external-prefix/src/gdal_external-stamp/gdal_external-mkdir.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal_external-prefix/src/gdal_external-stamp/gdal_external-patch.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal_external-prefix/src/gdal_external-stamp/gdal_external-update.rule
