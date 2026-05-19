@@ -1,86 +1,69 @@
 #!/usr/bin/env node
-
 /**
- * Run all WASM tests
+ * Run all Miniset WASM test suites
  */
 
 import { spawn } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const tests = [
+const TEST_SUITES = [
     'test_api.js',
     'test_dem.js',
     'test_csm.js'
 ];
 
-console.log('\n╔════════════════════════════════════════════════════════════╗');
-console.log('║         Miniset WebAssembly Test Suite                    ║');
-console.log('╚════════════════════════════════════════════════════════════╝\n');
-
-let totalPassed = 0;
-let totalFailed = 0;
-
 async function runTest(testFile) {
-    return new Promise((resolve, reject) => {
-        const testPath = path.join(__dirname, testFile);
-        const proc = spawn('node', [testPath], {
-            stdio: 'inherit',
-            cwd: __dirname
+    return new Promise((resolve) => {
+        console.log(`\n${'='.repeat(60)}`);
+        console.log(`Running: ${testFile}`);
+        console.log('='.repeat(60));
+
+        const proc = spawn('node', [testFile], {
+            cwd: __dirname,
+            stdio: 'inherit'
         });
 
         proc.on('close', (code) => {
-            if (code === 0) {
-                resolve(true);
-            } else {
-                resolve(false);
-            }
-        });
-
-        proc.on('error', (err) => {
-            console.error(`Failed to start test ${testFile}:`, err);
-            resolve(false);
+            resolve({ testFile, passed: code === 0 });
         });
     });
 }
 
-async function runAllTests() {
+async function main() {
+    console.log('Miniset WASM Test Suite\n');
+
     const results = [];
-
-    for (const test of tests) {
-        const success = await runTest(test);
-        results.push({ test, success });
-
-        if (success) {
-            totalPassed++;
-        } else {
-            totalFailed++;
-        }
+    for (const testFile of TEST_SUITES) {
+        const result = await runTest(testFile);
+        results.push(result);
     }
 
-    console.log('\n╔════════════════════════════════════════════════════════════╗');
-    console.log('║                   Final Results                            ║');
-    console.log('╚════════════════════════════════════════════════════════════╝\n');
+    console.log(`\n${'='.repeat(60)}`);
+    console.log('TEST SUMMARY');
+    console.log('='.repeat(60));
 
-    results.forEach(({ test, success }) => {
-        const status = success ? '✓' : '✗';
-        const statusText = success ? 'PASSED' : 'FAILED';
-        console.log(`  ${status} ${test.padEnd(30)} ${statusText}`);
-    });
+    let allPassed = true;
+    for (const { testFile, passed } of results) {
+        const status = passed ? '✓ PASSED' : '✗ FAILED';
+        console.log(`${status} - ${testFile}`);
+        if (!passed) allPassed = false;
+    }
 
-    console.log('\n' + '─'.repeat(62));
-    console.log(`  Total: ${totalPassed} passed, ${totalFailed} failed`);
-    console.log('═'.repeat(62) + '\n');
+    console.log('='.repeat(60));
 
-    return totalFailed === 0;
+    if (allPassed) {
+        console.log('\n🎉 All test suites passed!\n');
+        process.exit(0);
+    } else {
+        console.log('\n❌ Some test suites failed\n');
+        process.exit(1);
+    }
 }
 
-runAllTests().then(success => {
-    process.exit(success ? 0 : 1);
-}).catch(error => {
-    console.error('Test suite failed:', error);
+main().catch(err => {
+    console.error('Test runner failed:', err);
     process.exit(1);
 });

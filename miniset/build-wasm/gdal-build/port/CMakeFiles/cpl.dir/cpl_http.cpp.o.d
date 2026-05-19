@@ -806,23 +806,4 @@ port/CMakeFiles/cpl.dir/cpl_http.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/pointer_to_binary_function.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/pointer_to_unary_function.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/unary_negate.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_multiproc.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_curl_priv.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curl.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curlver.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/system.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/types.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/endian.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/select.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/socket.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/socket.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/time.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/easy.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/multi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/urlapi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/options.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/header.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/websockets.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/mprintf.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/signal.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/signal.h
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_multiproc.h

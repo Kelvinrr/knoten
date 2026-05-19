@@ -870,7 +870,7 @@ src/CMakeFiles/proj.dir/iso19111/factory.cpp.o: \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/iso19111/operation/parammappings.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/filemanager.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/sqlite3_utils.hpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/iomanip \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_constants.h \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_internal.h

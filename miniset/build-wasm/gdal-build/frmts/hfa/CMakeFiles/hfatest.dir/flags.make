@@ -6,5 +6,5 @@ CXX_DEFINES = -DGDAL_COMPILATION
 
 CXX_INCLUDES = @CMakeFiles/hfatest.dir/includes_CXX.rsp
 
-CXX_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -stdlib=libc++ -fvisibility-inlines-hidden -fmessage-length=0 -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fno-finite-math-only -fvisibility=hidden -O3 -DNDEBUG -std=gnu++11
+CXX_FLAGS = -fexceptions -fno-finite-math-only -fvisibility=hidden -O3 -DNDEBUG -std=gnu++11
 

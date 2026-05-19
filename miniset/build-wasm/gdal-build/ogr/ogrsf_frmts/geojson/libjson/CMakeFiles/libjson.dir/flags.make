@@ -6,5 +6,5 @@ C_DEFINES = -DGDAL_COMPILATION -D_XOPEN_SOURCE=700
 
 C_INCLUDES = @CMakeFiles/libjson.dir/includes_C.rsp
 
-C_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fvisibility=hidden -O3 -DNDEBUG -std=gnu99 -Wall -Wextra -Winit-self -Wunused-parameter -Wmissing-prototypes -Wmissing-declarations -Wshorten-64-to-32 -Wshadow -Wmissing-include-dirs -Wformat -Werror=format-security -Wno-format-nonliteral -Werror=vla -Wdate-time -Wnull-dereference -Wcomma -Wfloat-conversion -Wdocumentation -Wno-documentation-deprecated-sync
+C_FLAGS = -fexceptions -fvisibility=hidden -O3 -DNDEBUG -std=gnu99 -Wall -Wextra -Winit-self -Wunused-parameter -Wmissing-prototypes -Wmissing-declarations -Wshorten-64-to-32 -Wshadow -Wmissing-include-dirs -Wformat -Werror=format-security -Wno-format-nonliteral -Werror=vla -Wdate-time -Wnull-dereference -Wcomma -Wfloat-conversion -Wdocumentation -Wno-documentation-deprecated-sync
 

@@ -146,7 +146,9 @@ if(EMSCRIPTEN)
 
     # Create WASM executable target with bindings
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/wasm/miniset_bindings.cpp)
-        add_executable(miniset_wasm ${MINISET_SOURCES} src/wasm/miniset_bindings.cpp)
+        add_executable(miniset_wasm ${MINISET_SOURCES}
+            src/wasm/miniset_bindings.cpp
+            src/wasm/proj_wrapper.cpp)
 
         # Copy properties from main library target
         target_include_directories(miniset_wasm
@@ -186,13 +188,17 @@ if(EMSCRIPTEN)
         endif()
 
         if(PROJ_FOUND)
+            # Add dependency on external projects (including custom SQLite)
+            add_dependencies(miniset_wasm proj_external sqlite_external)
+
             target_link_libraries(miniset_wasm PUBLIC
                 ${PROJ_LIBRARY}
-                -lsqlite3  # PROJ requires SQLite3
+                ${WASM_DEPS_INSTALL_DIR}/sqlite/lib/libsqlite3.a  # Custom SQLite with SQLITE_THREADSAFE=0
             )
             target_include_directories(miniset_wasm PUBLIC ${PROJ_INCLUDE_DIR})
             target_compile_definitions(miniset_wasm PUBLIC MINISET_HAS_PROJ)
             message(STATUS "WASM: Will link PROJ from ${PROJ_LIBRARY}")
+            message(STATUS "WASM: Will link custom SQLite (THREADSAFE=0) from ${WASM_DEPS_INSTALL_DIR}/sqlite/lib/libsqlite3.a")
         endif()
 
         message(STATUS "Added WASM executable target with bindings")
@@ -204,6 +210,7 @@ if(EMSCRIPTEN)
     set(WASM_LINK_FLAGS
         "--bind"
         "-lembind"
+        "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/src/wasm/pre.js"
         "-sWASM=1"
         "-sMODULARIZE=1"
         "-sEXPORT_NAME='Miniset'"
@@ -213,20 +220,23 @@ if(EMSCRIPTEN)
         "-sINITIAL_MEMORY=536870912"           # 512 MB (increased for GDAL)
         "-sMAXIMUM_MEMORY=2147483648"          # 2 GB (restored for DEM operations)
         "-sSTACK_SIZE=67108864"                # 64 MB
-        "-sFILESYSTEM=1"
-        "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS']"
+        "-s FORCE_FILESYSTEM=1"                # Force filesystem init (like gdal3.js)
+        "-lworkerfs.js"                        # Add workerfs support
+        "-lnodefs.js"                          # Add nodefs support
+        "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS','getValue','setValue']"
+        "-sEXPORTED_FUNCTIONS=['_malloc','_free','_GDALAllRegister','_GDALOpen','_GDALClose','_GDALGetProjectionRef','_GDALSetProjection','_GDALGetGeoTransform','_GDALGetRasterXSize','_GDALGetRasterYSize','_GDALGetRasterCount','_OSRNewSpatialReference','_OSRDestroySpatialReference','_OSRSetFromUserInput','_OSRExportToWkt','_OSRGetSemiMajor','_OSRGetSemiMinor','_CPLSetConfigOption','_CPLGetLastErrorMsg','_GDALInfo','_GDALInfoOptionsNew','_GDALInfoOptionsFree']"
         "-fexceptions"
         "-sDISABLE_EXCEPTION_CATCHING=0"       # Enable exception catching (required with -fexceptions)
         "-sFETCH=1"                            # Enable fetch API for HTTP VSI
-        "-sASYNCIFY=1"                         # Required for synchronous I/O emulation
-        "-sASYNCIFY_STACK_SIZE=65536"
+        # NOTE: ASYNCIFY disabled - causes crashes in PROJ's SQLite access during GetSpatialRef()
+        # "-sASYNCIFY=1"                         # Required for synchronous I/O emulation
+        # "-sASYNCIFY_STACK_SIZE=65536"
         "-sERROR_ON_UNDEFINED_SYMBOLS=0"       # Allow undefined symbols (will be resolved at link time)
         "-Wl,--allow-undefined"
-        # Embed PROJ database files for spatial reference support
-        "--embed-file=${CMAKE_CURRENT_BINARY_DIR}/wasm-deps/proj/share/proj/proj.db@/proj/proj.db"
-        "--embed-file=${CMAKE_CURRENT_BINARY_DIR}/wasm-deps/proj/share/proj/proj.ini@/proj/proj.ini"
-        # Embed GDAL data files for coordinate system definitions
-        "--embed-file=${CMAKE_CURRENT_BINARY_DIR}/wasm-deps/gdal/share/gdal@/gdal"
+        # Embed PROJ database files for spatial reference support (use /usr/share/proj path like gdal3.js)
+        "--embed-file=${CMAKE_CURRENT_BINARY_DIR}/wasm-deps/proj/share/proj@/usr/share/proj"
+        # Embed GDAL data files for coordinate system definitions (use /usr/share/gdal path like gdal3.js)
+        "--embed-file=${CMAKE_CURRENT_BINARY_DIR}/wasm-deps/gdal/share/gdal@/usr/share/gdal"
     )
 
     # Add optimization flags

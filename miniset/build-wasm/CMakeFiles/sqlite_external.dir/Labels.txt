@@ -1,0 +1,13 @@
+# Target labels
+ sqlite_external
+# Source files and their labels
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/sqlite_external
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/sqlite_external.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/sqlite_external-complete.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-build.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-configure.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-download.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-install.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-mkdir.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-patch.rule
+/Users/krodriguez/repos/knoten/miniset/build-wasm/sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-update.rule

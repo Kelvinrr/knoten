@@ -7,11 +7,11 @@ C_DEFINES = -DGDAL_COMPILATION -DRENAME_INTERNAL_LIBTIFF_SYMBOLS
 
 C_INCLUDES = @CMakeFiles/generate_quant_table_md5sum.dir/includes_C.rsp
 
-C_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
+C_FLAGS = -fexceptions -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
 
 CXX_DEFINES = -DGDAL_COMPILATION -DRENAME_INTERNAL_LIBTIFF_SYMBOLS
 
 CXX_INCLUDES = @CMakeFiles/generate_quant_table_md5sum.dir/includes_CXX.rsp
 
-CXX_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -stdlib=libc++ -fvisibility-inlines-hidden -fmessage-length=0 -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fno-finite-math-only -fvisibility=hidden -O3 -DNDEBUG -std=gnu++11
+CXX_FLAGS = -fexceptions -fno-finite-math-only -fvisibility=hidden -O3 -DNDEBUG -std=gnu++11
 

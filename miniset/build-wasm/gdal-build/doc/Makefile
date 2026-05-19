@@ -161,48 +161,6 @@ depend:
 	cd /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
-# Convenience name for target.
-doc/CMakeFiles/_copy_other_docs.dir/rule:
-	cd /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 doc/CMakeFiles/_copy_other_docs.dir/rule
-.PHONY : doc/CMakeFiles/_copy_other_docs.dir/rule
-
-# Convenience name for target.
-_copy_other_docs: doc/CMakeFiles/_copy_other_docs.dir/rule
-.PHONY : _copy_other_docs
-
-# fast build rule for target.
-_copy_other_docs/fast:
-	cd /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build && $(MAKE) $(MAKESILENT) -f doc/CMakeFiles/_copy_other_docs.dir/build.make doc/CMakeFiles/_copy_other_docs.dir/build
-.PHONY : _copy_other_docs/fast
-
-# Convenience name for target.
-doc/CMakeFiles/documents.dir/rule:
-	cd /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 doc/CMakeFiles/documents.dir/rule
-.PHONY : doc/CMakeFiles/documents.dir/rule
-
-# Convenience name for target.
-documents: doc/CMakeFiles/documents.dir/rule
-.PHONY : documents
-
-# fast build rule for target.
-documents/fast:
-	cd /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build && $(MAKE) $(MAKESILENT) -f doc/CMakeFiles/documents.dir/build.make doc/CMakeFiles/documents.dir/build
-.PHONY : documents/fast
-
-# Convenience name for target.
-doc/CMakeFiles/manpages.dir/rule:
-	cd /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 doc/CMakeFiles/manpages.dir/rule
-.PHONY : doc/CMakeFiles/manpages.dir/rule
-
-# Convenience name for target.
-manpages: doc/CMakeFiles/manpages.dir/rule
-.PHONY : manpages
-
-# fast build rule for target.
-manpages/fast:
-	cd /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build && $(MAKE) $(MAKESILENT) -f doc/CMakeFiles/manpages.dir/build.make doc/CMakeFiles/manpages.dir/build
-.PHONY : manpages/fast
-
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -215,9 +173,6 @@ help:
 	@echo "... install/strip"
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
-	@echo "... _copy_other_docs"
-	@echo "... documents"
-	@echo "... manpages"
 .PHONY : help
 
 

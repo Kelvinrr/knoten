@@ -863,7 +863,7 @@ src/CMakeFiles/proj.dir/networkfilemanager.cpp.o: \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/metadata.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/coordinateoperation.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/sqlite3_utils.hpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/sys/stat.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/stat.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stat.h \

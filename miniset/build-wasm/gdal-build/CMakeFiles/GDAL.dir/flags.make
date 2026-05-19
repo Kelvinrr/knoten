@@ -7,11 +7,11 @@ C_DEFINES = -DGDAL_COMPILATION
 
 C_INCLUDES = @CMakeFiles/GDAL.dir/includes_C.rsp
 
-C_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
+C_FLAGS = -fexceptions -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
 
 CXX_DEFINES = -DGDAL_COMPILATION
 
 CXX_INCLUDES = @CMakeFiles/GDAL.dir/includes_CXX.rsp
 
-CXX_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -stdlib=libc++ -fvisibility-inlines-hidden -fmessage-length=0 -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fno-finite-math-only -fvisibility=hidden -O3 -DNDEBUG -std=gnu++11
+CXX_FLAGS = -fexceptions -fno-finite-math-only -fvisibility=hidden -O3 -DNDEBUG -std=gnu++11
 

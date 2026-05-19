@@ -578,19 +578,6 @@ hfatest/fast:
 .PHONY : hfatest/fast
 
 #=============================================================================
-# Target rules for targets named gdal_HTTP
-
-# Build rule for target.
-gdal_HTTP: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gdal_HTTP
-.PHONY : gdal_HTTP
-
-# fast build rule for target.
-gdal_HTTP/fast:
-	$(MAKE) $(MAKESILENT) -f frmts/http/CMakeFiles/gdal_HTTP.dir/build.make frmts/http/CMakeFiles/gdal_HTTP.dir/build
-.PHONY : gdal_HTTP/fast
-
-#=============================================================================
 # Target rules for targets named ogrsf_frmts
 
 # Build rule for target.
@@ -759,45 +746,6 @@ completion/fast:
 	$(MAKE) $(MAKESILENT) -f scripts/CMakeFiles/completion.dir/build.make scripts/CMakeFiles/completion.dir/build
 .PHONY : completion/fast
 
-#=============================================================================
-# Target rules for targets named _copy_other_docs
-
-# Build rule for target.
-_copy_other_docs: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _copy_other_docs
-.PHONY : _copy_other_docs
-
-# fast build rule for target.
-_copy_other_docs/fast:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/_copy_other_docs.dir/build.make doc/CMakeFiles/_copy_other_docs.dir/build
-.PHONY : _copy_other_docs/fast
-
-#=============================================================================
-# Target rules for targets named documents
-
-# Build rule for target.
-documents: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 documents
-.PHONY : documents
-
-# fast build rule for target.
-documents/fast:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/documents.dir/build.make doc/CMakeFiles/documents.dir/build
-.PHONY : documents/fast
-
-#=============================================================================
-# Target rules for targets named manpages
-
-# Build rule for target.
-manpages: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 manpages
-.PHONY : manpages
-
-# fast build rule for target.
-manpages/fast:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/manpages.dir/build.make doc/CMakeFiles/manpages.dir/build
-.PHONY : manpages/fast
-
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -810,14 +758,11 @@ help:
 	@echo "... install/strip"
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
-	@echo "... _copy_other_docs"
 	@echo "... check_swq_parser_md5"
 	@echo "... completion"
-	@echo "... documents"
 	@echo "... gdal_plugins"
 	@echo "... generate_gdal_version_h"
 	@echo "... generate_swq_parser"
-	@echo "... manpages"
 	@echo "... uninstall"
 	@echo "... GDAL"
 	@echo "... alg"
@@ -830,7 +775,6 @@ help:
 	@echo "... gdal_Derived"
 	@echo "... gdal_GTIFF"
 	@echo "... gdal_HFA"
-	@echo "... gdal_HTTP"
 	@echo "... gdal_MEM"
 	@echo "... gdal_frmts"
 	@echo "... gdal_vrt"

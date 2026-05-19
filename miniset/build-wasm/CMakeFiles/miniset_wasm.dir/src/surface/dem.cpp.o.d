@@ -833,4 +833,6 @@ CMakeFiles/miniset_wasm.dir/src/surface/dem.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_js.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/promise.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/wget.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/version.h
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/version.h \
+  /Users/krodriguez/repos/knoten/miniset/src/wasm/proj_wrapper.hpp \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/include/proj.h

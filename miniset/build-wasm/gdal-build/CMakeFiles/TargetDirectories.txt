@@ -168,13 +168,6 @@
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/hfa/CMakeFiles/install.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/hfa/CMakeFiles/install/local.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/hfa/CMakeFiles/install/strip.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/gdal_HTTP.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/edit_cache.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/rebuild_cache.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/list_install_components.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/install.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/install/local.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/install/strip.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/CMakeFiles/ogrsf_frmts.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/CMakeFiles/edit_cache.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/CMakeFiles/rebuild_cache.dir
@@ -260,9 +253,6 @@
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/scripts/CMakeFiles/install.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/scripts/CMakeFiles/install/local.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/scripts/CMakeFiles/install/strip.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/doc/CMakeFiles/_copy_other_docs.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/doc/CMakeFiles/documents.dir
-/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/doc/CMakeFiles/manpages.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/doc/CMakeFiles/edit_cache.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/doc/CMakeFiles/rebuild_cache.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/doc/CMakeFiles/list_install_components.dir

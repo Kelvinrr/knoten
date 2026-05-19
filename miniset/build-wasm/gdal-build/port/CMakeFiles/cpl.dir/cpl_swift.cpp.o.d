@@ -1,16 +1,9 @@
 port/CMakeFiles/cpl.dir/cpl_swift.cpp.o: \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_swift.cpp \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_swift.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curl.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curlver.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/system.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/types.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/alltypes.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/endian.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/select.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/socket.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/socket.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_vsi_error.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_port.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/port/cpl_config.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/stdio.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__config \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__config_site \
@@ -30,33 +23,9 @@ port/CMakeFiles/cpl.dir/cpl_swift.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/stdint.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdint.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdint.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/alltypes.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stdint.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/limits.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/limits.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/limits.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/time.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/time.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/time.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/easy.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/multi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/urlapi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/options.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/header.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/websockets.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/mprintf.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdarg.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdarg.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdarg.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_list.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_arg.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_copy.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_http.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_conv.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_port.h \
-  /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/port/cpl_config.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdlib.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/stdlib.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdlib.h \
@@ -221,28 +190,32 @@ port/CMakeFiles/cpl.dir/cpl_swift.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__math/rounding_functions.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__math/traits.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__math/trigonometric_functions.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdarg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdarg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdarg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_list.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_arg.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/string.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/string.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/string.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/strings.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/ctype.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/ctype.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/limits.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/limits.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/limits.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/time.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/errno.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/errno.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/errno.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/locale.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/locale.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/cmath \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_vsi.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_progress.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/stdbool.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdbool.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdbool.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/posix.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/sys/stat.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/stat.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stat.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_error.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/string \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/max.h \
@@ -743,40 +716,21 @@ port/CMakeFiles/cpl.dir/cpl_swift.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit/byteswap.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit/endian.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit/has_single_bit.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_http.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_conv.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_vsi.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_progress.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/stdbool.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdbool.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdbool.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/posix.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/sys/stat.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/stat.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stat.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_string.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_aws.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/mutex \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__condition_variable/condition_variable.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/mutex.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/unique_lock.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/tag_types.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/system_error.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/error_category.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/error_code.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/errc.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/cerrno \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/error_condition.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/lock_guard.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/once_flag.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__thread/id.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/system_error \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/map \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/is_transparent.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__iterator/ranges_iterator_traits.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__node_handle \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__tree \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/functional \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/binary_negate.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/bind.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/bind_back.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/perfect_forward.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/bind_front.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/binder1st.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/binder2nd.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/boyer_moore_searcher.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/array \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/unordered_map \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__hash_table \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_multiproc.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_json.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/vector \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit_reference \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__format/formatter.h \
@@ -790,6 +744,8 @@ port/CMakeFiles/cpl.dir/cpl_swift.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__charconv/tables.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__charconv/to_chars_base_10.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__charconv/to_chars_result.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/errc.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/cerrno \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__charconv/traits.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__type_traits/make_32_64_or_128_bit.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__format/formatter_output.h \
@@ -801,29 +757,29 @@ port/CMakeFiles/cpl.dir/cpl_swift.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__format/unicode.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__format/extended_grapheme_cluster_table.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__format/width_estimation_table.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/array \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/locale \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__locale \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/once_flag.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__utility/no_destroy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/clocale \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__support/musl/xlocale.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/ios \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/error_category.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/error_code.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/error_condition.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__system_error/system_error.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/mutex \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__condition_variable/condition_variable.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/mutex.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/unique_lock.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/tag_types.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__mutex/lock_guard.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__thread/id.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/system_error \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/streambuf \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__locale_dir/locale_base_api/bsd_locale_fallbacks.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__locale_dir/locale_base_api/locale_guard.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/cstdarg \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__memory/temp_value.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__split_buffer \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/compose.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/default_searcher.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/function.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__memory/builtin_new_allocator.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__type_traits/strip_signature.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/mem_fn.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/mem_fun_ref.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/not_fn.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/pointer_to_binary_function.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/pointer_to_unary_function.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/unary_negate.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_json.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_vsi_error.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_multiproc.h
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__split_buffer

@@ -218,9 +218,7 @@ doc/preinstall:
 .PHONY : doc/preinstall
 
 # Recursive "clean" directory target.
-doc/clean: doc/CMakeFiles/_copy_other_docs.dir/clean
-doc/clean: doc/CMakeFiles/documents.dir/clean
-doc/clean: doc/CMakeFiles/manpages.dir/clean
+doc/clean:
 .PHONY : doc/clean
 
 #=============================================================================
@@ -233,7 +231,6 @@ frmts/all: frmts/mem/all
 frmts/all: frmts/vrt/all
 frmts/all: frmts/derived/all
 frmts/all: frmts/hfa/all
-frmts/all: frmts/http/all
 .PHONY : frmts/all
 
 # Recursive "codegen" directory target.
@@ -243,7 +240,6 @@ frmts/codegen: frmts/mem/codegen
 frmts/codegen: frmts/vrt/codegen
 frmts/codegen: frmts/derived/codegen
 frmts/codegen: frmts/hfa/codegen
-frmts/codegen: frmts/http/codegen
 .PHONY : frmts/codegen
 
 # Recursive "preinstall" directory target.
@@ -252,7 +248,6 @@ frmts/preinstall: frmts/mem/preinstall
 frmts/preinstall: frmts/vrt/preinstall
 frmts/preinstall: frmts/derived/preinstall
 frmts/preinstall: frmts/hfa/preinstall
-frmts/preinstall: frmts/http/preinstall
 .PHONY : frmts/preinstall
 
 # Recursive "clean" directory target.
@@ -262,7 +257,6 @@ frmts/clean: frmts/mem/clean
 frmts/clean: frmts/vrt/clean
 frmts/clean: frmts/derived/clean
 frmts/clean: frmts/hfa/clean
-frmts/clean: frmts/http/clean
 .PHONY : frmts/clean
 
 #=============================================================================
@@ -380,25 +374,6 @@ frmts/hfa/preinstall:
 frmts/hfa/clean: frmts/hfa/CMakeFiles/gdal_HFA.dir/clean
 frmts/hfa/clean: frmts/hfa/CMakeFiles/hfatest.dir/clean
 .PHONY : frmts/hfa/clean
-
-#=============================================================================
-# Directory level rules for directory frmts/http
-
-# Recursive "all" directory target.
-frmts/http/all: frmts/http/CMakeFiles/gdal_HTTP.dir/all
-.PHONY : frmts/http/all
-
-# Recursive "codegen" directory target.
-frmts/http/codegen: frmts/http/CMakeFiles/gdal_HTTP.dir/codegen
-.PHONY : frmts/http/codegen
-
-# Recursive "preinstall" directory target.
-frmts/http/preinstall:
-.PHONY : frmts/http/preinstall
-
-# Recursive "clean" directory target.
-frmts/http/clean: frmts/http/CMakeFiles/gdal_HTTP.dir/clean
-.PHONY : frmts/http/clean
 
 #=============================================================================
 # Directory level rules for directory frmts/jpeg/libjpeg
@@ -1002,13 +977,13 @@ CMakeFiles/generate_gdal_version_h.dir/clean:
 # Target rules for target CMakeFiles/GDAL.dir
 
 # All Build rule for target.
+CMakeFiles/GDAL.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
+CMakeFiles/GDAL.dir/all: ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/all
 CMakeFiles/GDAL.dir/all: frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/all
 CMakeFiles/GDAL.dir/all: port/CMakeFiles/cpl.dir/all
 CMakeFiles/GDAL.dir/all: port/CMakeFiles/cpl_vsi_mem.dir/all
 CMakeFiles/GDAL.dir/all: port/CMakeFiles/cpl_iconv.dir/all
 CMakeFiles/GDAL.dir/all: frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/all
-CMakeFiles/GDAL.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
-CMakeFiles/GDAL.dir/all: ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/all
 CMakeFiles/GDAL.dir/all: frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/all
 CMakeFiles/GDAL.dir/all: third_party/LercLib/CMakeFiles/lerc.dir/all
 CMakeFiles/GDAL.dir/all: frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/all
@@ -1027,7 +1002,6 @@ CMakeFiles/GDAL.dir/all: frmts/mem/CMakeFiles/gdal_MEM.dir/all
 CMakeFiles/GDAL.dir/all: frmts/vrt/CMakeFiles/gdal_vrt.dir/all
 CMakeFiles/GDAL.dir/all: frmts/derived/CMakeFiles/gdal_Derived.dir/all
 CMakeFiles/GDAL.dir/all: frmts/hfa/CMakeFiles/gdal_HFA.dir/all
-CMakeFiles/GDAL.dir/all: frmts/http/CMakeFiles/gdal_HTTP.dir/all
 CMakeFiles/GDAL.dir/all: ogr/ogrsf_frmts/CMakeFiles/ogrsf_frmts.dir/all
 CMakeFiles/GDAL.dir/all: ogr/ogrsf_frmts/mem/CMakeFiles/ogr_MEM.dir/all
 CMakeFiles/GDAL.dir/all: ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/all
@@ -1138,7 +1112,7 @@ CMakeFiles/uninstall.dir/clean:
 ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/all:
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/build.make ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/depend
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/build.make ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=66,67 "Built target libjson"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=65,66 "Built target libjson"
 .PHONY : ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1155,7 +1129,7 @@ libjson: ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/rule
 # codegen rule for target.
 ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/build.make ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=66,67 "Finished codegen for target libjson"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=65,66 "Finished codegen for target libjson"
 .PHONY : ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/codegen
 
 # clean rule for target.
@@ -1170,12 +1144,12 @@ ogr/ogrsf_frmts/geojson/libjson/CMakeFiles/libjson.dir/clean:
 frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/all:
 	$(MAKE) $(MAKESILENT) -f frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/build.make frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/build.make frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=48 "Built target infback9"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target infback9"
 .PHONY : frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/all
 
 # Build rule for subdir invocation for target.
 frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/rule
@@ -1187,7 +1161,7 @@ infback9: frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/rule
 # codegen rule for target.
 frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/build.make frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=48 "Finished codegen for target infback9"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target infback9"
 .PHONY : frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/codegen
 
 # clean rule for target.
@@ -1202,7 +1176,7 @@ frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/clean:
 port/CMakeFiles/cpl.dir/all:
 	$(MAKE) $(MAKESILENT) -f port/CMakeFiles/cpl.dir/build.make port/CMakeFiles/cpl.dir/depend
 	$(MAKE) $(MAKESILENT) -f port/CMakeFiles/cpl.dir/build.make port/CMakeFiles/cpl.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=9,10,11,12,13,14,15,16,17,18,19,20,21 "Built target cpl"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=10,11,12,13,14,15,16,17,18,19,20,21,22 "Built target cpl"
 .PHONY : port/CMakeFiles/cpl.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1219,7 +1193,7 @@ cpl: port/CMakeFiles/cpl.dir/rule
 # codegen rule for target.
 port/CMakeFiles/cpl.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f port/CMakeFiles/cpl.dir/build.make port/CMakeFiles/cpl.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=9,10,11,12,13,14,15,16,17,18,19,20,21 "Finished codegen for target cpl"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=10,11,12,13,14,15,16,17,18,19,20,21,22 "Finished codegen for target cpl"
 .PHONY : port/CMakeFiles/cpl.dir/codegen
 
 # clean rule for target.
@@ -1266,12 +1240,12 @@ port/CMakeFiles/cpl_vsi_mem.dir/clean:
 port/CMakeFiles/cpl_iconv.dir/all:
 	$(MAKE) $(MAKESILENT) -f port/CMakeFiles/cpl_iconv.dir/build.make port/CMakeFiles/cpl_iconv.dir/depend
 	$(MAKE) $(MAKESILENT) -f port/CMakeFiles/cpl_iconv.dir/build.make port/CMakeFiles/cpl_iconv.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=22 "Built target cpl_iconv"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target cpl_iconv"
 .PHONY : port/CMakeFiles/cpl_iconv.dir/all
 
 # Build rule for subdir invocation for target.
 port/CMakeFiles/cpl_iconv.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 port/CMakeFiles/cpl_iconv.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : port/CMakeFiles/cpl_iconv.dir/rule
@@ -1283,7 +1257,7 @@ cpl_iconv: port/CMakeFiles/cpl_iconv.dir/rule
 # codegen rule for target.
 port/CMakeFiles/cpl_iconv.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f port/CMakeFiles/cpl_iconv.dir/build.make port/CMakeFiles/cpl_iconv.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=22 "Finished codegen for target cpl_iconv"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target cpl_iconv"
 .PHONY : port/CMakeFiles/cpl_iconv.dir/codegen
 
 # clean rule for target.
@@ -1298,7 +1272,7 @@ port/CMakeFiles/cpl_iconv.dir/clean:
 frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/all:
 	$(MAKE) $(MAKESILENT) -f frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/build.make frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/build.make frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=50,51,52,53,54,55,56,57 "Built target libjpeg"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=49,50,51,52,53,54,55,56 "Built target libjpeg"
 .PHONY : frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1315,7 +1289,7 @@ libjpeg: frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/rule
 # codegen rule for target.
 frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/build.make frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=50,51,52,53,54,55,56,57 "Finished codegen for target libjpeg"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=49,50,51,52,53,54,55,56 "Finished codegen for target libjpeg"
 .PHONY : frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/codegen
 
 # clean rule for target.
@@ -1330,7 +1304,7 @@ frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/clean:
 frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/all:
 	$(MAKE) $(MAKESILENT) -f frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/build.make frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/build.make frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=58,59,60,61,62,63,64,65 "Built target libjpeg12"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=57,58,59,60,61,62,63,64 "Built target libjpeg12"
 .PHONY : frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1347,7 +1321,7 @@ libjpeg12: frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/rule
 # codegen rule for target.
 frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/build.make frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=58,59,60,61,62,63,64,65 "Finished codegen for target libjpeg12"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=57,58,59,60,61,62,63,64 "Finished codegen for target libjpeg12"
 .PHONY : frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/codegen
 
 # clean rule for target.
@@ -1362,7 +1336,7 @@ frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/clean:
 third_party/LercLib/CMakeFiles/lerc.dir/all:
 	$(MAKE) $(MAKESILENT) -f third_party/LercLib/CMakeFiles/lerc.dir/build.make third_party/LercLib/CMakeFiles/lerc.dir/depend
 	$(MAKE) $(MAKESILENT) -f third_party/LercLib/CMakeFiles/lerc.dir/build.make third_party/LercLib/CMakeFiles/lerc.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=49 "Built target lerc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=48 "Built target lerc"
 .PHONY : third_party/LercLib/CMakeFiles/lerc.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1379,7 +1353,7 @@ lerc: third_party/LercLib/CMakeFiles/lerc.dir/rule
 # codegen rule for target.
 third_party/LercLib/CMakeFiles/lerc.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f third_party/LercLib/CMakeFiles/lerc.dir/build.make third_party/LercLib/CMakeFiles/lerc.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=49 "Finished codegen for target lerc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=48 "Finished codegen for target lerc"
 .PHONY : third_party/LercLib/CMakeFiles/lerc.dir/codegen
 
 # clean rule for target.
@@ -1426,7 +1400,7 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/clean:
 frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/all:
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/build.make frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/build.make frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=43,44 "Built target geotiff"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=42,43 "Built target geotiff"
 .PHONY : frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1443,7 +1417,7 @@ geotiff: frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/rule
 # codegen rule for target.
 frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/build.make frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=43,44 "Finished codegen for target geotiff"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=42,43 "Finished codegen for target geotiff"
 .PHONY : frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/codegen
 
 # clean rule for target.
@@ -1458,7 +1432,7 @@ frmts/gtiff/libgeotiff/CMakeFiles/geotiff.dir/clean:
 frmts/gif/giflib/CMakeFiles/giflib.dir/all:
 	$(MAKE) $(MAKESILENT) -f frmts/gif/giflib/CMakeFiles/giflib.dir/build.make frmts/gif/giflib/CMakeFiles/giflib.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/gif/giflib/CMakeFiles/giflib.dir/build.make frmts/gif/giflib/CMakeFiles/giflib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=45 "Built target giflib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=44 "Built target giflib"
 .PHONY : frmts/gif/giflib/CMakeFiles/giflib.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1475,7 +1449,7 @@ giflib: frmts/gif/giflib/CMakeFiles/giflib.dir/rule
 # codegen rule for target.
 frmts/gif/giflib/CMakeFiles/giflib.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/gif/giflib/CMakeFiles/giflib.dir/build.make frmts/gif/giflib/CMakeFiles/giflib.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=45 "Finished codegen for target giflib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=44 "Finished codegen for target giflib"
 .PHONY : frmts/gif/giflib/CMakeFiles/giflib.dir/codegen
 
 # clean rule for target.
@@ -1490,12 +1464,12 @@ frmts/gif/giflib/CMakeFiles/giflib.dir/clean:
 frmts/png/libpng/CMakeFiles/libpng.dir/all:
 	$(MAKE) $(MAKESILENT) -f frmts/png/libpng/CMakeFiles/libpng.dir/build.make frmts/png/libpng/CMakeFiles/libpng.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/png/libpng/CMakeFiles/libpng.dir/build.make frmts/png/libpng/CMakeFiles/libpng.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=68,69 "Built target libpng"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=67,68,69 "Built target libpng"
 .PHONY : frmts/png/libpng/CMakeFiles/libpng.dir/all
 
 # Build rule for subdir invocation for target.
 frmts/png/libpng/CMakeFiles/libpng.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 3
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 frmts/png/libpng/CMakeFiles/libpng.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : frmts/png/libpng/CMakeFiles/libpng.dir/rule
@@ -1507,7 +1481,7 @@ libpng: frmts/png/libpng/CMakeFiles/libpng.dir/rule
 # codegen rule for target.
 frmts/png/libpng/CMakeFiles/libpng.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/png/libpng/CMakeFiles/libpng.dir/build.make frmts/png/libpng/CMakeFiles/libpng.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=68,69 "Finished codegen for target libpng"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=67,68,69 "Finished codegen for target libpng"
 .PHONY : frmts/png/libpng/CMakeFiles/libpng.dir/codegen
 
 # clean rule for target.
@@ -1554,12 +1528,12 @@ alg/CMakeFiles/alg.dir/clean:
 ogr/CMakeFiles/ogr.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/CMakeFiles/ogr.dir/build.make ogr/CMakeFiles/ogr.dir/depend
 	$(MAKE) $(MAKESILENT) -f ogr/CMakeFiles/ogr.dir/build.make ogr/CMakeFiles/ogr.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=78,79,80,81,82,83,84,85,86 "Built target ogr"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=77,78,79,80,81,82,83,84,85,86 "Built target ogr"
 .PHONY : ogr/CMakeFiles/ogr.dir/all
 
 # Build rule for subdir invocation for target.
 ogr/CMakeFiles/ogr.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 9
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 10
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ogr/CMakeFiles/ogr.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : ogr/CMakeFiles/ogr.dir/rule
@@ -1571,7 +1545,7 @@ ogr: ogr/CMakeFiles/ogr.dir/rule
 # codegen rule for target.
 ogr/CMakeFiles/ogr.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/CMakeFiles/ogr.dir/build.make ogr/CMakeFiles/ogr.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=78,79,80,81,82,83,84,85,86 "Finished codegen for target ogr"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=77,78,79,80,81,82,83,84,85,86 "Finished codegen for target ogr"
 .PHONY : ogr/CMakeFiles/ogr.dir/codegen
 
 # clean rule for target.
@@ -1650,7 +1624,7 @@ ogr/CMakeFiles/generate_swq_parser.dir/clean:
 gnm/CMakeFiles/gnm.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gnm/CMakeFiles/gnm.dir/build.make gnm/CMakeFiles/gnm.dir/depend
 	$(MAKE) $(MAKESILENT) -f gnm/CMakeFiles/gnm.dir/build.make gnm/CMakeFiles/gnm.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=46 "Built target gnm"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=45 "Built target gnm"
 .PHONY : gnm/CMakeFiles/gnm.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1667,7 +1641,7 @@ gnm: gnm/CMakeFiles/gnm.dir/rule
 # codegen rule for target.
 gnm/CMakeFiles/gnm.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gnm/CMakeFiles/gnm.dir/build.make gnm/CMakeFiles/gnm.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=46 "Finished codegen for target gnm"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=45 "Finished codegen for target gnm"
 .PHONY : gnm/CMakeFiles/gnm.dir/codegen
 
 # clean rule for target.
@@ -1682,12 +1656,12 @@ gnm/CMakeFiles/gnm.dir/clean:
 gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/build.make gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/depend
 	$(MAKE) $(MAKESILENT) -f gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/build.make gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target gnm_frmts"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=46 "Built target gnm_frmts"
 .PHONY : gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/all
 
 # Build rule for subdir invocation for target.
 gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/rule
@@ -1699,7 +1673,7 @@ gnm_frmts: gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/rule
 # codegen rule for target.
 gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/build.make gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target gnm_frmts"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=46 "Finished codegen for target gnm_frmts"
 .PHONY : gnm/gnm_frmts/CMakeFiles/gnm_frmts.dir/codegen
 
 # clean rule for target.
@@ -1746,12 +1720,12 @@ gnm/gnm_frmts/db/CMakeFiles/gnm_frmts_db.dir/clean:
 gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/build.make gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/depend
 	$(MAKE) $(MAKESILENT) -f gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/build.make gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=47 "Built target gnm_frmts_file"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target gnm_frmts_file"
 .PHONY : gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/all
 
 # Build rule for subdir invocation for target.
 gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/rule
@@ -1763,7 +1737,7 @@ gnm_frmts_file: gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/rule
 # codegen rule for target.
 gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/build.make gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=47 "Finished codegen for target gnm_frmts_file"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target gnm_frmts_file"
 .PHONY : gnm/gnm_frmts/file/CMakeFiles/gnm_frmts_file.dir/codegen
 
 # clean rule for target.
@@ -1810,7 +1784,7 @@ frmts/CMakeFiles/gdal_frmts.dir/clean:
 frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/build.make frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/build.make frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=35,36,37 "Built target gdal_GTIFF"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=34,35,36 "Built target gdal_GTIFF"
 .PHONY : frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1827,7 +1801,7 @@ gdal_GTIFF: frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/rule
 # codegen rule for target.
 frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/build.make frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=35,36,37 "Finished codegen for target gdal_GTIFF"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=34,35,36 "Finished codegen for target gdal_GTIFF"
 .PHONY : frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/codegen
 
 # clean rule for target.
@@ -1839,14 +1813,14 @@ frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/clean:
 # Target rules for target frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir
 
 # All Build rule for target.
-frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/all: frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/all
 frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/all: CMakeFiles/GDAL.dir/all
+frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/all: frmts/jpeg/libjpeg/CMakeFiles/libjpeg.dir/all
 frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/all: frmts/jpeg/libjpeg12/CMakeFiles/libjpeg12.dir/all
 frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/all: third_party/LercLib/CMakeFiles/lerc.dir/all
 frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/all: frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/build.make frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/build.make frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=42 "Built target generate_quant_table_md5sum"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=41 "Built target generate_quant_table_md5sum"
 .PHONY : frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1863,7 +1837,7 @@ generate_quant_table_md5sum: frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.
 # codegen rule for target.
 frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/build.make frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=42 "Finished codegen for target generate_quant_table_md5sum"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=41 "Finished codegen for target generate_quant_table_md5sum"
 .PHONY : frmts/gtiff/CMakeFiles/generate_quant_table_md5sum.dir/codegen
 
 # clean rule for target.
@@ -1910,7 +1884,7 @@ frmts/mem/CMakeFiles/gdal_MEM.dir/clean:
 frmts/vrt/CMakeFiles/gdal_vrt.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/vrt/CMakeFiles/gdal_vrt.dir/build.make frmts/vrt/CMakeFiles/gdal_vrt.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/vrt/CMakeFiles/gdal_vrt.dir/build.make frmts/vrt/CMakeFiles/gdal_vrt.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=40,41 "Built target gdal_vrt"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=39,40 "Built target gdal_vrt"
 .PHONY : frmts/vrt/CMakeFiles/gdal_vrt.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1927,7 +1901,7 @@ gdal_vrt: frmts/vrt/CMakeFiles/gdal_vrt.dir/rule
 # codegen rule for target.
 frmts/vrt/CMakeFiles/gdal_vrt.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/vrt/CMakeFiles/gdal_vrt.dir/build.make frmts/vrt/CMakeFiles/gdal_vrt.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=40,41 "Finished codegen for target gdal_vrt"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=39,40 "Finished codegen for target gdal_vrt"
 .PHONY : frmts/vrt/CMakeFiles/gdal_vrt.dir/codegen
 
 # clean rule for target.
@@ -1942,12 +1916,12 @@ frmts/vrt/CMakeFiles/gdal_vrt.dir/clean:
 frmts/derived/CMakeFiles/gdal_Derived.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/derived/CMakeFiles/gdal_Derived.dir/build.make frmts/derived/CMakeFiles/gdal_Derived.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/derived/CMakeFiles/gdal_Derived.dir/build.make frmts/derived/CMakeFiles/gdal_Derived.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=34 "Built target gdal_Derived"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target gdal_Derived"
 .PHONY : frmts/derived/CMakeFiles/gdal_Derived.dir/all
 
 # Build rule for subdir invocation for target.
 frmts/derived/CMakeFiles/gdal_Derived.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 frmts/derived/CMakeFiles/gdal_Derived.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : frmts/derived/CMakeFiles/gdal_Derived.dir/rule
@@ -1959,7 +1933,7 @@ gdal_Derived: frmts/derived/CMakeFiles/gdal_Derived.dir/rule
 # codegen rule for target.
 frmts/derived/CMakeFiles/gdal_Derived.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/derived/CMakeFiles/gdal_Derived.dir/build.make frmts/derived/CMakeFiles/gdal_Derived.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=34 "Finished codegen for target gdal_Derived"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target gdal_Derived"
 .PHONY : frmts/derived/CMakeFiles/gdal_Derived.dir/codegen
 
 # clean rule for target.
@@ -1974,7 +1948,7 @@ frmts/derived/CMakeFiles/gdal_Derived.dir/clean:
 frmts/hfa/CMakeFiles/gdal_HFA.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/hfa/CMakeFiles/gdal_HFA.dir/build.make frmts/hfa/CMakeFiles/gdal_HFA.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/hfa/CMakeFiles/gdal_HFA.dir/build.make frmts/hfa/CMakeFiles/gdal_HFA.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=38,39 "Built target gdal_HFA"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=37,38 "Built target gdal_HFA"
 .PHONY : frmts/hfa/CMakeFiles/gdal_HFA.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1991,7 +1965,7 @@ gdal_HFA: frmts/hfa/CMakeFiles/gdal_HFA.dir/rule
 # codegen rule for target.
 frmts/hfa/CMakeFiles/gdal_HFA.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/hfa/CMakeFiles/gdal_HFA.dir/build.make frmts/hfa/CMakeFiles/gdal_HFA.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=38,39 "Finished codegen for target gdal_HFA"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=37,38 "Finished codegen for target gdal_HFA"
 .PHONY : frmts/hfa/CMakeFiles/gdal_HFA.dir/codegen
 
 # clean rule for target.
@@ -2007,12 +1981,12 @@ frmts/hfa/CMakeFiles/hfatest.dir/all: CMakeFiles/GDAL.dir/all
 frmts/hfa/CMakeFiles/hfatest.dir/all: frmts/hfa/CMakeFiles/gdal_HFA.dir/all
 	$(MAKE) $(MAKESILENT) -f frmts/hfa/CMakeFiles/hfatest.dir/build.make frmts/hfa/CMakeFiles/hfatest.dir/depend
 	$(MAKE) $(MAKESILENT) -f frmts/hfa/CMakeFiles/hfatest.dir/build.make frmts/hfa/CMakeFiles/hfatest.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target hfatest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=47 "Built target hfatest"
 .PHONY : frmts/hfa/CMakeFiles/hfatest.dir/all
 
 # Build rule for subdir invocation for target.
 frmts/hfa/CMakeFiles/hfatest.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 97
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 98
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 frmts/hfa/CMakeFiles/hfatest.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : frmts/hfa/CMakeFiles/hfatest.dir/rule
@@ -2024,45 +1998,13 @@ hfatest: frmts/hfa/CMakeFiles/hfatest.dir/rule
 # codegen rule for target.
 frmts/hfa/CMakeFiles/hfatest.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f frmts/hfa/CMakeFiles/hfatest.dir/build.make frmts/hfa/CMakeFiles/hfatest.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target hfatest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=47 "Finished codegen for target hfatest"
 .PHONY : frmts/hfa/CMakeFiles/hfatest.dir/codegen
 
 # clean rule for target.
 frmts/hfa/CMakeFiles/hfatest.dir/clean:
 	$(MAKE) $(MAKESILENT) -f frmts/hfa/CMakeFiles/hfatest.dir/build.make frmts/hfa/CMakeFiles/hfatest.dir/clean
 .PHONY : frmts/hfa/CMakeFiles/hfatest.dir/clean
-
-#=============================================================================
-# Target rules for target frmts/http/CMakeFiles/gdal_HTTP.dir
-
-# All Build rule for target.
-frmts/http/CMakeFiles/gdal_HTTP.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
-	$(MAKE) $(MAKESILENT) -f frmts/http/CMakeFiles/gdal_HTTP.dir/build.make frmts/http/CMakeFiles/gdal_HTTP.dir/depend
-	$(MAKE) $(MAKESILENT) -f frmts/http/CMakeFiles/gdal_HTTP.dir/build.make frmts/http/CMakeFiles/gdal_HTTP.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target gdal_HTTP"
-.PHONY : frmts/http/CMakeFiles/gdal_HTTP.dir/all
-
-# Build rule for subdir invocation for target.
-frmts/http/CMakeFiles/gdal_HTTP.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 frmts/http/CMakeFiles/gdal_HTTP.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
-.PHONY : frmts/http/CMakeFiles/gdal_HTTP.dir/rule
-
-# Convenience name for target.
-gdal_HTTP: frmts/http/CMakeFiles/gdal_HTTP.dir/rule
-.PHONY : gdal_HTTP
-
-# codegen rule for target.
-frmts/http/CMakeFiles/gdal_HTTP.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
-	$(MAKE) $(MAKESILENT) -f frmts/http/CMakeFiles/gdal_HTTP.dir/build.make frmts/http/CMakeFiles/gdal_HTTP.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target gdal_HTTP"
-.PHONY : frmts/http/CMakeFiles/gdal_HTTP.dir/codegen
-
-# clean rule for target.
-frmts/http/CMakeFiles/gdal_HTTP.dir/clean:
-	$(MAKE) $(MAKESILENT) -f frmts/http/CMakeFiles/gdal_HTTP.dir/build.make frmts/http/CMakeFiles/gdal_HTTP.dir/clean
-.PHONY : frmts/http/CMakeFiles/gdal_HTTP.dir/clean
 
 #=============================================================================
 # Target rules for target ogr/ogrsf_frmts/CMakeFiles/ogrsf_frmts.dir
@@ -2135,12 +2077,12 @@ ogr/ogrsf_frmts/mem/CMakeFiles/ogr_MEM.dir/clean:
 ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/build.make ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/depend
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/build.make ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=95,96 "Built target ogr_geojson"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=94,95,96 "Built target ogr_geojson"
 .PHONY : ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/all
 
 # Build rule for subdir invocation for target.
 ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 3
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/rule
@@ -2152,7 +2094,7 @@ ogr_geojson: ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/rule
 # codegen rule for target.
 ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/build.make ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=95,96 "Finished codegen for target ogr_geojson"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=94,95,96 "Finished codegen for target ogr_geojson"
 .PHONY : ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/codegen
 
 # clean rule for target.
@@ -2167,12 +2109,12 @@ ogr/ogrsf_frmts/geojson/CMakeFiles/ogr_geojson.dir/clean:
 ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/build.make ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/depend
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/build.make ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=90,91,92,93 "Built target ogr_TAB"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=89,90,91,92,93 "Built target ogr_TAB"
 .PHONY : ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/all
 
 # Build rule for subdir invocation for target.
 ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/rule
@@ -2184,7 +2126,7 @@ ogr_TAB: ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/rule
 # codegen rule for target.
 ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/build.make ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=90,91,92,93 "Finished codegen for target ogr_TAB"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=89,90,91,92,93 "Finished codegen for target ogr_TAB"
 .PHONY : ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/codegen
 
 # clean rule for target.
@@ -2199,12 +2141,12 @@ ogr/ogrsf_frmts/mitab/CMakeFiles/ogr_TAB.dir/clean:
 ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/build.make ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/depend
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/build.make ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=89 "Built target ogr_Shape"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target ogr_Shape"
 .PHONY : ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/all
 
 # Build rule for subdir invocation for target.
 ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/rule
@@ -2216,7 +2158,7 @@ ogr_Shape: ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/rule
 # codegen rule for target.
 ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/build.make ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=89 "Finished codegen for target ogr_Shape"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target ogr_Shape"
 .PHONY : ogr/ogrsf_frmts/shape/CMakeFiles/ogr_Shape.dir/codegen
 
 # clean rule for target.
@@ -2295,12 +2237,12 @@ ogr/ogrsf_frmts/kml/CMakeFiles/ogr_KML.dir/clean:
 ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/build.make ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/depend
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/build.make ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=94 "Built target ogr_VRT"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target ogr_VRT"
 .PHONY : ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/all
 
 # Build rule for subdir invocation for target.
 ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/rule
@@ -2312,7 +2254,7 @@ ogr_VRT: ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/rule
 # codegen rule for target.
 ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/build.make ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=94 "Finished codegen for target ogr_VRT"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target ogr_VRT"
 .PHONY : ogr/ogrsf_frmts/vrt/CMakeFiles/ogr_VRT.dir/codegen
 
 # clean rule for target.
@@ -2359,7 +2301,7 @@ ogr/ogrsf_frmts/generic/CMakeFiles/ogrsf_generic.dir/clean:
 gcore/CMakeFiles/gcore.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gcore/CMakeFiles/gcore.dir/build.make gcore/CMakeFiles/gcore.dir/depend
 	$(MAKE) $(MAKESILENT) -f gcore/CMakeFiles/gcore.dir/build.make gcore/CMakeFiles/gcore.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=24,25,26,27,28,29,30,31,32 "Built target gcore"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=23,24,25,26,27,28,29,30,31 "Built target gcore"
 .PHONY : gcore/CMakeFiles/gcore.dir/all
 
 # Build rule for subdir invocation for target.
@@ -2376,7 +2318,7 @@ gcore: gcore/CMakeFiles/gcore.dir/rule
 # codegen rule for target.
 gcore/CMakeFiles/gcore.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gcore/CMakeFiles/gcore.dir/build.make gcore/CMakeFiles/gcore.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=24,25,26,27,28,29,30,31,32 "Finished codegen for target gcore"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=23,24,25,26,27,28,29,30,31 "Finished codegen for target gcore"
 .PHONY : gcore/CMakeFiles/gcore.dir/codegen
 
 # clean rule for target.
@@ -2391,12 +2333,12 @@ gcore/CMakeFiles/gcore.dir/clean:
 gcore/mdreader/CMakeFiles/gcore_mdreader.dir/all: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gcore/mdreader/CMakeFiles/gcore_mdreader.dir/build.make gcore/mdreader/CMakeFiles/gcore_mdreader.dir/depend
 	$(MAKE) $(MAKESILENT) -f gcore/mdreader/CMakeFiles/gcore_mdreader.dir/build.make gcore/mdreader/CMakeFiles/gcore_mdreader.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=33 "Built target gcore_mdreader"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=32,33 "Built target gcore_mdreader"
 .PHONY : gcore/mdreader/CMakeFiles/gcore_mdreader.dir/all
 
 # Build rule for subdir invocation for target.
 gcore/mdreader/CMakeFiles/gcore_mdreader.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gcore/mdreader/CMakeFiles/gcore_mdreader.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : gcore/mdreader/CMakeFiles/gcore_mdreader.dir/rule
@@ -2408,7 +2350,7 @@ gcore_mdreader: gcore/mdreader/CMakeFiles/gcore_mdreader.dir/rule
 # codegen rule for target.
 gcore/mdreader/CMakeFiles/gcore_mdreader.dir/codegen: CMakeFiles/generate_gdal_version_h.dir/all
 	$(MAKE) $(MAKESILENT) -f gcore/mdreader/CMakeFiles/gcore_mdreader.dir/build.make gcore/mdreader/CMakeFiles/gcore_mdreader.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=33 "Finished codegen for target gcore_mdreader"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=32,33 "Finished codegen for target gcore_mdreader"
 .PHONY : gcore/mdreader/CMakeFiles/gcore_mdreader.dir/codegen
 
 # clean rule for target.
@@ -2455,12 +2397,12 @@ apps/CMakeFiles/appslib.dir/clean:
 scripts/CMakeFiles/completion.dir/all:
 	$(MAKE) $(MAKESILENT) -f scripts/CMakeFiles/completion.dir/build.make scripts/CMakeFiles/completion.dir/depend
 	$(MAKE) $(MAKESILENT) -f scripts/CMakeFiles/completion.dir/build.make scripts/CMakeFiles/completion.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target completion"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=9 "Built target completion"
 .PHONY : scripts/CMakeFiles/completion.dir/all
 
 # Build rule for subdir invocation for target.
 scripts/CMakeFiles/completion.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 scripts/CMakeFiles/completion.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
 .PHONY : scripts/CMakeFiles/completion.dir/rule
@@ -2472,109 +2414,13 @@ completion: scripts/CMakeFiles/completion.dir/rule
 # codegen rule for target.
 scripts/CMakeFiles/completion.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f scripts/CMakeFiles/completion.dir/build.make scripts/CMakeFiles/completion.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target completion"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=9 "Finished codegen for target completion"
 .PHONY : scripts/CMakeFiles/completion.dir/codegen
 
 # clean rule for target.
 scripts/CMakeFiles/completion.dir/clean:
 	$(MAKE) $(MAKESILENT) -f scripts/CMakeFiles/completion.dir/build.make scripts/CMakeFiles/completion.dir/clean
 .PHONY : scripts/CMakeFiles/completion.dir/clean
-
-#=============================================================================
-# Target rules for target doc/CMakeFiles/_copy_other_docs.dir
-
-# All Build rule for target.
-doc/CMakeFiles/_copy_other_docs.dir/all:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/_copy_other_docs.dir/build.make doc/CMakeFiles/_copy_other_docs.dir/depend
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/_copy_other_docs.dir/build.make doc/CMakeFiles/_copy_other_docs.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Built target _copy_other_docs"
-.PHONY : doc/CMakeFiles/_copy_other_docs.dir/all
-
-# Build rule for subdir invocation for target.
-doc/CMakeFiles/_copy_other_docs.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 doc/CMakeFiles/_copy_other_docs.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
-.PHONY : doc/CMakeFiles/_copy_other_docs.dir/rule
-
-# Convenience name for target.
-_copy_other_docs: doc/CMakeFiles/_copy_other_docs.dir/rule
-.PHONY : _copy_other_docs
-
-# codegen rule for target.
-doc/CMakeFiles/_copy_other_docs.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/_copy_other_docs.dir/build.make doc/CMakeFiles/_copy_other_docs.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num= "Finished codegen for target _copy_other_docs"
-.PHONY : doc/CMakeFiles/_copy_other_docs.dir/codegen
-
-# clean rule for target.
-doc/CMakeFiles/_copy_other_docs.dir/clean:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/_copy_other_docs.dir/build.make doc/CMakeFiles/_copy_other_docs.dir/clean
-.PHONY : doc/CMakeFiles/_copy_other_docs.dir/clean
-
-#=============================================================================
-# Target rules for target doc/CMakeFiles/documents.dir
-
-# All Build rule for target.
-doc/CMakeFiles/documents.dir/all: doc/CMakeFiles/_copy_other_docs.dir/all
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/documents.dir/build.make doc/CMakeFiles/documents.dir/depend
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/documents.dir/build.make doc/CMakeFiles/documents.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=23 "Built target documents"
-.PHONY : doc/CMakeFiles/documents.dir/all
-
-# Build rule for subdir invocation for target.
-doc/CMakeFiles/documents.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 doc/CMakeFiles/documents.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
-.PHONY : doc/CMakeFiles/documents.dir/rule
-
-# Convenience name for target.
-documents: doc/CMakeFiles/documents.dir/rule
-.PHONY : documents
-
-# codegen rule for target.
-doc/CMakeFiles/documents.dir/codegen: doc/CMakeFiles/_copy_other_docs.dir/all
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/documents.dir/build.make doc/CMakeFiles/documents.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=23 "Finished codegen for target documents"
-.PHONY : doc/CMakeFiles/documents.dir/codegen
-
-# clean rule for target.
-doc/CMakeFiles/documents.dir/clean:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/documents.dir/build.make doc/CMakeFiles/documents.dir/clean
-.PHONY : doc/CMakeFiles/documents.dir/clean
-
-#=============================================================================
-# Target rules for target doc/CMakeFiles/manpages.dir
-
-# All Build rule for target.
-doc/CMakeFiles/manpages.dir/all:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/manpages.dir/build.make doc/CMakeFiles/manpages.dir/depend
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/manpages.dir/build.make doc/CMakeFiles/manpages.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=77 "Built target manpages"
-.PHONY : doc/CMakeFiles/manpages.dir/all
-
-# Build rule for subdir invocation for target.
-doc/CMakeFiles/manpages.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 1
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 doc/CMakeFiles/manpages.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles 0
-.PHONY : doc/CMakeFiles/manpages.dir/rule
-
-# Convenience name for target.
-manpages: doc/CMakeFiles/manpages.dir/rule
-.PHONY : manpages
-
-# codegen rule for target.
-doc/CMakeFiles/manpages.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/manpages.dir/build.make doc/CMakeFiles/manpages.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/CMakeFiles --progress-num=77 "Finished codegen for target manpages"
-.PHONY : doc/CMakeFiles/manpages.dir/codegen
-
-# clean rule for target.
-doc/CMakeFiles/manpages.dir/clean:
-	$(MAKE) $(MAKESILENT) -f doc/CMakeFiles/manpages.dir/build.make doc/CMakeFiles/manpages.dir/clean
-.PHONY : doc/CMakeFiles/manpages.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

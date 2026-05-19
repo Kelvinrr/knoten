@@ -28304,7 +28304,6 @@ src/CMakeFiles/proj.dir/iso19111/datum.cpp.o: /Users/krodriguez/repos/knoten/min
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_json_streaming_writer.hpp
 
 src/CMakeFiles/proj.dir/iso19111/factory.cpp.o: /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/iso19111/factory.cpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -29157,6 +29156,7 @@ src/CMakeFiles/proj.dir/iso19111/factory.cpp.o: /Users/krodriguez/repos/knoten/m
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wchar.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wctype.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/common.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/coordinateoperation.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/coordinates.hpp \
@@ -29180,7 +29180,6 @@ src/CMakeFiles/proj.dir/iso19111/factory.cpp.o: /Users/krodriguez/repos/knoten/m
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/sqlite3_utils.hpp
 
 src/CMakeFiles/proj.dir/iso19111/internal.cpp.o: /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/iso19111/internal.cpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -30003,6 +30002,7 @@ src/CMakeFiles/proj.dir/iso19111/internal.cpp.o: /Users/krodriguez/repos/knoten/
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wchar.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wctype.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/internal/internal.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/nn.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/util.hpp
@@ -46242,7 +46242,6 @@ src/CMakeFiles/proj.dir/mutex.cpp.o: /Users/krodriguez/repos/knoten/miniset/exte
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_internal.h
 
 src/CMakeFiles/proj.dir/networkfilemanager.cpp.o: /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/networkfilemanager.cpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -47101,6 +47100,7 @@ src/CMakeFiles/proj.dir/networkfilemanager.cpp.o: /Users/krodriguez/repos/knoten
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wchar.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wctype.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/common.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/coordinateoperation.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/internal/internal.hpp \
@@ -50334,7 +50334,6 @@ src/CMakeFiles/proj.dir/pr_list.cpp.o: /Users/krodriguez/repos/knoten/miniset/ex
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_internal.h
 
 src/CMakeFiles/proj.dir/proj_json_streaming_writer.cpp.o: /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_json_streaming_writer.cpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -51127,6 +51126,7 @@ src/CMakeFiles/proj.dir/proj_json_streaming_writer.cpp.o: /Users/krodriguez/repo
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wchar.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wctype.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/nn.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/util.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_json_streaming_writer.hpp
@@ -144410,7 +144410,6 @@ src/CMakeFiles/proj.dir/rtodms.cpp.o: /Users/krodriguez/repos/knoten/miniset/ext
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj_internal.h
 
 src/CMakeFiles/proj.dir/sqlite3_utils.cpp.o: /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/sqlite3_utils.cpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -145232,6 +145231,7 @@ src/CMakeFiles/proj.dir/sqlite3_utils.cpp.o: /Users/krodriguez/repos/knoten/mini
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wchar.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wctype.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/nn.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/util.hpp \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/proj.h \
@@ -161598,8 +161598,6 @@ src/CMakeFiles/proj.dir/zpoly1.cpp.o: /Users/krodriguez/repos/knoten/miniset/ext
 
 /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/internal/tracing.hpp:
 
-/Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h:
-
 /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/iso19111/factory.cpp:
 
 /Users/krodriguez/repos/knoten/miniset/external/PROJ/src/iso19111/datum.cpp:
@@ -161797,6 +161795,8 @@ src/proj_config.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/variant:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/utility:
+
+/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/type_traits:
 

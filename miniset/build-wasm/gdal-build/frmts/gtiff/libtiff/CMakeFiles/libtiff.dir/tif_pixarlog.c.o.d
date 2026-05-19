@@ -63,7 +63,7 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_pixarlog.c.o: \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tiffvers.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_dir.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_predict.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zlib.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zconf.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zconf.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/posix.h

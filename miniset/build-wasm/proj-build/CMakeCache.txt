@@ -66,7 +66,7 @@ CMAKE_CROSSCOMPILING_EMULATOR:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset
 CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS:FILEPATH=CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND
 
 //Flags used by the CXX compiler during all build types.
-CMAKE_CXX_FLAGS:STRING=-ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -stdlib=libc++ -fvisibility-inlines-hidden -fmessage-length=0 -isystem /Users/krodriguez/miniforge3/envs/miniset/include
+CMAKE_CXX_FLAGS:STRING=-fexceptions
 
 //Flags used by the CXX compiler during DEBUG builds.
 CMAKE_CXX_FLAGS_DEBUG:STRING=-g
@@ -87,7 +87,7 @@ CMAKE_CXX_STANDARD:STRING=11
 CMAKE_C_COMPILER_CLANG_SCAN_DEPS:FILEPATH=CMAKE_C_COMPILER_CLANG_SCAN_DEPS-NOTFOUND
 
 //Flags used by the C compiler during all build types.
-CMAKE_C_FLAGS:STRING=-ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include
+CMAKE_C_FLAGS:STRING=-fexceptions
 
 //Flags used by the C compiler during DEBUG builds.
 CMAKE_C_FLAGS_DEBUG:STRING=-g
@@ -384,11 +384,11 @@ PROJ_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 PROJ_SOURCE_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/external/PROJ
 
-//Path to a file.
-SQLite3_INCLUDE_DIR:PATH=/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include
+//No help, variable specified on the command line.
+SQLITE3_INCLUDE_DIR:UNINITIALIZED=/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include
 
-//Path to a library.
-SQLite3_LIBRARY:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten/libsqlite3.a
+//No help, variable specified on the command line.
+SQLITE3_LIBRARY:UNINITIALIZED=/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/lib/libsqlite3.a
 
 //Use ccache (or clcache for MSVC) to compile C/C++ objects
 USE_CCACHE:BOOL=OFF
@@ -520,8 +520,6 @@ CMAKE_INSTALL_SYSCONFDIR-ADVANCED:INTERNAL=1
 CMAKE_LINKER-ADVANCED:INTERNAL=1
 //Name of CMakeLists files to read
 CMAKE_LIST_FILE_NAME:INTERNAL=CMakeLists.txt
-//ADVANCED property for variable: CMAKE_MAKE_PROGRAM
-CMAKE_MAKE_PROGRAM-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS
 CMAKE_MODULE_LINKER_FLAGS-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_DEBUG
@@ -601,7 +599,7 @@ EMSCRIPTEN:INTERNAL=1
 //ADVANCED property for variable: ENABLE_TIFF
 ENABLE_TIFF-ADVANCED:INTERNAL=1
 //Details about finding SQLite3
-FIND_PACKAGE_MESSAGE_DETAILS_SQLite3:INTERNAL=[/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten/libsqlite3.a][/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include][v3.39.0()]
+FIND_PACKAGE_MESSAGE_DETAILS_SQLite3:INTERNAL=[/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/lib/libsqlite3.a][/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include][v3.45.1()]
 //Have library dl
 HAVE_LIBDL:INTERNAL=
 //Have library m
@@ -651,10 +649,6 @@ PC_SQLite3_sqlite3_VERSION:INTERNAL=
 PKG_CONFIG_ARGN-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: PKG_CONFIG_EXECUTABLE
 PKG_CONFIG_EXECUTABLE-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: SQLite3_INCLUDE_DIR
-SQLite3_INCLUDE_DIR-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: SQLite3_LIBRARY
-SQLite3_LIBRARY-ADVANCED:INTERNAL=1
 //Result of TRY_COMPILE
 THREADS_HAVE_PTHREAD_ARG:INTERNAL=FALSE
 //CMAKE_INSTALL_PREFIX during last run

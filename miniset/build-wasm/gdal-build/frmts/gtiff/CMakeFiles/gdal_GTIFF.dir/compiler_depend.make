@@ -5090,6 +5090,15 @@ frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/gt_wkt_srs.cpp.o: /Users/krodriguez/repos/
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/sys/stat.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/ctype.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_asm.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_js.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_macros.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_types.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/emscripten.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/promise.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/version.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/wget.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/errno.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/inttypes.h \
@@ -16943,6 +16952,16 @@ frmts/gtiff/CMakeFiles/gdal_GTIFF.dir/tifvsi.cpp.o: /Users/krodriguez/repos/knot
 
 /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/include/proj.h:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/wget.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_types.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_macros.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_js.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten.h:
+
 /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/gt_wkt_srs.cpp:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/gt_jpeg_copy.h:
@@ -17555,6 +17574,8 @@ gcore/gdal_version.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__tree:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/promise.h:
+
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/cstddef:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__thread/id.h:
@@ -17989,6 +18010,8 @@ gcore/gdal_version.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__exception/terminate.h:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_asm.h:
+
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__type_traits/unwrap_ref.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__memory/align.h:
@@ -18148,6 +18171,8 @@ gcore/gdal_version.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/pstl_fill.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit/bit_ceil.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/emscripten.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit/bit_cast.h:
 
@@ -18552,6 +18577,8 @@ port/cpl_config.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/pstl_for_each.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/pointer_to_binary_function.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/version.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h:
 

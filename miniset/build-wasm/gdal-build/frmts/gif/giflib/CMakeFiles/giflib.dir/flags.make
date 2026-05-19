@@ -6,5 +6,5 @@ C_DEFINES = -DGDAL_COMPILATION -DHAVE_INTTYPES_H -DHAVE_STDINT_H -DRENAME_INTERN
 
 C_INCLUDES = 
 
-C_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
+C_FLAGS = -fexceptions -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
 

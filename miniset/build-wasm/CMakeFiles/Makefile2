@@ -64,6 +64,7 @@ CMAKE_BINARY_DIR = /Users/krodriguez/repos/knoten/miniset/build-wasm
 
 # The main recursive "all" target.
 all: CMakeFiles/miniset.dir/all
+all: CMakeFiles/sqlite_external.dir/all
 all: CMakeFiles/proj_external.dir/all
 all: CMakeFiles/gdal_external.dir/all
 all: CMakeFiles/miniset_wasm.dir/all
@@ -73,6 +74,7 @@ all: examples/all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/miniset.dir/codegen
+codegen: CMakeFiles/sqlite_external.dir/codegen
 codegen: CMakeFiles/proj_external.dir/codegen
 codegen: CMakeFiles/gdal_external.dir/codegen
 codegen: CMakeFiles/miniset_wasm.dir/codegen
@@ -87,6 +89,7 @@ preinstall: examples/preinstall
 
 # The main recursive "clean" target.
 clean: CMakeFiles/miniset.dir/clean
+clean: CMakeFiles/sqlite_external.dir/clean
 clean: CMakeFiles/proj_external.dir/clean
 clean: CMakeFiles/gdal_external.dir/clean
 clean: CMakeFiles/miniset_wasm.dir/clean
@@ -165,18 +168,50 @@ CMakeFiles/miniset.dir/clean:
 .PHONY : CMakeFiles/miniset.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/sqlite_external.dir
+
+# All Build rule for target.
+CMakeFiles/sqlite_external.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sqlite_external.dir/build.make CMakeFiles/sqlite_external.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sqlite_external.dir/build.make CMakeFiles/sqlite_external.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=51,52,53,54,55,56,57,58 "Built target sqlite_external"
+.PHONY : CMakeFiles/sqlite_external.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/sqlite_external.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 8
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/sqlite_external.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 0
+.PHONY : CMakeFiles/sqlite_external.dir/rule
+
+# Convenience name for target.
+sqlite_external: CMakeFiles/sqlite_external.dir/rule
+.PHONY : sqlite_external
+
+# codegen rule for target.
+CMakeFiles/sqlite_external.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sqlite_external.dir/build.make CMakeFiles/sqlite_external.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=51,52,53,54,55,56,57,58 "Finished codegen for target sqlite_external"
+.PHONY : CMakeFiles/sqlite_external.dir/codegen
+
+# clean rule for target.
+CMakeFiles/sqlite_external.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sqlite_external.dir/build.make CMakeFiles/sqlite_external.dir/clean
+.PHONY : CMakeFiles/sqlite_external.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/proj_external.dir
 
 # All Build rule for target.
-CMakeFiles/proj_external.dir/all:
+CMakeFiles/proj_external.dir/all: CMakeFiles/sqlite_external.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj_external.dir/build.make CMakeFiles/proj_external.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj_external.dir/build.make CMakeFiles/proj_external.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=42,43,44,45,46,47,48,49 "Built target proj_external"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=43,44,45,46,47,48,49,50 "Built target proj_external"
 .PHONY : CMakeFiles/proj_external.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/proj_external.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 8
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 16
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/proj_external.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 0
 .PHONY : CMakeFiles/proj_external.dir/rule
@@ -186,9 +221,9 @@ proj_external: CMakeFiles/proj_external.dir/rule
 .PHONY : proj_external
 
 # codegen rule for target.
-CMakeFiles/proj_external.dir/codegen:
+CMakeFiles/proj_external.dir/codegen: CMakeFiles/sqlite_external.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj_external.dir/build.make CMakeFiles/proj_external.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=42,43,44,45,46,47,48,49 "Finished codegen for target proj_external"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=43,44,45,46,47,48,49,50 "Finished codegen for target proj_external"
 .PHONY : CMakeFiles/proj_external.dir/codegen
 
 # clean rule for target.
@@ -208,7 +243,7 @@ CMakeFiles/gdal_external.dir/all: CMakeFiles/proj_external.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/gdal_external.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 16
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 24
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/gdal_external.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 0
 .PHONY : CMakeFiles/gdal_external.dir/rule
@@ -232,16 +267,17 @@ CMakeFiles/gdal_external.dir/clean:
 # Target rules for target CMakeFiles/miniset_wasm.dir
 
 # All Build rule for target.
+CMakeFiles/miniset_wasm.dir/all: CMakeFiles/sqlite_external.dir/all
 CMakeFiles/miniset_wasm.dir/all: CMakeFiles/proj_external.dir/all
 CMakeFiles/miniset_wasm.dir/all: CMakeFiles/gdal_external.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniset_wasm.dir/build.make CMakeFiles/miniset_wasm.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniset_wasm.dir/build.make CMakeFiles/miniset_wasm.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41 "Built target miniset_wasm"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42 "Built target miniset_wasm"
 .PHONY : CMakeFiles/miniset_wasm.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/miniset_wasm.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 33
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 42
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/miniset_wasm.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles 0
 .PHONY : CMakeFiles/miniset_wasm.dir/rule
@@ -251,10 +287,11 @@ miniset_wasm: CMakeFiles/miniset_wasm.dir/rule
 .PHONY : miniset_wasm
 
 # codegen rule for target.
+CMakeFiles/miniset_wasm.dir/codegen: CMakeFiles/sqlite_external.dir/all
 CMakeFiles/miniset_wasm.dir/codegen: CMakeFiles/proj_external.dir/all
 CMakeFiles/miniset_wasm.dir/codegen: CMakeFiles/gdal_external.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniset_wasm.dir/build.make CMakeFiles/miniset_wasm.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41 "Finished codegen for target miniset_wasm"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42 "Finished codegen for target miniset_wasm"
 .PHONY : CMakeFiles/miniset_wasm.dir/codegen
 
 # clean rule for target.

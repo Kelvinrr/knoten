@@ -23,7 +23,10 @@
 // Include DEM support
 #include "surface/dem.hpp"
 #include <gdal_priv.h>
+#include <ogr_srs_api.h>
 #include <cpl_conv.h>
+// Include custom PROJ wrapper (works without database)
+#include "wasm/proj_wrapper.hpp"
 #endif
 
 #ifdef MINISET_HAS_PROJ
@@ -330,28 +333,38 @@ static bool gdal_proj_configured = false;
 
 EMSCRIPTEN_KEEPALIVE
 extern "C" void configure_gdal_proj() {
+    std::cerr << "[DEBUG 1] Entered configure_gdal_proj" << std::endl;
+
     if (gdal_proj_configured) {
+        std::cerr << "[DEBUG 2] Already configured, returning" << std::endl;
         return;  // Already configured
     }
 
+    std::cerr << "[DEBUG 3] Starting configuration" << std::endl;
     std::cerr << "=== Configuring GDAL/PROJ after file extraction ===" << std::endl;
 
 #ifdef MINISET_HAS_PROJ
-    // Set PROJ_DATA environment variable FIRST so GDAL's internal PROJ usage can find database
+    std::cerr << "[DEBUG 4] Setting PROJ environment variables" << std::endl;
+    // Set PROJ paths to /usr/share/proj (matching gdal3.js convention)
     EM_ASM(
-        ENV['PROJ_DATA'] = '/proj';
-        ENV['PROJ_LIB'] = '/proj';
-        console.log('PROJ environment set to /proj');
+        ENV['PROJ_DATA'] = '/usr/share/proj';
+        ENV['PROJ_LIB'] = '/usr/share/proj';
+        console.log('PROJ environment set to /usr/share/proj');
     );
 
+    std::cerr << "[DEBUG 5] Calling CPLSetConfigOption for PROJ" << std::endl;
     // Set via CPL config options (used by GDAL's PROJ integration)
-    CPLSetConfigOption("PROJ_DATA", "/proj");
-    CPLSetConfigOption("PROJ_LIB", "/proj");
+    CPLSetConfigOption("PROJ_DATA", "/usr/share/proj");
+    std::cerr << "[DEBUG 6] Set PROJ_DATA" << std::endl;
+    CPLSetConfigOption("PROJ_LIB", "/usr/share/proj");
+    std::cerr << "[DEBUG 7] Set PROJ_LIB" << std::endl;
 
     // Initialize PROJ to verify database is accessible
+    std::cerr << "[DEBUG 8] About to call proj_context_create() - THIS MAY CRASH" << std::endl;
     PJ_CONTEXT* ctx = proj_context_create();
+    std::cerr << "[DEBUG 9] proj_context_create() returned: " << ctx << std::endl;
     if (ctx) {
-        const char* search_paths[] = {"/proj", nullptr};
+        const char* search_paths[] = {"/usr/share/proj", nullptr};
         proj_context_set_search_paths(ctx, 1, search_paths);
 
         const char* db_path = proj_context_get_database_path(ctx);
@@ -366,19 +379,28 @@ extern "C" void configure_gdal_proj() {
 #endif
 
 #ifdef MINISET_HAS_GDAL
-    // GDAL_DATA environment and config
+    // GDAL_DATA set to /usr/share/gdal (matching gdal3.js convention)
     EM_ASM(
-        ENV['GDAL_DATA'] = '/gdal';
-        console.log('GDAL_DATA set to /gdal');
+        ENV['GDAL_DATA'] = '/usr/share/gdal';
+        ENV['GDAL_NUM_THREADS'] = '0';  // Critical: Disable threading (like gdal3.js)
+        console.log('GDAL_DATA set to /usr/share/gdal');
+        console.log('GDAL_NUM_THREADS set to 0 (threading disabled)');
     );
 
-    CPLSetConfigOption("GDAL_DATA", "/gdal");
+    CPLSetConfigOption("GDAL_DATA", "/usr/share/gdal");
 
-    // Add /gdal to GDAL's file finder search path - this is critical!
-    CPLPushFinderLocation("/gdal");
+    // Add /usr/share/gdal to GDAL's file finder search path - this is critical!
+    CPLPushFinderLocation("/usr/share/gdal");
 
-    std::cerr << "CPL config set: GDAL_DATA at /gdal" << std::endl;
-    std::cerr << "Added /gdal to CPL file finder search path" << std::endl;
+    // Set PROJ search paths for GDAL's OGRSpatialReference (spatial reference system)
+    std::cerr << "[DEBUG] About to call OSRSetPROJSearchPaths" << std::endl;
+    const char* proj_paths[] = {"/usr/share/proj", nullptr};
+    OSRSetPROJSearchPaths(proj_paths);
+    std::cerr << "[DEBUG] OSRSetPROJSearchPaths completed" << std::endl;
+
+    std::cerr << "CPL config set: GDAL_DATA at /usr/share/gdal" << std::endl;
+    std::cerr << "Added /usr/share/gdal to CPL file finder search path" << std::endl;
+    std::cerr << "Set OSR PROJ search paths to /usr/share/proj" << std::endl;
 
     // Now register GDAL drivers with correct paths already configured
     GDALAllRegister();
@@ -431,14 +453,14 @@ extern "C" void configure_gdal_proj() {
 }
 
 #ifdef MINISET_HAS_GDAL
-// No wrapper functions needed - using Embind class bindings directly
+// No C function for extraction - GDALGetProjectionRef crashes in WASM
+// Spatial reference must be extracted outside WASM or set manually via setProj()
 #endif // MINISET_HAS_GDAL
 
 EMSCRIPTEN_BINDINGS(miniset) {
     // Call initialization on module load
     miniset_module_init();
-
-    // Standalone functions matching C++ API
+#if 0
     function("createCsmFromISD", &createCsmFromISD_JS);
     function("createCsmFromStateString", &createCsmFromStateString_JS);
     function("getModelState", &getModelState_JS);
@@ -451,25 +473,36 @@ EMSCRIPTEN_BINDINGS(miniset) {
     function("getImageIdentifier", &getImageIdentifier_JS);
     function("getSensorState", &getSensorState_JS);
     function("deleteModel", &deleteModel_JS);
+#endif
 
 #ifdef MINISET_HAS_GDAL
+
     // DEM type enum
     enum_<surface::DEMType>("DEMType")
         .value("HEIGHT", surface::DEMType::HEIGHT)
         .value("RADIUS", surface::DEMType::RADIUS);
 
-    // EllipsoidDEM class (base implementation)
+    // EllipsoidDEM base class
     class_<surface::EllipsoidDEM>("EllipsoidDEM")
+        .constructor<double, double>()
         .function("getHeight", &surface::EllipsoidDEM::getHeight)
         .function("getRadius", &surface::EllipsoidDEM::getRadius)
         .function("getSemiMajorA", &surface::EllipsoidDEM::getSemiMajorA)
         .function("getSemiMajorB", &surface::EllipsoidDEM::getSemiMajorB)
         .function("getSemiMinorC", &surface::EllipsoidDEM::getSemiMinorC);
 
-    // GdalDEM class - inherits from EllipsoidDEM
+    // GdalDEM class (inherits from EllipsoidDEM)
     class_<surface::GdalDEM, base<surface::EllipsoidDEM>>("GdalDEM")
         .constructor<const std::string&, surface::DEMType>()
-        .constructor<const std::string&>()  // Default to HEIGHT
-        .function("getRasterValue", &surface::GdalDEM::getRasterValue);
+        .constructor<const std::string&, surface::DEMType, double, double>()
+        .function("setEllipsoid", &surface::GdalDEM::setEllipsoid)
+        .function("getHeight", &surface::GdalDEM::getHeight)
+        .function("getRadius", &surface::GdalDEM::getRadius)
+        .function("getRasterValue", &surface::GdalDEM::getRasterValue)
+        .function("getSemiMajorA", &surface::GdalDEM::getSemiMajorA)
+        .function("getSemiMajorB", &surface::GdalDEM::getSemiMajorB)
+        .function("getSemiMinorC", &surface::GdalDEM::getSemiMinorC);
+
 #endif
 }
+

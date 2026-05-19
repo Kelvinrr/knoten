@@ -30,7 +30,7 @@ set(CMAKE_AR "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/em
 set(CMAKE_CXX_COMPILER_AR "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/emar")
 set(CMAKE_RANLIB "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/emranlib")
 set(CMAKE_CXX_COMPILER_RANLIB "/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/emranlib")
-set(CMAKE_LINKER "/Users/krodriguez/miniforge3/envs/miniset/bin/ld.lld")
+set(CMAKE_LINKER "/usr/bin/ld")
 set(CMAKE_LINKER_LINK "")
 set(CMAKE_LINKER_LLD "")
 set(CMAKE_CXX_COMPILER_LINKER "")

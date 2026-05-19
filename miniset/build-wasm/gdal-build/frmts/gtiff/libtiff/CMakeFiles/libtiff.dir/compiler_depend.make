@@ -1220,8 +1220,6 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_jpeg_12.c.o: /Users/krodriguez/re
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_port.h
 
 frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_lerc.c.o: /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_lerc.c \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zconf.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zlib.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -1275,6 +1273,8 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_lerc.c.o: /Users/krodriguez/repos
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zconf.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zlib.h \
   port/cpl_config.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/gdal_libtiff_symbol_rename.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_config.h \
@@ -1745,8 +1745,6 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_packbits.c.o: /Users/krodriguez/r
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_port.h
 
 frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_pixarlog.c.o: /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_pixarlog.c \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zconf.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zlib.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -1800,6 +1798,8 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_pixarlog.c.o: /Users/krodriguez/r
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zconf.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zlib.h \
   port/cpl_config.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/gdal_libtiff_symbol_rename.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_config.h \
@@ -2590,8 +2590,6 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_write.c.o: /Users/krodriguez/repo
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_port.h
 
 frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_zip.c.o: /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_zip.c \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zconf.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zlib.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -2645,6 +2643,8 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_zip.c.o: /Users/krodriguez/repos/
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zconf.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zlib.h \
   port/cpl_config.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/gdal_libtiff_symbol_rename.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_config.h \
@@ -2755,13 +2755,13 @@ frmts/gtiff/libtiff/CMakeFiles/libtiff.dir/tif_zstd.c.o: /Users/krodriguez/repos
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/uvcode.h:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zlib.h:
+
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_strip.c:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/posix.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/zconf.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_lerc.c:
 
@@ -2913,6 +2913,8 @@ port/cpl_config.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/math.h:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zconf.h:
+
 /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdint.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/gtiff/libtiff/tif_compress.c:
@@ -2962,8 +2964,6 @@ port/cpl_config.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/inttypes.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/errno.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/zlib.h:
 
 frmts/jpeg/libjpeg12/jmorecfg.h:
 

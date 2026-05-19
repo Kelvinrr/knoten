@@ -1,8 +1,8 @@
 frmts/zlib/contrib/infback9/CMakeFiles/infback9.dir/infback9.c.o: \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/zlib/contrib/infback9/infback9.c \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/zlib/contrib/infback9/minified_zutil.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zlib.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zconf.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zconf.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stddef.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stddef.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stddef_header_macro.h \

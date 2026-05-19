@@ -825,4 +825,4 @@ src/CMakeFiles/proj.dir/iso19111/internal.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/print \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/sstream \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h

@@ -7,11 +7,11 @@ C_DEFINES = -DPROJ_DATA=\"/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm
 
 C_INCLUDES = @CMakeFiles/proj.dir/includes_C.rsp
 
-C_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include -O3 -DNDEBUG -std=c99 -fvisibility=hidden -Wall -Wdate-time -Werror=format-security -Werror=vla -Wextra -Wformat -Wmissing-declarations -Wshadow -Wswitch -Wunused-parameter -Wcomma -Wdeprecated -Wdocumentation -Wno-documentation-deprecated-sync -Wfloat-conversion -Wlogical-op-parentheses -Wmissing-prototypes -Wc11-extensions
+C_FLAGS = -fexceptions -O3 -DNDEBUG -std=c99 -fvisibility=hidden -Wall -Wdate-time -Werror=format-security -Werror=vla -Wextra -Wformat -Wmissing-declarations -Wshadow -Wswitch -Wunused-parameter -Wcomma -Wdeprecated -Wdocumentation -Wno-documentation-deprecated-sync -Wfloat-conversion -Wlogical-op-parentheses -Wmissing-prototypes -Wc11-extensions
 
 CXX_DEFINES = -DPROJ_DATA=\"/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/share/proj\" -DPROJ_DLL=""
 
 CXX_INCLUDES = @CMakeFiles/proj.dir/includes_CXX.rsp
 
-CXX_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -stdlib=libc++ -fvisibility-inlines-hidden -fmessage-length=0 -isystem /Users/krodriguez/miniforge3/envs/miniset/include -O3 -DNDEBUG -std=c++11 -fvisibility=hidden -Wall -Wdate-time -Werror=format-security -Werror=vla -Wextra -Wformat -Wmissing-declarations -Wshadow -Wswitch -Wunused-parameter -Wcomma -Wdeprecated -Wdocumentation -Wno-documentation-deprecated-sync -Wfloat-conversion -Wlogical-op-parentheses -Weffc++ -Wextra-semi -Woverloaded-virtual -Wshorten-64-to-32 -Wunused-private-field -Wzero-as-null-pointer-constant
+CXX_FLAGS = -fexceptions -O3 -DNDEBUG -std=c++11 -fvisibility=hidden -Wall -Wdate-time -Werror=format-security -Werror=vla -Wextra -Wformat -Wmissing-declarations -Wshadow -Wswitch -Wunused-parameter -Wcomma -Wdeprecated -Wdocumentation -Wno-documentation-deprecated-sync -Wfloat-conversion -Wlogical-op-parentheses -Weffc++ -Wextra-semi -Woverloaded-virtual -Wshorten-64-to-32 -Wunused-private-field -Wzero-as-null-pointer-constant
 

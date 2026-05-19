@@ -6,5 +6,5 @@ C_DEFINES = -DGDAL_COMPILATION -DPNG_ARM_NEON_IMPLEMENTATION=0 -DPNG_ARM_NEON_OP
 
 C_INCLUDES = 
 
-C_FLAGS = -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
+C_FLAGS = -fexceptions -fvisibility=hidden -O3 -DNDEBUG -std=gnu99
 

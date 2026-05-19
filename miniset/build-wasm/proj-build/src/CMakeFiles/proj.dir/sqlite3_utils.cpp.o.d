@@ -430,7 +430,7 @@ src/CMakeFiles/proj.dir/sqlite3_utils.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__iterator/unreachable_sentinel.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__iterator/wrap_iter.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/stdexcept \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h \
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdarg.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdarg.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdarg.h \

@@ -14,6 +14,9 @@
 # EXTERNAL cache entries
 ########################
 
+//No help, variable specified on the command line.
+ACCEPT_MISSING_SQLITE3_MUTEX_ALLOC:UNINITIALIZED=ON
+
 //ant executable for Java binding
 ANT:FILEPATH=ANT-NOTFOUND
 
@@ -62,9 +65,6 @@ BUILD_APPS:BOOL=OFF
 //Build documentation
 BUILD_DOCS:BOOL=ON
 
-//Builds the googlemock subproject
-BUILD_GMOCK:BOOL=ON
-
 //Build Python bindings
 BUILD_PYTHON_BINDINGS:BOOL=OFF
 
@@ -94,7 +94,7 @@ CLANG_TIDY_ENABLED:BOOL=OFF
 CLANG_TIDY_WARNINGS_AS_ERRORS:STRING=clang-analyzer-alpha.unix.cstring.*
 
 //Path to a program.
-CMAKE_ADDR2LINE:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/llvm-addr2line
+CMAKE_ADDR2LINE:FILEPATH=CMAKE_ADDR2LINE-NOTFOUND
 
 //Choose the type of build, options are: None Debug Release RelWithDebInfo
 // MinSizeRel ...
@@ -103,14 +103,11 @@ CMAKE_BUILD_TYPE:STRING=Release
 //Enable/Disable color output during build.
 CMAKE_COLOR_MAKEFILE:BOOL=ON
 
-//Path to the emulator for the target system.
-CMAKE_CROSSCOMPILING_EMULATOR:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/node
-
 //`clang-scan-deps` dependency scanner
 CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS:FILEPATH=CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND
 
 //Flags used by the CXX compiler during all build types.
-CMAKE_CXX_FLAGS:STRING=-ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -stdlib=libc++ -fvisibility-inlines-hidden -fmessage-length=0 -isystem /Users/krodriguez/miniforge3/envs/miniset/include
+CMAKE_CXX_FLAGS:STRING=-fexceptions
 
 //Flags used by the CXX compiler during DEBUG builds.
 CMAKE_CXX_FLAGS_DEBUG:STRING=-g
@@ -128,7 +125,7 @@ CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
 CMAKE_C_COMPILER_CLANG_SCAN_DEPS:FILEPATH=CMAKE_C_COMPILER_CLANG_SCAN_DEPS-NOTFOUND
 
 //Flags used by the C compiler during all build types.
-CMAKE_C_FLAGS:STRING=-ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem /Users/krodriguez/miniforge3/envs/miniset/include
+CMAKE_C_FLAGS:STRING=-fexceptions
 
 //Flags used by the C compiler during DEBUG builds.
 CMAKE_C_FLAGS_DEBUG:STRING=-g
@@ -143,10 +140,10 @@ CMAKE_C_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
 CMAKE_C_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
 
 //Path to a program.
-CMAKE_DLLTOOL:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/llvm-dlltool
+CMAKE_DLLTOOL:FILEPATH=CMAKE_DLLTOOL-NOTFOUND
 
 //Flags used by the linker during all build types.
-CMAKE_EXE_LINKER_FLAGS:STRING=-Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/krodriguez/miniforge3/envs/miniset/lib -L/Users/krodriguez/miniforge3/envs/miniset/lib
+CMAKE_EXE_LINKER_FLAGS:STRING=
 
 //Flags used by the linker during DEBUG builds.
 CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=
@@ -218,14 +215,14 @@ CMAKE_INSTALL_SHAREDSTATEDIR:PATH=com
 CMAKE_INSTALL_SYSCONFDIR:PATH=etc
 
 //Path to a program.
-CMAKE_LINKER:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/ld.lld
+CMAKE_LINKER:FILEPATH=/usr/bin/ld
 
 //No help, variable specified on the command line.
 CMAKE_MAKE_PROGRAM:UNINITIALIZED=/Users/krodriguez/miniforge3/envs/miniset/bin/make
 
 //Flags used by the linker during the creation of modules during
 // all build types.
-CMAKE_MODULE_LINKER_FLAGS:STRING=-Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/krodriguez/miniforge3/envs/miniset/lib -L/Users/krodriguez/miniforge3/envs/miniset/lib
+CMAKE_MODULE_LINKER_FLAGS:STRING=
 
 //Flags used by the linker during the creation of modules during
 // DEBUG builds.
@@ -244,13 +241,10 @@ CMAKE_MODULE_LINKER_FLAGS_RELEASE:STRING=
 CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 
 //Path to a program.
-CMAKE_OBJCOPY:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/llvm-objcopy
+CMAKE_OBJCOPY:FILEPATH=CMAKE_OBJCOPY-NOTFOUND
 
 //Path to a program.
-CMAKE_OBJDUMP:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/llvm-objdump
-
-//No help, variable specified on the command line.
-CMAKE_PREFIX_PATH:UNINITIALIZED=/Users/krodriguez/repos/knoten/miniset/build-wasm
+CMAKE_OBJDUMP:FILEPATH=/usr/bin/objdump
 
 //Value Computed by CMake
 CMAKE_PROJECT_COMPAT_VERSION:STATIC=
@@ -267,27 +261,12 @@ CMAKE_PROJECT_NAME:STATIC=gdal
 //Value Computed by CMake
 CMAKE_PROJECT_SPDX_LICENSE:STATIC=
 
-//Value Computed by CMake
-CMAKE_PROJECT_VERSION:STATIC=1.12.1
-
-//Value Computed by CMake
-CMAKE_PROJECT_VERSION_MAJOR:STATIC=1
-
-//Value Computed by CMake
-CMAKE_PROJECT_VERSION_MINOR:STATIC=12
-
-//Value Computed by CMake
-CMAKE_PROJECT_VERSION_PATCH:STATIC=1
-
-//Value Computed by CMake
-CMAKE_PROJECT_VERSION_TWEAK:STATIC=
-
 //Path to a program.
-CMAKE_READELF:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/llvm-readelf
+CMAKE_READELF:FILEPATH=CMAKE_READELF-NOTFOUND
 
 //Flags used by the linker during the creation of shared libraries
 // during all build types.
-CMAKE_SHARED_LINKER_FLAGS:STRING=-Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/krodriguez/miniforge3/envs/miniset/lib -L/Users/krodriguez/miniforge3/envs/miniset/lib
+CMAKE_SHARED_LINKER_FLAGS:STRING=
 
 //Flags used by the linker during the creation of shared libraries
 // during DEBUG builds.
@@ -333,7 +312,7 @@ CMAKE_STATIC_LINKER_FLAGS_RELEASE:STRING=
 CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 
 //Path to a program.
-CMAKE_STRIP:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/llvm-strip
+CMAKE_STRIP:FILEPATH=/usr/bin/strip
 
 //Path to a program.
 CMAKE_TAPI:FILEPATH=CMAKE_TAPI-NOTFOUND
@@ -350,13 +329,6 @@ CMAKE_TRY_COMPILE_TARGET_TYPE:UNINITIALIZED=STATIC_LIBRARY
 // Studio IDE projects all commands are done without /nologo.
 CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 
-//Path to the coverage program that CTest uses for performing coverage
-// inspection
-COVERAGE_COMMAND:FILEPATH=/usr/bin/gcov
-
-//Extra command line flags to pass to the coverage tool
-COVERAGE_EXTRA_FLAGS:STRING=-l
-
 //Path to a file.
 CRYPTOPP_INCLUDE_DIR:PATH=CRYPTOPP_INCLUDE_DIR-NOTFOUND
 
@@ -366,23 +338,23 @@ CSHARP_MONO:BOOL=OFF
 //C# target platform: x86, x64, anycpu, or itanium
 CSHARP_PLATFORM:STRING=anycpu
 
-//How many times to retry timed-out CTest submissions.
-CTEST_SUBMIT_RETRY_COUNT:STRING=3
+//The directory containing a CMake configuration file for CURL.
+CURL_DIR:PATH=CURL_DIR-NOTFOUND
 
-//How long to wait between timed-out CTest submissions.
-CTEST_SUBMIT_RETRY_DELAY:STRING=5
+//Path to a file.
+CURL_INCLUDE_DIR:PATH=CURL_INCLUDE_DIR-NOTFOUND
 
-//No help, variable specified on the command line.
-CURL_DIR:UNINITIALIZED=/Users/krodriguez/repos/knoten/miniset/build-wasm
+//Path to a library.
+CURL_LIBRARY_DEBUG:FILEPATH=CURL_LIBRARY_DEBUG-NOTFOUND
+
+//Path to a library.
+CURL_LIBRARY_RELEASE:FILEPATH=CURL_LIBRARY_RELEASE-NOTFOUND
 
 //Path to a file.
 Crnlib_INCLUDE_DIR:PATH=Crnlib_INCLUDE_DIR-NOTFOUND
 
 //Path to a library.
 Crnlib_LIBRARY:FILEPATH=Crnlib_LIBRARY-NOTFOUND
-
-//Maximum time allowed before CTest will kill the test.
-DART_TESTING_TIMEOUT:STRING=1500
 
 //Path to a program.
 DOTNET_EXE:FILEPATH=DOTNET_EXE-NOTFOUND
@@ -391,7 +363,7 @@ DOTNET_EXE:FILEPATH=DOTNET_EXE-NOTFOUND
 DOXYGEN_DOT_EXECUTABLE:FILEPATH=DOXYGEN_DOT_EXECUTABLE-NOTFOUND
 
 //Doxygen documentation generation tool (https://www.doxygen.nl)
-DOXYGEN_EXECUTABLE:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/doxygen
+DOXYGEN_EXECUTABLE:FILEPATH=DOXYGEN_EXECUTABLE-NOTFOUND
 
 //Path to a file.
 Deflate_INCLUDE_DIR:PATH=Deflate_INCLUDE_DIR-NOTFOUND
@@ -573,18 +545,11 @@ GDAL_ENABLE_DRIVER_COSAR:BOOL=OFF
 //Set ON to build CTG driver format
 GDAL_ENABLE_DRIVER_CTG:BOOL=OFF
 
-//Set ON to build Airbus DS Intelligence Data As A Service(DAAS)
-// format
-GDAL_ENABLE_DRIVER_DAAS:BOOL=OFF
-
 //Set ON to build SPOT Dimap Driver format
 GDAL_ENABLE_DRIVER_DIMAP:BOOL=OFF
 
 //Set ON to build Military Elevation Data format
 GDAL_ENABLE_DRIVER_DTED:BOOL=OFF
-
-//Set ON to build Earth Engine Data API format
-GDAL_ENABLE_DRIVER_EEDA:BOOL=OFF
 
 //Set ON to build Earth Resources Laboratory Applications Software
 // format
@@ -626,12 +591,6 @@ GDAL_ENABLE_DRIVER_GXF:BOOL=OFF
 GDAL_ENABLE_DRIVER_HF2:BOOL=OFF
 
 GDAL_ENABLE_DRIVER_HFA:BOOL=ON
-
-//Set ON to build HTTP driver format
-GDAL_ENABLE_DRIVER_HTTP:BOOL=ON
-
-//Set ON to build GDAL HTTP driver as plugin
-GDAL_ENABLE_DRIVER_HTTP_PLUGIN:BOOL=OFF
 
 //Set ON to build Idrisi Raster Format format
 GDAL_ENABLE_DRIVER_IDRISI:BOOL=OFF
@@ -684,9 +643,6 @@ GDAL_ENABLE_DRIVER_NITF:BOOL=OFF
 // File Format format
 GDAL_ENABLE_DRIVER_NORTHWOOD:BOOL=OFF
 
-//Set ON to build OGCAPI format
-GDAL_ENABLE_DRIVER_OGCAPI:BOOL=OFF
-
 //Set ON to build OZF2/OZFX3 raster format
 GDAL_ENABLE_DRIVER_OZI:BOOL=OFF
 
@@ -701,9 +657,6 @@ GDAL_ENABLE_DRIVER_PDF:BOOL=OFF
 
 //Set ON to build USGS Astrogeology ISIS Cube (Version 2) format
 GDAL_ENABLE_DRIVER_PDS:BOOL=OFF
-
-//Set ON to build PLMosaic (Planet Labs Mosaics API) format
-GDAL_ENABLE_DRIVER_PLMOSAIC:BOOL=OFF
 
 //Set ON to build PNG image format format
 GDAL_ENABLE_DRIVER_PNG:BOOL=OFF
@@ -775,12 +728,6 @@ GDAL_ENABLE_DRIVER_USGSDEM:BOOL=OFF
 
 GDAL_ENABLE_DRIVER_VRT:BOOL=ON
 
-//Set ON to build OGC Web Coverage Service format
-GDAL_ENABLE_DRIVER_WCS:BOOL=OFF
-
-//Set ON to build Web Map Services format
-GDAL_ENABLE_DRIVER_WMS:BOOL=OFF
-
 //Set ON to build OGC Web Map Tile Service format
 GDAL_ENABLE_DRIVER_WMTS:BOOL=OFF
 
@@ -822,9 +769,6 @@ GDAL_SPLIT_EXPORTED_LIBS:BOOL=ON
 
 //Set to ON if you want to use pthreads based multiprocessing support.
 GDAL_USE_CPL_MULTIPROC_PTHREAD:BOOL=ON
-
-//Set ON to use CURL
-GDAL_USE_CURL:BOOL=ON
 
 //Whether detected external libraries should be used by default.
 // This should be set before CMakeCache.txt is created.
@@ -888,7 +832,7 @@ GDAL_USE_ZLIB:BOOL=ON
 GDAL_USE_ZLIB_INTERNAL:BOOL=OFF
 
 //Path to a program.
-GEOS_CONFIG:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/geos-config
+GEOS_CONFIG:FILEPATH=GEOS_CONFIG-NOTFOUND
 
 //The directory containing a CMake configuration file for GEOS.
 GEOS_DIR:PATH=GEOS_DIR-NOTFOUND
@@ -914,44 +858,11 @@ GIF_INCLUDE_DIR:PATH=GIF_INCLUDE_DIR-NOTFOUND
 //Path to a library.
 GIF_LIBRARY:FILEPATH=GIF_LIBRARY-NOTFOUND
 
-//Path to a program.
-GITCOMMAND:FILEPATH=/usr/bin/git
-
-//Path to a library.
-GMOCK_LIBRARY:FILEPATH=GMOCK_LIBRARY-NOTFOUND
-
-//Path to a library.
-GMOCK_LIBRARY_DEBUG:FILEPATH=GMOCK_LIBRARY_DEBUG-NOTFOUND
-
-//Path to a library.
-GMOCK_MAIN_LIBRARY:FILEPATH=GMOCK_MAIN_LIBRARY-NOTFOUND
-
-//Path to a library.
-GMOCK_MAIN_LIBRARY_DEBUG:FILEPATH=GMOCK_MAIN_LIBRARY_DEBUG-NOTFOUND
-
 //Path to a file.
 GTA_INCLUDE_DIR:PATH=GTA_INCLUDE_DIR-NOTFOUND
 
 //Path to a library.
 GTA_LIBRARY:FILEPATH=GTA_LIBRARY-NOTFOUND
-
-//Path to a file.
-GTEST_INCLUDE_DIR:PATH=GTEST_INCLUDE_DIR-NOTFOUND
-
-//Path to a library.
-GTEST_LIBRARY:FILEPATH=GTEST_LIBRARY-NOTFOUND
-
-//Path to a library.
-GTEST_LIBRARY_DEBUG:FILEPATH=GTEST_LIBRARY_DEBUG-NOTFOUND
-
-//Path to a library.
-GTEST_MAIN_LIBRARY:FILEPATH=GTEST_MAIN_LIBRARY-NOTFOUND
-
-//Path to a library.
-GTEST_MAIN_LIBRARY_DEBUG:FILEPATH=GTEST_MAIN_LIBRARY_DEBUG-NOTFOUND
-
-//The directory containing a CMake configuration file for GTest.
-GTest_DIR:PATH=GTest_DIR-NOTFOUND
 
 //The directory containing a CMake configuration file for GeoTIFF.
 GeoTIFF_DIR:PATH=GeoTIFF_DIR-NOTFOUND
@@ -1018,10 +929,6 @@ IDB_IFSQL_LIBRARY:FILEPATH=IDB_IFSQL_LIBRARY-NOTFOUND
 
 //Path to a file.
 IDB_INCLUDE_DIR:PATH=IDB_INCLUDE_DIR-NOTFOUND
-
-//Enable installation of googletest. (Projects embedding googletest
-// may want to turn this OFF.)
-INSTALL_GTEST:BOOL=ON
 
 //Installation sub-directory for plugins
 INSTALL_PLUGIN_DIR:PATH=lib/gdalplugins
@@ -1165,7 +1072,7 @@ LIBXML2_INCLUDE_DIR:PATH=LIBXML2_INCLUDE_DIR-NOTFOUND
 LIBXML2_LIBRARY:FILEPATH=LIBXML2_LIBRARY-NOTFOUND
 
 //Path to a program.
-LIBXML2_XMLLINT_EXECUTABLE:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/xmllint
+LIBXML2_XMLLINT_EXECUTABLE:FILEPATH=/usr/bin/xmllint
 
 //Path to a file.
 LURATECH_INCLUDE_DIR:PATH=LURATECH_INCLUDE_DIR-NOTFOUND
@@ -1181,15 +1088,6 @@ LZ4_LIBRARY_DEBUG:FILEPATH=LZ4_LIBRARY_DEBUG-NOTFOUND
 
 //Path to a library.
 LZ4_LIBRARY_RELEASE:FILEPATH=LZ4_LIBRARY_RELEASE-NOTFOUND
-
-//Command to build the project
-MAKECOMMAND:STRING=/Users/krodriguez/miniforge3/envs/miniset/bin/cmake --build . --config "${CTEST_CONFIGURATION_TYPE}"
-
-//Path to the memory checking command, used for memory error detection.
-MEMORYCHECK_COMMAND:FILEPATH=MEMORYCHECK_COMMAND-NOTFOUND
-
-//File that contains suppressions for the memory checker
-MEMORYCHECK_SUPPRESSIONS_FILE:FILEPATH=
 
 //Path to a file.
 MONGOCXX_INCLUDE_DIR:PATH=MONGOCXX_INCLUDE_DIR-NOTFOUND
@@ -1225,7 +1123,7 @@ NETCDF_INCLUDE_DIR:PATH=NETCDF_INCLUDE_DIR-NOTFOUND
 NETCDF_LIBRARY:FILEPATH=NETCDF_LIBRARY-NOTFOUND
 
 //Path to a program.
-NODE_JS_EXECUTABLE:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/node
+NODE_JS_EXECUTABLE:FILEPATH=NODE_JS_EXECUTABLE-NOTFOUND
 
 //The directory containing a CMake configuration file for NetCDF.
 NetCDF_DIR:PATH=NetCDF_DIR-NOTFOUND
@@ -1275,9 +1173,6 @@ OGR_ENABLE_DRIVER_DXF:BOOL=OFF
 //Set ON to build OGR EDIGEO driver
 OGR_ENABLE_DRIVER_EDIGEO:BOOL=OFF
 
-//Set ON to build OGR ElasticSearch driver
-OGR_ENABLE_DRIVER_ELASTIC:BOOL=OFF
-
 //Set ON to build OGR FlatGeobuf driver
 OGR_ENABLE_DRIVER_FLATGEOBUF:BOOL=OFF
 
@@ -1314,9 +1209,6 @@ OGR_ENABLE_DRIVER_MAPML:BOOL=OFF
 //Read/write driver for MEMORY virtual files
 OGR_ENABLE_DRIVER_MEM:BOOL=ON
 
-//Set ON to build OGR NextGIS Web driver
-OGR_ENABLE_DRIVER_NGW:BOOL=OFF
-
 //Set ON to build OGR NTF driver
 OGR_ENABLE_DRIVER_NTF:BOOL=OFF
 
@@ -1325,9 +1217,6 @@ OGR_ENABLE_DRIVER_OPENFILEGDB:BOOL=OFF
 
 //Set ON to build OGR PGDump driver
 OGR_ENABLE_DRIVER_PGDUMP:BOOL=OFF
-
-//Set ON to build OGR PLSCENES driver
-OGR_ENABLE_DRIVER_PLSCENES:BOOL=OFF
 
 //Set ON to build OGR S57 driver
 OGR_ENABLE_DRIVER_S57:BOOL=OFF
@@ -1429,7 +1318,7 @@ PDFIUM_LIBRARY:FILEPATH=PDFIUM_LIBRARY-NOTFOUND
 PKG_CONFIG_ARGN:STRING=
 
 //pkg-config executable
-PKG_CONFIG_EXECUTABLE:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/bin/pkg-config
+PKG_CONFIG_EXECUTABLE:FILEPATH=PKG_CONFIG_EXECUTABLE-NOTFOUND
 
 //Path to a library.
 PNG_LIBRARY_DEBUG:FILEPATH=PNG_LIBRARY_DEBUG-NOTFOUND
@@ -1530,9 +1419,6 @@ SFCGAL_LIBRARY_DEBUG:FILEPATH=SFCGAL_LIBRARY_DEBUG-NOTFOUND
 //Path to a library.
 SFCGAL_LIBRARY_RELEASE:FILEPATH=SFCGAL_LIBRARY_RELEASE-NOTFOUND
 
-//Name of the computer/site where compile is being run
-SITE:STRING=IGSWZA281L2305
-
 //Path to a file.
 SPATIALITE_INCLUDE_DIR:PATH=SPATIALITE_INCLUDE_DIR-NOTFOUND
 
@@ -1575,9 +1461,6 @@ USE_ALTERNATE_LINKER:STRING=
 
 //Use ccache (or clcache for MSVC) to compile C/C++ objects
 USE_CCACHE:BOOL=OFF
-
-//Compile against external GTest
-USE_EXTERNAL_GTEST:BOOL=OFF
 
 //Path to a file.
 WEBP_INCLUDE_DIR:PATH=WEBP_INCLUDE_DIR-NOTFOUND
@@ -1623,126 +1506,8 @@ gdal_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 gdal_SOURCE_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/external/gdal
 
-//Value Computed by CMake
-gmock_BINARY_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-build/googlemock
-
-//Value Computed by CMake
-gmock_IS_TOP_LEVEL:STATIC=OFF
-
-//Dependencies for the target
-gmock_LIB_DEPENDS:STATIC=general;gtest;
-
-//Value Computed by CMake
-gmock_SOURCE_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-src/googlemock
-
-//Build all of Google Mock's own tests.
-gmock_build_tests:BOOL=OFF
-
-//Dependencies for the target
-gmock_main_LIB_DEPENDS:STATIC=general;gmock;
-
-//Value Computed by CMake
-googletest-distribution_BINARY_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-build
-
-//Value Computed by CMake
-googletest-distribution_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-googletest-distribution_SOURCE_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-src
-
-//Value Computed by CMake
-gtest_BINARY_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-build/googletest
-
-//Value Computed by CMake
-gtest_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-gtest_SOURCE_DIR:STATIC=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-src/googletest
-
-//Build gtest's sample programs.
-gtest_build_samples:BOOL=OFF
-
-//Build all of gtest's own tests.
-gtest_build_tests:BOOL=OFF
-
-//Disable uses of pthreads in gtest.
-gtest_disable_pthreads:BOOL=OFF
-
-//Use shared (DLL) run-time lib even when Google Test is built
-// as static lib.
-gtest_force_shared_crt:BOOL=ON
-
-//Build gtest with internal symbols hidden in shared libraries.
-gtest_hide_internal_symbols:BOOL=OFF
-
-//Dependencies for the target
-gtest_main_LIB_DEPENDS:STATIC=general;gtest;
-
 //The directory containing a CMake configuration file for libQB3.
 libQB3_DIR:PATH=libQB3_DIR-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_FREEXL_freexl:FILEPATH=pkgcfg_lib_PC_FREEXL_freexl-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_FREEXL_m:FILEPATH=pkgcfg_lib_PC_FREEXL_m-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_JSONC_json-c:FILEPATH=pkgcfg_lib_PC_JSONC_json-c-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_JXL_THREADS_jxl_threads:FILEPATH=pkgcfg_lib_PC_JXL_THREADS_jxl_threads-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_JXL_jxl:FILEPATH=pkgcfg_lib_PC_JXL_jxl-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_LIBXML_xml2:FILEPATH=pkgcfg_lib_PC_LIBXML_xml2-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_freexl:FILEPATH=pkgcfg_lib_PC_SPATIALITE_freexl-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_geos_c:FILEPATH=pkgcfg_lib_PC_SPATIALITE_geos_c-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_iconv:FILEPATH=pkgcfg_lib_PC_SPATIALITE_iconv-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_m:FILEPATH=pkgcfg_lib_PC_SPATIALITE_m-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_proj:FILEPATH=pkgcfg_lib_PC_SPATIALITE_proj-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_rttopo:FILEPATH=pkgcfg_lib_PC_SPATIALITE_rttopo-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_spatialite:FILEPATH=pkgcfg_lib_PC_SPATIALITE_spatialite-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_sqlite3:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten/libsqlite3.a
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_xml2:FILEPATH=pkgcfg_lib_PC_SPATIALITE_xml2-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_SPATIALITE_z:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten/libz.a
-
-//Path to a library.
-pkgcfg_lib_PC_SQLITE3_sqlite3:FILEPATH=/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten/libsqlite3.a
-
-//Path to a library.
-pkgcfg_lib_PC_WEBP_webp:FILEPATH=pkgcfg_lib_PC_WEBP_webp-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib_PC_ZSTD_zstd:FILEPATH=pkgcfg_lib_PC_ZSTD_zstd-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib__OPENSSL_crypto:FILEPATH=pkgcfg_lib__OPENSSL_crypto-NOTFOUND
-
-//Path to a library.
-pkgcfg_lib__OPENSSL_ssl:FILEPATH=pkgcfg_lib__OPENSSL_ssl-NOTFOUND
 
 //The directory containing a CMake configuration file for rdb.
 rdb_DIR:PATH=rdb_DIR-NOTFOUND
@@ -1889,8 +1654,6 @@ CMAKE_INSTALL_SYSCONFDIR-ADVANCED:INTERNAL=1
 CMAKE_LINKER-ADVANCED:INTERNAL=1
 //Name of CMakeLists files to read
 CMAKE_LIST_FILE_NAME:INTERNAL=CMakeLists.txt
-//ADVANCED property for variable: CMAKE_MAKE_PROGRAM
-CMAKE_MAKE_PROGRAM-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS
 CMAKE_MODULE_LINKER_FLAGS-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_DEBUG
@@ -1902,7 +1665,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO
 CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=39
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=38
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
@@ -1947,26 +1710,22 @@ CMAKE_UNAME:INTERNAL=/usr/bin/uname
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //Test COMPILER_SUPPORTS_CXX17
 COMPILER_SUPPORTS_CXX17:INTERNAL=1
-//ADVANCED property for variable: COVERAGE_COMMAND
-COVERAGE_COMMAND-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: COVERAGE_EXTRA_FLAGS
-COVERAGE_EXTRA_FLAGS-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CRYPTOPP_INCLUDE_DIR
 CRYPTOPP_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CSHARP_PLATFORM
 CSHARP_PLATFORM-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CTEST_SUBMIT_RETRY_COUNT
-CTEST_SUBMIT_RETRY_COUNT-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CTEST_SUBMIT_RETRY_DELAY
-CTEST_SUBMIT_RETRY_DELAY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CURL_DIR
 CURL_DIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CURL_INCLUDE_DIR
+CURL_INCLUDE_DIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CURL_LIBRARY_DEBUG
+CURL_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CURL_LIBRARY_RELEASE
+CURL_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: Crnlib_INCLUDE_DIR
 Crnlib_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: Crnlib_LIBRARY
 Crnlib_LIBRARY-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: DART_TESTING_TIMEOUT
-DART_TESTING_TIMEOUT-ADVANCED:INTERNAL=1
 //Test DEPRECATE_SPRINTF
 DEPRECATE_SPRINTF:INTERNAL=1
 //ADVANCED property for variable: DOXYGEN_DOT_EXECUTABLE
@@ -2019,18 +1778,10 @@ FIND_PACKAGE2_LIBAEC_ENABLED-ADVANCED:INTERNAL=1
 FIND_PACKAGE2_PDFIUM_ENABLED-ADVANCED:INTERNAL=1
 //Details about finding BISON
 FIND_PACKAGE_MESSAGE_DETAILS_BISON:INTERNAL=[/usr/bin/bison][v2.3()]
-//Details about finding CURL
-FIND_PACKAGE_MESSAGE_DETAILS_CURL:INTERNAL=[/Users/krodriguez/repos/knoten/miniset/build-wasm/CURLConfig.cmake][ ][v()]
-//Details about finding Doxygen
-FIND_PACKAGE_MESSAGE_DETAILS_Doxygen:INTERNAL=[/Users/krodriguez/miniforge3/envs/miniset/bin/doxygen][found components: doxygen missing components: dot][v1.13.2()]
 //Details about finding Iconv
 FIND_PACKAGE_MESSAGE_DETAILS_Iconv:INTERNAL=[/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten/libc.a][v()]
 //Details about finding PROJ
 FIND_PACKAGE_MESSAGE_DETAILS_PROJ:INTERNAL=[/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/lib/libproj.a][/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/include][v9.4.0(6.0)]
-//Details about finding PkgConfig
-FIND_PACKAGE_MESSAGE_DETAILS_PkgConfig:INTERNAL=[/Users/krodriguez/miniforge3/envs/miniset/bin/pkg-config][v0.29.2()]
-//Details about finding Python
-FIND_PACKAGE_MESSAGE_DETAILS_Python:INTERNAL=[/Users/krodriguez/miniforge3/envs/miniset/bin/python3.14][found components: Interpreter ][v3.14.4()]
 //Details about finding SQLite3
 FIND_PACKAGE_MESSAGE_DETAILS_SQLite3:INTERNAL=[/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten/libsqlite3.a][/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include][v3.39.0()]
 //Details about finding Threads
@@ -2073,12 +1824,14 @@ GDAL_CHECK_PACKAGE_JSONC_TARGETS-ADVANCED:INTERNAL=1
 GDAL_CHECK_PACKAGE_NetCDF_NAMES-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: GDAL_CHECK_PACKAGE_NetCDF_TARGETS
 GDAL_CHECK_PACKAGE_NetCDF_TARGETS-ADVANCED:INTERNAL=1
-//Old value of option GDAL_ENABLE_DRIVER_HTTP_PLUGIN
-GDAL_ENABLE_DRIVER_HTTP_PLUGIN_OLD_VAL:INTERNAL=OFF
+//Set ON to build HTTP driver format
+GDAL_ENABLE_DRIVER_HTTP:INTERNAL=OFF
 //ADVANCED property for variable: GDAL_ENABLE_PLUGINS_NO_DEPS
 GDAL_ENABLE_PLUGINS_NO_DEPS-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: GDAL_USE_CPL_MULTIPROC_PTHREAD
 GDAL_USE_CPL_MULTIPROC_PTHREAD-ADVANCED:INTERNAL=1
+//Set ON to use CURL
+GDAL_USE_CURL:INTERNAL=OFF
 //Previous value of GDAL_USE_EXTERNAL_LIBS
 GDAL_USE_EXTERNAL_LIBS_OLD_CACHED:INTERNAL=ON
 //Set ON to use GEOS
@@ -2109,30 +1862,10 @@ GEOTIFF_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
 GIF_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: GIF_LIBRARY
 GIF_LIBRARY-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GITCOMMAND
-GITCOMMAND-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GMOCK_LIBRARY
-GMOCK_LIBRARY-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GMOCK_LIBRARY_DEBUG
-GMOCK_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GMOCK_MAIN_LIBRARY
-GMOCK_MAIN_LIBRARY-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GMOCK_MAIN_LIBRARY_DEBUG
-GMOCK_MAIN_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: GTA_INCLUDE_DIR
 GTA_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: GTA_LIBRARY
 GTA_LIBRARY-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GTEST_INCLUDE_DIR
-GTEST_INCLUDE_DIR-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GTEST_LIBRARY
-GTEST_LIBRARY-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GTEST_LIBRARY_DEBUG
-GTEST_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GTEST_MAIN_LIBRARY
-GTEST_MAIN_LIBRARY-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: GTEST_MAIN_LIBRARY_DEBUG
-GTEST_MAIN_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 //Test HAS_NO_UNDEFINED
 HAS_NO_UNDEFINED:INTERNAL=
 //Test HAVE_5ARGS_MREMAP
@@ -2439,12 +2172,6 @@ LZ4_INCLUDE_DIR-ADVANCED:INTERNAL=1
 LZ4_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: LZ4_LIBRARY_RELEASE
 LZ4_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: MAKECOMMAND
-MAKECOMMAND-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: MEMORYCHECK_COMMAND
-MEMORYCHECK_COMMAND-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: MEMORYCHECK_SUPPRESSIONS_FILE
-MEMORYCHECK_SUPPRESSIONS_FILE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: MONGOCXX_INCLUDE_DIR
 MONGOCXX_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: MONGOCXX_LIBRARY
@@ -2545,56 +2272,6 @@ PCRE2_INCLUDE_DIR-ADVANCED:INTERNAL=1
 PCRE_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: PCRE_LIBRARY
 PCRE_LIBRARY-ADVANCED:INTERNAL=1
-PC_BASH_COMPLETION_CFLAGS:INTERNAL=
-PC_BASH_COMPLETION_CFLAGS_I:INTERNAL=
-PC_BASH_COMPLETION_CFLAGS_OTHER:INTERNAL=
-PC_BASH_COMPLETION_FOUND:INTERNAL=
-PC_BASH_COMPLETION_INCLUDEDIR:INTERNAL=
-PC_BASH_COMPLETION_LIBDIR:INTERNAL=
-PC_BASH_COMPLETION_LIBS:INTERNAL=
-PC_BASH_COMPLETION_LIBS_L:INTERNAL=
-PC_BASH_COMPLETION_LIBS_OTHER:INTERNAL=
-PC_BASH_COMPLETION_LIBS_PATHS:INTERNAL=
-PC_BASH_COMPLETION_MODULE_NAME:INTERNAL=
-PC_BASH_COMPLETION_PREFIX:INTERNAL=
-PC_BASH_COMPLETION_STATIC_CFLAGS:INTERNAL=
-PC_BASH_COMPLETION_STATIC_CFLAGS_I:INTERNAL=
-PC_BASH_COMPLETION_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_BASH_COMPLETION_STATIC_LIBDIR:INTERNAL=
-PC_BASH_COMPLETION_STATIC_LIBS:INTERNAL=
-PC_BASH_COMPLETION_STATIC_LIBS_L:INTERNAL=
-PC_BASH_COMPLETION_STATIC_LIBS_OTHER:INTERNAL=
-PC_BASH_COMPLETION_STATIC_LIBS_PATHS:INTERNAL=
-PC_BASH_COMPLETION_VERSION:INTERNAL=
-PC_BASH_COMPLETION_bash-completion_INCLUDEDIR:INTERNAL=
-PC_BASH_COMPLETION_bash-completion_LIBDIR:INTERNAL=
-PC_BASH_COMPLETION_bash-completion_PREFIX:INTERNAL=
-PC_BASH_COMPLETION_bash-completion_VERSION:INTERNAL=
-PC_CFITSIO_CFLAGS:INTERNAL=
-PC_CFITSIO_CFLAGS_I:INTERNAL=
-PC_CFITSIO_CFLAGS_OTHER:INTERNAL=
-PC_CFITSIO_FOUND:INTERNAL=
-PC_CFITSIO_INCLUDEDIR:INTERNAL=
-PC_CFITSIO_LIBDIR:INTERNAL=
-PC_CFITSIO_LIBS:INTERNAL=
-PC_CFITSIO_LIBS_L:INTERNAL=
-PC_CFITSIO_LIBS_OTHER:INTERNAL=
-PC_CFITSIO_LIBS_PATHS:INTERNAL=
-PC_CFITSIO_MODULE_NAME:INTERNAL=
-PC_CFITSIO_PREFIX:INTERNAL=
-PC_CFITSIO_STATIC_CFLAGS:INTERNAL=
-PC_CFITSIO_STATIC_CFLAGS_I:INTERNAL=
-PC_CFITSIO_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_CFITSIO_STATIC_LIBDIR:INTERNAL=
-PC_CFITSIO_STATIC_LIBS:INTERNAL=
-PC_CFITSIO_STATIC_LIBS_L:INTERNAL=
-PC_CFITSIO_STATIC_LIBS_OTHER:INTERNAL=
-PC_CFITSIO_STATIC_LIBS_PATHS:INTERNAL=
-PC_CFITSIO_VERSION:INTERNAL=
-PC_CFITSIO_cfitsio_INCLUDEDIR:INTERNAL=
-PC_CFITSIO_cfitsio_LIBDIR:INTERNAL=
-PC_CFITSIO_cfitsio_PREFIX:INTERNAL=
-PC_CFITSIO_cfitsio_VERSION:INTERNAL=
 PC_EXPAT_CFLAGS:INTERNAL=
 PC_EXPAT_CFLAGS_I:INTERNAL=
 PC_EXPAT_CFLAGS_OTHER:INTERNAL=
@@ -2616,629 +2293,27 @@ PC_EXPAT_STATIC_LIBS_L:INTERNAL=
 PC_EXPAT_STATIC_LIBS_OTHER:INTERNAL=
 PC_EXPAT_STATIC_LIBS_PATHS:INTERNAL=
 PC_EXPAT_VERSION:INTERNAL=
-PC_EXPAT_expat_INCLUDEDIR:INTERNAL=
-PC_EXPAT_expat_LIBDIR:INTERNAL=
-PC_EXPAT_expat_PREFIX:INTERNAL=
-PC_EXPAT_expat_VERSION:INTERNAL=
-PC_FREEXL_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_FREEXL_CFLAGS_I:INTERNAL=
-PC_FREEXL_CFLAGS_OTHER:INTERNAL=
-PC_FREEXL_FOUND:INTERNAL=1
-PC_FREEXL_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_FREEXL_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_FREEXL_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lfreexl;-lm
-PC_FREEXL_LDFLAGS_OTHER:INTERNAL=
-PC_FREEXL_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_FREEXL_LIBRARIES:INTERNAL=freexl;m
-PC_FREEXL_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_FREEXL_LIBS:INTERNAL=
-PC_FREEXL_LIBS_L:INTERNAL=
-PC_FREEXL_LIBS_OTHER:INTERNAL=
-PC_FREEXL_LIBS_PATHS:INTERNAL=
-PC_FREEXL_MODULE_NAME:INTERNAL=freexl
-PC_FREEXL_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_FREEXL_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_FREEXL_STATIC_CFLAGS_I:INTERNAL=
-PC_FREEXL_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_FREEXL_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_FREEXL_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lfreexl;-lm
-PC_FREEXL_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_FREEXL_STATIC_LIBDIR:INTERNAL=
-PC_FREEXL_STATIC_LIBRARIES:INTERNAL=freexl;m
-PC_FREEXL_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_FREEXL_STATIC_LIBS:INTERNAL=
-PC_FREEXL_STATIC_LIBS_L:INTERNAL=
-PC_FREEXL_STATIC_LIBS_OTHER:INTERNAL=
-PC_FREEXL_STATIC_LIBS_PATHS:INTERNAL=
-PC_FREEXL_VERSION:INTERNAL=2.0.0
-PC_FREEXL_freexl_INCLUDEDIR:INTERNAL=
-PC_FREEXL_freexl_LIBDIR:INTERNAL=
-PC_FREEXL_freexl_PREFIX:INTERNAL=
-PC_FREEXL_freexl_VERSION:INTERNAL=
-PC_GTA_CFLAGS:INTERNAL=
-PC_GTA_CFLAGS_I:INTERNAL=
-PC_GTA_CFLAGS_OTHER:INTERNAL=
-PC_GTA_FOUND:INTERNAL=
-PC_GTA_INCLUDEDIR:INTERNAL=
-PC_GTA_LIBDIR:INTERNAL=
-PC_GTA_LIBS:INTERNAL=
-PC_GTA_LIBS_L:INTERNAL=
-PC_GTA_LIBS_OTHER:INTERNAL=
-PC_GTA_LIBS_PATHS:INTERNAL=
-PC_GTA_MODULE_NAME:INTERNAL=
-PC_GTA_PREFIX:INTERNAL=
-PC_GTA_STATIC_CFLAGS:INTERNAL=
-PC_GTA_STATIC_CFLAGS_I:INTERNAL=
-PC_GTA_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_GTA_STATIC_LIBDIR:INTERNAL=
-PC_GTA_STATIC_LIBS:INTERNAL=
-PC_GTA_STATIC_LIBS_L:INTERNAL=
-PC_GTA_STATIC_LIBS_OTHER:INTERNAL=
-PC_GTA_STATIC_LIBS_PATHS:INTERNAL=
-PC_GTA_VERSION:INTERNAL=
-PC_GTA_gta_INCLUDEDIR:INTERNAL=
-PC_GTA_gta_LIBDIR:INTERNAL=
-PC_GTA_gta_PREFIX:INTERNAL=
-PC_GTA_gta_VERSION:INTERNAL=
-PC_HEIF_CFLAGS:INTERNAL=
-PC_HEIF_CFLAGS_I:INTERNAL=
-PC_HEIF_CFLAGS_OTHER:INTERNAL=
-PC_HEIF_FOUND:INTERNAL=
-PC_HEIF_INCLUDEDIR:INTERNAL=
-PC_HEIF_LIBDIR:INTERNAL=
-PC_HEIF_LIBS:INTERNAL=
-PC_HEIF_LIBS_L:INTERNAL=
-PC_HEIF_LIBS_OTHER:INTERNAL=
-PC_HEIF_LIBS_PATHS:INTERNAL=
-PC_HEIF_MODULE_NAME:INTERNAL=
-PC_HEIF_PREFIX:INTERNAL=
-PC_HEIF_STATIC_CFLAGS:INTERNAL=
-PC_HEIF_STATIC_CFLAGS_I:INTERNAL=
-PC_HEIF_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_HEIF_STATIC_LIBDIR:INTERNAL=
-PC_HEIF_STATIC_LIBS:INTERNAL=
-PC_HEIF_STATIC_LIBS_L:INTERNAL=
-PC_HEIF_STATIC_LIBS_OTHER:INTERNAL=
-PC_HEIF_STATIC_LIBS_PATHS:INTERNAL=
-PC_HEIF_VERSION:INTERNAL=
-PC_HEIF_libheif_INCLUDEDIR:INTERNAL=
-PC_HEIF_libheif_LIBDIR:INTERNAL=
-PC_HEIF_libheif_PREFIX:INTERNAL=
-PC_HEIF_libheif_VERSION:INTERNAL=
-PC_JSONC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include;-I/Users/krodriguez/miniforge3/envs/miniset/include/json-c
-PC_JSONC_CFLAGS_I:INTERNAL=
-PC_JSONC_CFLAGS_OTHER:INTERNAL=
-PC_JSONC_FOUND:INTERNAL=1
-PC_JSONC_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JSONC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include;/Users/krodriguez/miniforge3/envs/miniset/include/json-c
-PC_JSONC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-ljson-c
-PC_JSONC_LDFLAGS_OTHER:INTERNAL=
-PC_JSONC_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JSONC_LIBRARIES:INTERNAL=json-c
-PC_JSONC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JSONC_LIBS:INTERNAL=
-PC_JSONC_LIBS_L:INTERNAL=
-PC_JSONC_LIBS_OTHER:INTERNAL=
-PC_JSONC_LIBS_PATHS:INTERNAL=
-PC_JSONC_MODULE_NAME:INTERNAL=json-c
-PC_JSONC_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_JSONC_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include;-I/Users/krodriguez/miniforge3/envs/miniset/include/json-c
-PC_JSONC_STATIC_CFLAGS_I:INTERNAL=
-PC_JSONC_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_JSONC_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include;/Users/krodriguez/miniforge3/envs/miniset/include/json-c
-PC_JSONC_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lm;-ljson-c
-PC_JSONC_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_JSONC_STATIC_LIBDIR:INTERNAL=
-PC_JSONC_STATIC_LIBRARIES:INTERNAL=m;json-c
-PC_JSONC_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JSONC_STATIC_LIBS:INTERNAL=
-PC_JSONC_STATIC_LIBS_L:INTERNAL=
-PC_JSONC_STATIC_LIBS_OTHER:INTERNAL=
-PC_JSONC_STATIC_LIBS_PATHS:INTERNAL=
-PC_JSONC_VERSION:INTERNAL=0.18
-PC_JSONC_json-c_INCLUDEDIR:INTERNAL=
-PC_JSONC_json-c_LIBDIR:INTERNAL=
-PC_JSONC_json-c_PREFIX:INTERNAL=
-PC_JSONC_json-c_VERSION:INTERNAL=
-PC_JXL_CFLAGS:INTERNAL=-DHWY_SHARED_DEFINE;-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_CFLAGS_I:INTERNAL=
-PC_JXL_CFLAGS_OTHER:INTERNAL=-DHWY_SHARED_DEFINE
-PC_JXL_FOUND:INTERNAL=1
-PC_JXL_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-ljxl
-PC_JXL_LDFLAGS_OTHER:INTERNAL=
-PC_JXL_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JXL_LIBRARIES:INTERNAL=jxl
-PC_JXL_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JXL_LIBS:INTERNAL=
-PC_JXL_LIBS_L:INTERNAL=
-PC_JXL_LIBS_OTHER:INTERNAL=
-PC_JXL_LIBS_PATHS:INTERNAL=
-PC_JXL_MODULE_NAME:INTERNAL=libjxl
-PC_JXL_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_JXL_STATIC_CFLAGS:INTERNAL=-DHWY_SHARED_DEFINE;-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_STATIC_CFLAGS_I:INTERNAL=
-PC_JXL_STATIC_CFLAGS_OTHER:INTERNAL=-DHWY_SHARED_DEFINE
-PC_JXL_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-ljxl;-lhwy;-lbrotlienc;-lbrotlidec;-lbrotlicommon;-ljxl_cms
-PC_JXL_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_JXL_STATIC_LIBDIR:INTERNAL=
-PC_JXL_STATIC_LIBRARIES:INTERNAL=jxl;hwy;brotlienc;brotlidec;brotlicommon;jxl_cms
-PC_JXL_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JXL_STATIC_LIBS:INTERNAL=
-PC_JXL_STATIC_LIBS_L:INTERNAL=
-PC_JXL_STATIC_LIBS_OTHER:INTERNAL=
-PC_JXL_STATIC_LIBS_PATHS:INTERNAL=
-PC_JXL_THREADS_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_THREADS_CFLAGS_I:INTERNAL=
-PC_JXL_THREADS_CFLAGS_OTHER:INTERNAL=
-PC_JXL_THREADS_FOUND:INTERNAL=1
-PC_JXL_THREADS_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_THREADS_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_THREADS_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-ljxl_threads
-PC_JXL_THREADS_LDFLAGS_OTHER:INTERNAL=
-PC_JXL_THREADS_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JXL_THREADS_LIBRARIES:INTERNAL=jxl_threads
-PC_JXL_THREADS_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JXL_THREADS_LIBS:INTERNAL=
-PC_JXL_THREADS_LIBS_L:INTERNAL=
-PC_JXL_THREADS_LIBS_OTHER:INTERNAL=
-PC_JXL_THREADS_LIBS_PATHS:INTERNAL=
-PC_JXL_THREADS_MODULE_NAME:INTERNAL=libjxl_threads
-PC_JXL_THREADS_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_JXL_THREADS_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_THREADS_STATIC_CFLAGS_I:INTERNAL=
-PC_JXL_THREADS_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_JXL_THREADS_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_JXL_THREADS_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-ljxl_threads
-PC_JXL_THREADS_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_JXL_THREADS_STATIC_LIBDIR:INTERNAL=
-PC_JXL_THREADS_STATIC_LIBRARIES:INTERNAL=jxl_threads
-PC_JXL_THREADS_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_JXL_THREADS_STATIC_LIBS:INTERNAL=
-PC_JXL_THREADS_STATIC_LIBS_L:INTERNAL=
-PC_JXL_THREADS_STATIC_LIBS_OTHER:INTERNAL=
-PC_JXL_THREADS_STATIC_LIBS_PATHS:INTERNAL=
-PC_JXL_THREADS_VERSION:INTERNAL=0.11.2
-PC_JXL_THREADS_libjxl_threads_INCLUDEDIR:INTERNAL=
-PC_JXL_THREADS_libjxl_threads_LIBDIR:INTERNAL=
-PC_JXL_THREADS_libjxl_threads_PREFIX:INTERNAL=
-PC_JXL_THREADS_libjxl_threads_VERSION:INTERNAL=
-PC_JXL_VERSION:INTERNAL=0.11.2
-PC_JXL_libjxl_INCLUDEDIR:INTERNAL=
-PC_JXL_libjxl_LIBDIR:INTERNAL=
-PC_JXL_libjxl_PREFIX:INTERNAL=
-PC_JXL_libjxl_VERSION:INTERNAL=
-PC_LIBKML_CFLAGS:INTERNAL=
-PC_LIBKML_CFLAGS_I:INTERNAL=
-PC_LIBKML_CFLAGS_OTHER:INTERNAL=
-PC_LIBKML_FOUND:INTERNAL=
-PC_LIBKML_INCLUDEDIR:INTERNAL=
-PC_LIBKML_LIBDIR:INTERNAL=
-PC_LIBKML_LIBS:INTERNAL=
-PC_LIBKML_LIBS_L:INTERNAL=
-PC_LIBKML_LIBS_OTHER:INTERNAL=
-PC_LIBKML_LIBS_PATHS:INTERNAL=
-PC_LIBKML_MODULE_NAME:INTERNAL=
-PC_LIBKML_PREFIX:INTERNAL=
-PC_LIBKML_STATIC_CFLAGS:INTERNAL=
-PC_LIBKML_STATIC_CFLAGS_I:INTERNAL=
-PC_LIBKML_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_LIBKML_STATIC_LIBDIR:INTERNAL=
-PC_LIBKML_STATIC_LIBS:INTERNAL=
-PC_LIBKML_STATIC_LIBS_L:INTERNAL=
-PC_LIBKML_STATIC_LIBS_OTHER:INTERNAL=
-PC_LIBKML_STATIC_LIBS_PATHS:INTERNAL=
-PC_LIBKML_VERSION:INTERNAL=
-PC_LIBKML_libkml_INCLUDEDIR:INTERNAL=
-PC_LIBKML_libkml_LIBDIR:INTERNAL=
-PC_LIBKML_libkml_PREFIX:INTERNAL=
-PC_LIBKML_libkml_VERSION:INTERNAL=
-PC_LIBXML_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include/libxml2;-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_LIBXML_CFLAGS_I:INTERNAL=
-PC_LIBXML_CFLAGS_OTHER:INTERNAL=
-PC_LIBXML_FOUND:INTERNAL=1
-PC_LIBXML_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_LIBXML_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include/libxml2;/Users/krodriguez/miniforge3/envs/miniset/include
-PC_LIBXML_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lxml2
-PC_LIBXML_LDFLAGS_OTHER:INTERNAL=
-PC_LIBXML_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_LIBXML_LIBRARIES:INTERNAL=xml2
-PC_LIBXML_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_LIBXML_LIBS:INTERNAL=
-PC_LIBXML_LIBS_L:INTERNAL=
-PC_LIBXML_LIBS_OTHER:INTERNAL=
-PC_LIBXML_LIBS_PATHS:INTERNAL=
-PC_LIBXML_MODULE_NAME:INTERNAL=libxml-2.0
-PC_LIBXML_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_LIBXML_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include/libxml2;-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_LIBXML_STATIC_CFLAGS_I:INTERNAL=
-PC_LIBXML_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_LIBXML_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include/libxml2;/Users/krodriguez/miniforge3/envs/miniset/include
-PC_LIBXML_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lxml2;-lz;-liconv;-licuuc;-licudata;-lpthread;-lm
-PC_LIBXML_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_LIBXML_STATIC_LIBDIR:INTERNAL=
-PC_LIBXML_STATIC_LIBRARIES:INTERNAL=xml2;z;iconv;icuuc;icudata;pthread;m
-PC_LIBXML_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_LIBXML_STATIC_LIBS:INTERNAL=
-PC_LIBXML_STATIC_LIBS_L:INTERNAL=
-PC_LIBXML_STATIC_LIBS_OTHER:INTERNAL=
-PC_LIBXML_STATIC_LIBS_PATHS:INTERNAL=
-PC_LIBXML_VERSION:INTERNAL=2.15.3
-PC_LIBXML_libxml-2.0_INCLUDEDIR:INTERNAL=
-PC_LIBXML_libxml-2.0_LIBDIR:INTERNAL=
-PC_LIBXML_libxml-2.0_PREFIX:INTERNAL=
-PC_LIBXML_libxml-2.0_VERSION:INTERNAL=
-PC_MONGOCXX_CFLAGS:INTERNAL=
-PC_MONGOCXX_CFLAGS_I:INTERNAL=
-PC_MONGOCXX_CFLAGS_OTHER:INTERNAL=
-PC_MONGOCXX_FOUND:INTERNAL=
-PC_MONGOCXX_INCLUDEDIR:INTERNAL=
-PC_MONGOCXX_LIBDIR:INTERNAL=
-PC_MONGOCXX_LIBS:INTERNAL=
-PC_MONGOCXX_LIBS_L:INTERNAL=
-PC_MONGOCXX_LIBS_OTHER:INTERNAL=
-PC_MONGOCXX_LIBS_PATHS:INTERNAL=
-PC_MONGOCXX_MODULE_NAME:INTERNAL=
-PC_MONGOCXX_PREFIX:INTERNAL=
-PC_MONGOCXX_STATIC_CFLAGS:INTERNAL=
-PC_MONGOCXX_STATIC_CFLAGS_I:INTERNAL=
-PC_MONGOCXX_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_MONGOCXX_STATIC_LIBDIR:INTERNAL=
-PC_MONGOCXX_STATIC_LIBS:INTERNAL=
-PC_MONGOCXX_STATIC_LIBS_L:INTERNAL=
-PC_MONGOCXX_STATIC_LIBS_OTHER:INTERNAL=
-PC_MONGOCXX_STATIC_LIBS_PATHS:INTERNAL=
-PC_MONGOCXX_VERSION:INTERNAL=
-PC_MONGOCXX_libmongocxx_INCLUDEDIR:INTERNAL=
-PC_MONGOCXX_libmongocxx_LIBDIR:INTERNAL=
-PC_MONGOCXX_libmongocxx_PREFIX:INTERNAL=
-PC_MONGOCXX_libmongocxx_VERSION:INTERNAL=
-PC_OGDI_CFLAGS:INTERNAL=
-PC_OGDI_CFLAGS_I:INTERNAL=
-PC_OGDI_CFLAGS_OTHER:INTERNAL=
-PC_OGDI_FOUND:INTERNAL=
-PC_OGDI_INCLUDEDIR:INTERNAL=
-PC_OGDI_LIBDIR:INTERNAL=
-PC_OGDI_LIBS:INTERNAL=
-PC_OGDI_LIBS_L:INTERNAL=
-PC_OGDI_LIBS_OTHER:INTERNAL=
-PC_OGDI_LIBS_PATHS:INTERNAL=
-PC_OGDI_MODULE_NAME:INTERNAL=
-PC_OGDI_PREFIX:INTERNAL=
-PC_OGDI_STATIC_CFLAGS:INTERNAL=
-PC_OGDI_STATIC_CFLAGS_I:INTERNAL=
-PC_OGDI_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_OGDI_STATIC_LIBDIR:INTERNAL=
-PC_OGDI_STATIC_LIBS:INTERNAL=
-PC_OGDI_STATIC_LIBS_L:INTERNAL=
-PC_OGDI_STATIC_LIBS_OTHER:INTERNAL=
-PC_OGDI_STATIC_LIBS_PATHS:INTERNAL=
-PC_OGDI_VERSION:INTERNAL=
-PC_OGDI_ogdi_INCLUDEDIR:INTERNAL=
-PC_OGDI_ogdi_LIBDIR:INTERNAL=
-PC_OGDI_ogdi_PREFIX:INTERNAL=
-PC_OGDI_ogdi_VERSION:INTERNAL=
-PC_OPENJPEG_CFLAGS:INTERNAL=
-PC_OPENJPEG_CFLAGS_I:INTERNAL=
-PC_OPENJPEG_CFLAGS_OTHER:INTERNAL=
-PC_OPENJPEG_FOUND:INTERNAL=
-PC_OPENJPEG_INCLUDEDIR:INTERNAL=
-PC_OPENJPEG_LIBDIR:INTERNAL=
-PC_OPENJPEG_LIBS:INTERNAL=
-PC_OPENJPEG_LIBS_L:INTERNAL=
-PC_OPENJPEG_LIBS_OTHER:INTERNAL=
-PC_OPENJPEG_LIBS_PATHS:INTERNAL=
-PC_OPENJPEG_MODULE_NAME:INTERNAL=
-PC_OPENJPEG_PREFIX:INTERNAL=
-PC_OPENJPEG_STATIC_CFLAGS:INTERNAL=
-PC_OPENJPEG_STATIC_CFLAGS_I:INTERNAL=
-PC_OPENJPEG_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_OPENJPEG_STATIC_LIBDIR:INTERNAL=
-PC_OPENJPEG_STATIC_LIBS:INTERNAL=
-PC_OPENJPEG_STATIC_LIBS_L:INTERNAL=
-PC_OPENJPEG_STATIC_LIBS_OTHER:INTERNAL=
-PC_OPENJPEG_STATIC_LIBS_PATHS:INTERNAL=
-PC_OPENJPEG_VERSION:INTERNAL=
-PC_OPENJPEG_libopenjp2_INCLUDEDIR:INTERNAL=
-PC_OPENJPEG_libopenjp2_LIBDIR:INTERNAL=
-PC_OPENJPEG_libopenjp2_PREFIX:INTERNAL=
-PC_OPENJPEG_libopenjp2_VERSION:INTERNAL=
-PC_OpenEXR_CFLAGS:INTERNAL=
-PC_OpenEXR_CFLAGS_I:INTERNAL=
-PC_OpenEXR_CFLAGS_OTHER:INTERNAL=
-PC_OpenEXR_FOUND:INTERNAL=
-PC_OpenEXR_INCLUDEDIR:INTERNAL=
-PC_OpenEXR_LIBDIR:INTERNAL=
-PC_OpenEXR_LIBS:INTERNAL=
-PC_OpenEXR_LIBS_L:INTERNAL=
-PC_OpenEXR_LIBS_OTHER:INTERNAL=
-PC_OpenEXR_LIBS_PATHS:INTERNAL=
-PC_OpenEXR_MODULE_NAME:INTERNAL=
-PC_OpenEXR_OpenEXR_INCLUDEDIR:INTERNAL=
-PC_OpenEXR_OpenEXR_LIBDIR:INTERNAL=
-PC_OpenEXR_OpenEXR_PREFIX:INTERNAL=
-PC_OpenEXR_OpenEXR_VERSION:INTERNAL=
-PC_OpenEXR_PREFIX:INTERNAL=
-PC_OpenEXR_STATIC_CFLAGS:INTERNAL=
-PC_OpenEXR_STATIC_CFLAGS_I:INTERNAL=
-PC_OpenEXR_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_OpenEXR_STATIC_LIBDIR:INTERNAL=
-PC_OpenEXR_STATIC_LIBS:INTERNAL=
-PC_OpenEXR_STATIC_LIBS_L:INTERNAL=
-PC_OpenEXR_STATIC_LIBS_OTHER:INTERNAL=
-PC_OpenEXR_STATIC_LIBS_PATHS:INTERNAL=
-PC_OpenEXR_VERSION:INTERNAL=
-PC_PODOFO_CFLAGS:INTERNAL=
-PC_PODOFO_CFLAGS_I:INTERNAL=
-PC_PODOFO_CFLAGS_OTHER:INTERNAL=
-PC_PODOFO_FOUND:INTERNAL=
-PC_PODOFO_INCLUDEDIR:INTERNAL=
-PC_PODOFO_LIBDIR:INTERNAL=
-PC_PODOFO_LIBS:INTERNAL=
-PC_PODOFO_LIBS_L:INTERNAL=
-PC_PODOFO_LIBS_OTHER:INTERNAL=
-PC_PODOFO_LIBS_PATHS:INTERNAL=
-PC_PODOFO_MODULE_NAME:INTERNAL=
-PC_PODOFO_PREFIX:INTERNAL=
-PC_PODOFO_STATIC_CFLAGS:INTERNAL=
-PC_PODOFO_STATIC_CFLAGS_I:INTERNAL=
-PC_PODOFO_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_PODOFO_STATIC_LIBDIR:INTERNAL=
-PC_PODOFO_STATIC_LIBS:INTERNAL=
-PC_PODOFO_STATIC_LIBS_L:INTERNAL=
-PC_PODOFO_STATIC_LIBS_OTHER:INTERNAL=
-PC_PODOFO_STATIC_LIBS_PATHS:INTERNAL=
-PC_PODOFO_VERSION:INTERNAL=
-PC_PODOFO_podofo_INCLUDEDIR:INTERNAL=
-PC_PODOFO_podofo_LIBDIR:INTERNAL=
-PC_PODOFO_podofo_PREFIX:INTERNAL=
-PC_PODOFO_podofo_VERSION:INTERNAL=
-PC_Poppler_CFLAGS:INTERNAL=
-PC_Poppler_CFLAGS_I:INTERNAL=
-PC_Poppler_CFLAGS_OTHER:INTERNAL=
-PC_Poppler_FOUND:INTERNAL=
-PC_Poppler_INCLUDEDIR:INTERNAL=
-PC_Poppler_LIBDIR:INTERNAL=
-PC_Poppler_LIBS:INTERNAL=
-PC_Poppler_LIBS_L:INTERNAL=
-PC_Poppler_LIBS_OTHER:INTERNAL=
-PC_Poppler_LIBS_PATHS:INTERNAL=
-PC_Poppler_MODULE_NAME:INTERNAL=
-PC_Poppler_PREFIX:INTERNAL=
-PC_Poppler_STATIC_CFLAGS:INTERNAL=
-PC_Poppler_STATIC_CFLAGS_I:INTERNAL=
-PC_Poppler_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_Poppler_STATIC_LIBDIR:INTERNAL=
-PC_Poppler_STATIC_LIBS:INTERNAL=
-PC_Poppler_STATIC_LIBS_L:INTERNAL=
-PC_Poppler_STATIC_LIBS_OTHER:INTERNAL=
-PC_Poppler_STATIC_LIBS_PATHS:INTERNAL=
-PC_Poppler_VERSION:INTERNAL=
-PC_Poppler_poppler_INCLUDEDIR:INTERNAL=
-PC_Poppler_poppler_LIBDIR:INTERNAL=
-PC_Poppler_poppler_PREFIX:INTERNAL=
-PC_Poppler_poppler_VERSION:INTERNAL=
-PC_QHULL_CFLAGS:INTERNAL=
-PC_QHULL_CFLAGS_I:INTERNAL=
-PC_QHULL_CFLAGS_OTHER:INTERNAL=
-PC_QHULL_FOUND:INTERNAL=
-PC_QHULL_INCLUDEDIR:INTERNAL=
-PC_QHULL_LIBDIR:INTERNAL=
-PC_QHULL_LIBS:INTERNAL=
-PC_QHULL_LIBS_L:INTERNAL=
-PC_QHULL_LIBS_OTHER:INTERNAL=
-PC_QHULL_LIBS_PATHS:INTERNAL=
-PC_QHULL_MODULE_NAME:INTERNAL=
-PC_QHULL_PREFIX:INTERNAL=
-PC_QHULL_STATIC_CFLAGS:INTERNAL=
-PC_QHULL_STATIC_CFLAGS_I:INTERNAL=
-PC_QHULL_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_QHULL_STATIC_LIBDIR:INTERNAL=
-PC_QHULL_STATIC_LIBS:INTERNAL=
-PC_QHULL_STATIC_LIBS_L:INTERNAL=
-PC_QHULL_STATIC_LIBS_OTHER:INTERNAL=
-PC_QHULL_STATIC_LIBS_PATHS:INTERNAL=
-PC_QHULL_VERSION:INTERNAL=
-PC_QHULL_qhull_r_INCLUDEDIR:INTERNAL=
-PC_QHULL_qhull_r_LIBDIR:INTERNAL=
-PC_QHULL_qhull_r_PREFIX:INTERNAL=
-PC_QHULL_qhull_r_VERSION:INTERNAL=
-PC_QHULL_qhullstatic_r_INCLUDEDIR:INTERNAL=
-PC_QHULL_qhullstatic_r_LIBDIR:INTERNAL=
-PC_QHULL_qhullstatic_r_PREFIX:INTERNAL=
-PC_QHULL_qhullstatic_r_VERSION:INTERNAL=
-PC_RASTERLITE2_CFLAGS:INTERNAL=
-PC_RASTERLITE2_CFLAGS_I:INTERNAL=
-PC_RASTERLITE2_CFLAGS_OTHER:INTERNAL=
-PC_RASTERLITE2_FOUND:INTERNAL=
-PC_RASTERLITE2_INCLUDEDIR:INTERNAL=
-PC_RASTERLITE2_LIBDIR:INTERNAL=
-PC_RASTERLITE2_LIBS:INTERNAL=
-PC_RASTERLITE2_LIBS_L:INTERNAL=
-PC_RASTERLITE2_LIBS_OTHER:INTERNAL=
-PC_RASTERLITE2_LIBS_PATHS:INTERNAL=
-PC_RASTERLITE2_MODULE_NAME:INTERNAL=
-PC_RASTERLITE2_PREFIX:INTERNAL=
-PC_RASTERLITE2_STATIC_CFLAGS:INTERNAL=
-PC_RASTERLITE2_STATIC_CFLAGS_I:INTERNAL=
-PC_RASTERLITE2_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_RASTERLITE2_STATIC_LIBDIR:INTERNAL=
-PC_RASTERLITE2_STATIC_LIBS:INTERNAL=
-PC_RASTERLITE2_STATIC_LIBS_L:INTERNAL=
-PC_RASTERLITE2_STATIC_LIBS_OTHER:INTERNAL=
-PC_RASTERLITE2_STATIC_LIBS_PATHS:INTERNAL=
-PC_RASTERLITE2_VERSION:INTERNAL=
-PC_RASTERLITE2_rasterlite2_INCLUDEDIR:INTERNAL=
-PC_RASTERLITE2_rasterlite2_LIBDIR:INTERNAL=
-PC_RASTERLITE2_rasterlite2_PREFIX:INTERNAL=
-PC_RASTERLITE2_rasterlite2_VERSION:INTERNAL=
-PC_SPATIALITE_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SPATIALITE_CFLAGS_I:INTERNAL=
-PC_SPATIALITE_CFLAGS_OTHER:INTERNAL=
-PC_SPATIALITE_FOUND:INTERNAL=1
-PC_SPATIALITE_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SPATIALITE_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SPATIALITE_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lspatialite;-lrttopo;-lfreexl;-liconv;-lproj;-lz;-lgeos_c;-lxml2;-lsqlite3;-lm
-PC_SPATIALITE_LDFLAGS_OTHER:INTERNAL=
-PC_SPATIALITE_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_SPATIALITE_LIBRARIES:INTERNAL=spatialite;rttopo;freexl;iconv;proj;z;geos_c;xml2;sqlite3;m
-PC_SPATIALITE_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_SPATIALITE_LIBS:INTERNAL=
-PC_SPATIALITE_LIBS_L:INTERNAL=
-PC_SPATIALITE_LIBS_OTHER:INTERNAL=
-PC_SPATIALITE_LIBS_PATHS:INTERNAL=
-PC_SPATIALITE_MODULE_NAME:INTERNAL=spatialite
-PC_SPATIALITE_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_SPATIALITE_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SPATIALITE_STATIC_CFLAGS_I:INTERNAL=
-PC_SPATIALITE_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_SPATIALITE_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SPATIALITE_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lspatialite;-lrttopo;-lfreexl;-liconv;-lproj;-lz;-lgeos_c;-lxml2;-lsqlite3;-lm
-PC_SPATIALITE_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_SPATIALITE_STATIC_LIBDIR:INTERNAL=
-PC_SPATIALITE_STATIC_LIBRARIES:INTERNAL=spatialite;rttopo;freexl;iconv;proj;z;geos_c;xml2;sqlite3;m
-PC_SPATIALITE_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_SPATIALITE_STATIC_LIBS:INTERNAL=
-PC_SPATIALITE_STATIC_LIBS_L:INTERNAL=
-PC_SPATIALITE_STATIC_LIBS_OTHER:INTERNAL=
-PC_SPATIALITE_STATIC_LIBS_PATHS:INTERNAL=
-PC_SPATIALITE_VERSION:INTERNAL=5.1.0
-PC_SPATIALITE_spatialite_INCLUDEDIR:INTERNAL=
-PC_SPATIALITE_spatialite_LIBDIR:INTERNAL=
-PC_SPATIALITE_spatialite_PREFIX:INTERNAL=
-PC_SPATIALITE_spatialite_VERSION:INTERNAL=
-PC_SQLITE3_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SQLITE3_CFLAGS_I:INTERNAL=
-PC_SQLITE3_CFLAGS_OTHER:INTERNAL=
-PC_SQLITE3_FOUND:INTERNAL=1
-PC_SQLITE3_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SQLITE3_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SQLITE3_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lsqlite3
-PC_SQLITE3_LDFLAGS_OTHER:INTERNAL=
-PC_SQLITE3_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_SQLITE3_LIBRARIES:INTERNAL=sqlite3
-PC_SQLITE3_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_SQLITE3_LIBS:INTERNAL=
-PC_SQLITE3_LIBS_L:INTERNAL=
-PC_SQLITE3_LIBS_OTHER:INTERNAL=
-PC_SQLITE3_LIBS_PATHS:INTERNAL=
-PC_SQLITE3_MODULE_NAME:INTERNAL=sqlite3
-PC_SQLITE3_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_SQLITE3_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SQLITE3_STATIC_CFLAGS_I:INTERNAL=
-PC_SQLITE3_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_SQLITE3_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_SQLITE3_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lsqlite3;-lz
-PC_SQLITE3_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_SQLITE3_STATIC_LIBDIR:INTERNAL=
-PC_SQLITE3_STATIC_LIBRARIES:INTERNAL=sqlite3;z
-PC_SQLITE3_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_SQLITE3_STATIC_LIBS:INTERNAL=
-PC_SQLITE3_STATIC_LIBS_L:INTERNAL=
-PC_SQLITE3_STATIC_LIBS_OTHER:INTERNAL=
-PC_SQLITE3_STATIC_LIBS_PATHS:INTERNAL=
-PC_SQLITE3_VERSION:INTERNAL=3.53.1
-PC_SQLITE3_sqlite3_INCLUDEDIR:INTERNAL=
-PC_SQLITE3_sqlite3_LIBDIR:INTERNAL=
-PC_SQLITE3_sqlite3_PREFIX:INTERNAL=
-PC_SQLITE3_sqlite3_VERSION:INTERNAL=
-PC_Shapelib_CFLAGS:INTERNAL=
-PC_Shapelib_CFLAGS_I:INTERNAL=
-PC_Shapelib_CFLAGS_OTHER:INTERNAL=
-PC_Shapelib_FOUND:INTERNAL=
-PC_Shapelib_INCLUDEDIR:INTERNAL=
-PC_Shapelib_LIBDIR:INTERNAL=
-PC_Shapelib_LIBS:INTERNAL=
-PC_Shapelib_LIBS_L:INTERNAL=
-PC_Shapelib_LIBS_OTHER:INTERNAL=
-PC_Shapelib_LIBS_PATHS:INTERNAL=
-PC_Shapelib_MODULE_NAME:INTERNAL=
-PC_Shapelib_PREFIX:INTERNAL=
-PC_Shapelib_STATIC_CFLAGS:INTERNAL=
-PC_Shapelib_STATIC_CFLAGS_I:INTERNAL=
-PC_Shapelib_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_Shapelib_STATIC_LIBDIR:INTERNAL=
-PC_Shapelib_STATIC_LIBS:INTERNAL=
-PC_Shapelib_STATIC_LIBS_L:INTERNAL=
-PC_Shapelib_STATIC_LIBS_OTHER:INTERNAL=
-PC_Shapelib_STATIC_LIBS_PATHS:INTERNAL=
-PC_Shapelib_VERSION:INTERNAL=
-PC_Shapelib_shapelib_INCLUDEDIR:INTERNAL=
-PC_Shapelib_shapelib_LIBDIR:INTERNAL=
-PC_Shapelib_shapelib_PREFIX:INTERNAL=
-PC_Shapelib_shapelib_VERSION:INTERNAL=
-PC_WEBP_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include;-I/Users/krodriguez/miniforge3/envs/miniset/include/webp
-PC_WEBP_CFLAGS_I:INTERNAL=
-PC_WEBP_CFLAGS_OTHER:INTERNAL=
-PC_WEBP_FOUND:INTERNAL=1
-PC_WEBP_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_WEBP_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include;/Users/krodriguez/miniforge3/envs/miniset/include/webp
-PC_WEBP_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lwebp
-PC_WEBP_LDFLAGS_OTHER:INTERNAL=
-PC_WEBP_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_WEBP_LIBRARIES:INTERNAL=webp
-PC_WEBP_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_WEBP_LIBS:INTERNAL=
-PC_WEBP_LIBS_L:INTERNAL=
-PC_WEBP_LIBS_OTHER:INTERNAL=
-PC_WEBP_LIBS_PATHS:INTERNAL=
-PC_WEBP_MODULE_NAME:INTERNAL=libwebp
-PC_WEBP_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_WEBP_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include;-I/Users/krodriguez/miniforge3/envs/miniset/include/webp
-PC_WEBP_STATIC_CFLAGS_I:INTERNAL=
-PC_WEBP_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_WEBP_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include;/Users/krodriguez/miniforge3/envs/miniset/include/webp
-PC_WEBP_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lwebp;-lsharpyuv
-PC_WEBP_STATIC_LDFLAGS_OTHER:INTERNAL=
-PC_WEBP_STATIC_LIBDIR:INTERNAL=
-PC_WEBP_STATIC_LIBRARIES:INTERNAL=webp;sharpyuv
-PC_WEBP_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_WEBP_STATIC_LIBS:INTERNAL=
-PC_WEBP_STATIC_LIBS_L:INTERNAL=
-PC_WEBP_STATIC_LIBS_OTHER:INTERNAL=
-PC_WEBP_STATIC_LIBS_PATHS:INTERNAL=
-PC_WEBP_VERSION:INTERNAL=1.6.0
-PC_WEBP_libwebp_INCLUDEDIR:INTERNAL=
-PC_WEBP_libwebp_LIBDIR:INTERNAL=
-PC_WEBP_libwebp_PREFIX:INTERNAL=
-PC_WEBP_libwebp_VERSION:INTERNAL=
-PC_ZSTD_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
+PC_ZSTD_CFLAGS:INTERNAL=
 PC_ZSTD_CFLAGS_I:INTERNAL=
 PC_ZSTD_CFLAGS_OTHER:INTERNAL=
-PC_ZSTD_FOUND:INTERNAL=1
-PC_ZSTD_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_ZSTD_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_ZSTD_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lzstd
-PC_ZSTD_LDFLAGS_OTHER:INTERNAL=
-PC_ZSTD_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-PC_ZSTD_LIBRARIES:INTERNAL=zstd
-PC_ZSTD_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
+PC_ZSTD_FOUND:INTERNAL=
+PC_ZSTD_INCLUDEDIR:INTERNAL=
+PC_ZSTD_LIBDIR:INTERNAL=
 PC_ZSTD_LIBS:INTERNAL=
 PC_ZSTD_LIBS_L:INTERNAL=
 PC_ZSTD_LIBS_OTHER:INTERNAL=
 PC_ZSTD_LIBS_PATHS:INTERNAL=
-PC_ZSTD_MODULE_NAME:INTERNAL=libzstd
-PC_ZSTD_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-PC_ZSTD_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
+PC_ZSTD_MODULE_NAME:INTERNAL=
+PC_ZSTD_PREFIX:INTERNAL=
+PC_ZSTD_STATIC_CFLAGS:INTERNAL=
 PC_ZSTD_STATIC_CFLAGS_I:INTERNAL=
 PC_ZSTD_STATIC_CFLAGS_OTHER:INTERNAL=
-PC_ZSTD_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-PC_ZSTD_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lzstd
-PC_ZSTD_STATIC_LDFLAGS_OTHER:INTERNAL=
 PC_ZSTD_STATIC_LIBDIR:INTERNAL=
-PC_ZSTD_STATIC_LIBRARIES:INTERNAL=zstd
-PC_ZSTD_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
 PC_ZSTD_STATIC_LIBS:INTERNAL=
 PC_ZSTD_STATIC_LIBS_L:INTERNAL=
 PC_ZSTD_STATIC_LIBS_OTHER:INTERNAL=
 PC_ZSTD_STATIC_LIBS_PATHS:INTERNAL=
-PC_ZSTD_VERSION:INTERNAL=1.5.7
-PC_ZSTD_libzstd_INCLUDEDIR:INTERNAL=
-PC_ZSTD_libzstd_LIBDIR:INTERNAL=
-PC_ZSTD_libzstd_PREFIX:INTERNAL=
-PC_ZSTD_libzstd_VERSION:INTERNAL=
+PC_ZSTD_VERSION:INTERNAL=
 //ADVANCED property for variable: PDFIUM_INCLUDE_DIR
 PDFIUM_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: PDFIUM_LIBRARY
@@ -3303,8 +2378,6 @@ SFCGAL_INCLUDE_DIR-ADVANCED:INTERNAL=1
 SFCGAL_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: SFCGAL_LIBRARY_RELEASE
 SFCGAL_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: SITE
-SITE-ADVANCED:INTERNAL=1
 //CHECK_TYPE_SIZE: sizeof(int)
 SIZEOF_INT:INTERNAL=4
 //CHECK_TYPE_SIZE: sizeof(long int)
@@ -3333,6 +2406,8 @@ SQLite3_HAS_LOAD_EXTENSION:INTERNAL=1
 SQLite3_HAS_MUTEX_ALLOC:INTERNAL=1
 //Test SQLite3_HAS_NON_DEPRECATED_AUTO_EXTENSION
 SQLite3_HAS_NON_DEPRECATED_AUTO_EXTENSION:INTERNAL=1
+//Have symbol sqlite3_open
+SQLite3_HAS_OPEN:INTERNAL=1
 //Have symbol sqlite3_progress_handler
 SQLite3_HAS_PROGRESS_HANDLER:INTERNAL=1
 //ADVANCED property for variable: SQLite3_HAS_RTREE
@@ -3387,51 +2462,17 @@ ZSTD_LIBRARY-ADVANCED:INTERNAL=1
 _GNUInstallDirs_LAST_CMAKE_INSTALL_PREFIX:INTERNAL=/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal
 //Test _ICONV_SECOND_ARGUMENT_IS_NOT_CONST
 _ICONV_SECOND_ARGUMENT_IS_NOT_CONST:INTERNAL=1
-_OPENSSL_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-_OPENSSL_CFLAGS_I:INTERNAL=
-_OPENSSL_CFLAGS_OTHER:INTERNAL=
-_OPENSSL_FOUND:INTERNAL=1
-_OPENSSL_INCLUDEDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-_OPENSSL_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-_OPENSSL_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lssl;-lcrypto
-_OPENSSL_LDFLAGS_OTHER:INTERNAL=
-_OPENSSL_LIBDIR:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-_OPENSSL_LIBRARIES:INTERNAL=ssl;crypto
-_OPENSSL_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-_OPENSSL_LIBS:INTERNAL=
-_OPENSSL_LIBS_L:INTERNAL=
-_OPENSSL_LIBS_OTHER:INTERNAL=
-_OPENSSL_LIBS_PATHS:INTERNAL=
-_OPENSSL_MODULE_NAME:INTERNAL=openssl
-_OPENSSL_PREFIX:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset
-_OPENSSL_STATIC_CFLAGS:INTERNAL=-I/Users/krodriguez/miniforge3/envs/miniset/include
-_OPENSSL_STATIC_CFLAGS_I:INTERNAL=
-_OPENSSL_STATIC_CFLAGS_OTHER:INTERNAL=
-_OPENSSL_STATIC_INCLUDE_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/include
-_OPENSSL_STATIC_LDFLAGS:INTERNAL=-L/Users/krodriguez/miniforge3/envs/miniset/lib;-lssl;-lcrypto
-_OPENSSL_STATIC_LDFLAGS_OTHER:INTERNAL=
-_OPENSSL_STATIC_LIBDIR:INTERNAL=
-_OPENSSL_STATIC_LIBRARIES:INTERNAL=ssl;crypto
-_OPENSSL_STATIC_LIBRARY_DIRS:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-_OPENSSL_STATIC_LIBS:INTERNAL=
-_OPENSSL_STATIC_LIBS_L:INTERNAL=
-_OPENSSL_STATIC_LIBS_OTHER:INTERNAL=
-_OPENSSL_STATIC_LIBS_PATHS:INTERNAL=
-_OPENSSL_VERSION:INTERNAL=3.6.2
-_OPENSSL_openssl_INCLUDEDIR:INTERNAL=
-_OPENSSL_openssl_LIBDIR:INTERNAL=
-_OPENSSL_openssl_PREFIX:INTERNAL=
-_OPENSSL_openssl_VERSION:INTERNAL=
 //Compiler reason failure
 _Python_Compiler_REASON_FAILURE:INTERNAL=
 //Development reason failure
 _Python_Development_REASON_FAILURE:INTERNAL=
-_Python_EXECUTABLE:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/bin/python3.14
+//Path to a program.
+_Python_EXECUTABLE:INTERNAL=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9
 //Path to a file.
 _Python_INCLUDE_DIR:INTERNAL=_Python_INCLUDE_DIR-NOTFOUND
 //Python Properties
-_Python_INTERPRETER_PROPERTIES:INTERNAL=Python;3;14;4;32;;;abi3;/Users/krodriguez/miniforge3/envs/miniset/lib/python3.14;/Users/krodriguez/miniforge3/envs/miniset/lib/python3.14;/Users/krodriguez/miniforge3/envs/miniset/lib/python3.14/site-packages;/Users/krodriguez/miniforge3/envs/miniset/lib/python3.14/site-packages
-_Python_INTERPRETER_SIGNATURE:INTERNAL=bd0cce46edaac2679709dd9cb35de62d
+_Python_INTERPRETER_PROPERTIES:INTERNAL=Python;3;9;6;32;;;abi3;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9;/Library/Python/3.9/site-packages;/Library/Python/3.9/site-packages
+_Python_INTERPRETER_SIGNATURE:INTERNAL=716f6fe6cca06b8c12e315e94cfea4ac
 //Interpreter reason failure
 _Python_Interpreter_REASON_FAILURE:INTERNAL=
 //Path to a library.
@@ -3442,99 +2483,8 @@ _Python_NumPy_INCLUDE_DIR:INTERNAL=_Python_NumPy_INCLUDE_DIR-NOTFOUND
 _Python_NumPy_REASON_FAILURE:INTERNAL=
 //Test _TEST_LINK_STDCPP
 _TEST_LINK_STDCPP:INTERNAL=1
-__pkg_config_arguments_PC_FREEXL:INTERNAL=QUIET;freexl
-__pkg_config_arguments_PC_JSONC:INTERNAL=QUIET;json-c
-__pkg_config_arguments_PC_JXL:INTERNAL=QUIET;libjxl
-__pkg_config_arguments_PC_JXL_THREADS:INTERNAL=QUIET;libjxl_threads
-__pkg_config_arguments_PC_LIBXML:INTERNAL=QUIET;libxml-2.0
-__pkg_config_arguments_PC_SPATIALITE:INTERNAL=QUIET;spatialite
-__pkg_config_arguments_PC_SQLITE3:INTERNAL=QUIET;sqlite3
-__pkg_config_arguments_PC_WEBP:INTERNAL=QUIET;libwebp
-__pkg_config_arguments_PC_ZSTD:INTERNAL=QUIET;libzstd
-__pkg_config_arguments__OPENSSL:INTERNAL=QUIET;openssl
-__pkg_config_checked_PC_BASH_COMPLETION:INTERNAL=1
-__pkg_config_checked_PC_CFITSIO:INTERNAL=1
 __pkg_config_checked_PC_EXPAT:INTERNAL=1
-__pkg_config_checked_PC_FREEXL:INTERNAL=1
-__pkg_config_checked_PC_GTA:INTERNAL=1
-__pkg_config_checked_PC_HEIF:INTERNAL=1
-__pkg_config_checked_PC_JSONC:INTERNAL=1
-__pkg_config_checked_PC_JXL:INTERNAL=1
-__pkg_config_checked_PC_JXL_THREADS:INTERNAL=1
-__pkg_config_checked_PC_LIBKML:INTERNAL=1
-__pkg_config_checked_PC_LIBXML:INTERNAL=1
-__pkg_config_checked_PC_MONGOCXX:INTERNAL=1
-__pkg_config_checked_PC_OGDI:INTERNAL=1
-__pkg_config_checked_PC_OPENJPEG:INTERNAL=1
-__pkg_config_checked_PC_OpenEXR:INTERNAL=1
-__pkg_config_checked_PC_PODOFO:INTERNAL=1
-__pkg_config_checked_PC_Poppler:INTERNAL=1
-__pkg_config_checked_PC_QHULL:INTERNAL=1
-__pkg_config_checked_PC_RASTERLITE2:INTERNAL=1
-__pkg_config_checked_PC_SPATIALITE:INTERNAL=1
-__pkg_config_checked_PC_SQLITE3:INTERNAL=1
-__pkg_config_checked_PC_Shapelib:INTERNAL=1
-__pkg_config_checked_PC_WEBP:INTERNAL=1
 __pkg_config_checked_PC_ZSTD:INTERNAL=1
-__pkg_config_checked__OPENSSL:INTERNAL=1
-cmake_package_name:INTERNAL=GTest
-generated_dir:INTERNAL=/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-build/googletest/generated
-//ADVANCED property for variable: gmock_build_tests
-gmock_build_tests-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: gtest_build_samples
-gtest_build_samples-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: gtest_build_tests
-gtest_build_tests-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: gtest_disable_pthreads
-gtest_disable_pthreads-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: gtest_force_shared_crt
-gtest_force_shared_crt-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: gtest_hide_internal_symbols
-gtest_hide_internal_symbols-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_FREEXL_freexl
-pkgcfg_lib_PC_FREEXL_freexl-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_FREEXL_m
-pkgcfg_lib_PC_FREEXL_m-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_JSONC_json-c
-pkgcfg_lib_PC_JSONC_json-c-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_JXL_THREADS_jxl_threads
-pkgcfg_lib_PC_JXL_THREADS_jxl_threads-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_JXL_jxl
-pkgcfg_lib_PC_JXL_jxl-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_LIBXML_xml2
-pkgcfg_lib_PC_LIBXML_xml2-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_freexl
-pkgcfg_lib_PC_SPATIALITE_freexl-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_geos_c
-pkgcfg_lib_PC_SPATIALITE_geos_c-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_iconv
-pkgcfg_lib_PC_SPATIALITE_iconv-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_m
-pkgcfg_lib_PC_SPATIALITE_m-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_proj
-pkgcfg_lib_PC_SPATIALITE_proj-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_rttopo
-pkgcfg_lib_PC_SPATIALITE_rttopo-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_spatialite
-pkgcfg_lib_PC_SPATIALITE_spatialite-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_sqlite3
-pkgcfg_lib_PC_SPATIALITE_sqlite3-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_xml2
-pkgcfg_lib_PC_SPATIALITE_xml2-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SPATIALITE_z
-pkgcfg_lib_PC_SPATIALITE_z-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_SQLITE3_sqlite3
-pkgcfg_lib_PC_SQLITE3_sqlite3-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_WEBP_webp
-pkgcfg_lib_PC_WEBP_webp-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib_PC_ZSTD_zstd
-pkgcfg_lib_PC_ZSTD_zstd-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib__OPENSSL_crypto
-pkgcfg_lib__OPENSSL_crypto-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: pkgcfg_lib__OPENSSL_ssl
-pkgcfg_lib__OPENSSL_ssl-ADVANCED:INTERNAL=1
-prefix_result:INTERNAL=/Users/krodriguez/miniforge3/envs/miniset/lib
-targets_export_name:INTERNAL=GTestTargets
 //Test test_avx
 test_avx:INTERNAL=
 //Test test_avx2

@@ -810,26 +810,30 @@ port/CMakeFiles/cpl.dir/cpl_vsil_curl.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/pointer_to_unary_function.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/unary_negate.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_vsil_curl_class.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/set \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_aws.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curl.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curlver.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/system.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/types.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/endian.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/select.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/socket.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/socket.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/time.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/easy.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/multi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/urlapi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/options.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/header.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/websockets.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/mprintf.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_azure.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_http.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_json.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_json_header.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/arraylist.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/debug.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_c_version.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_object.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_inttypes.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_config.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/inttypes.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/inttypes.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/inttypes.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_types.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/printbuf.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_object_iterator.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_pointer.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_tokener.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_util.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/linkhash.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_minixml.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_time.h \
+  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_http.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_mem_cache.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/list \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/thread \
@@ -887,28 +891,4 @@ port/CMakeFiles/cpl.dir/cpl_vsil_curl.cpp.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__chrono/year_month_day.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__chrono/year_month_weekday.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__chrono/literals.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/forward_list \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_curl_priv.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/condition_variable \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__stop_token/stop_callback.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/set \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_json_header.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/arraylist.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/debug.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_c_version.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_object.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_inttypes.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_config.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/inttypes.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/inttypes.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/inttypes.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_types.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/printbuf.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_object_iterator.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_pointer.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_tokener.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/json_util.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/linkhash.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_minixml.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_time.h
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/forward_list

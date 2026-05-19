@@ -24,7 +24,6 @@
 		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/vrt/cmake_install.cmake",
 		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/derived/cmake_install.cmake",
 		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/hfa/cmake_install.cmake",
-		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/cmake_install.cmake",
 		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/cmake_install.cmake",
 		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/mem/cmake_install.cmake",
 		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/geojson/cmake_install.cmake",

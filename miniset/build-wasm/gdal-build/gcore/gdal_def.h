@@ -7,7 +7,7 @@
 /* #undef GDAL_USE_ZLIB_INTERNAL */
 
 /* Define if gdal used libcurl */
-#define GDAL_USE_CURL
+/* #undef GDAL_USE_CURL */
 
 /* Define if gdal used odbc */
 /* #undef GDAL_USE_ODBC */

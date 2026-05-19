@@ -1,4 +1,5 @@
 /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/miniset.dir
+/Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/sqlite_external.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/proj_external.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/gdal_external.dir
 /Users/krodriguez/repos/knoten/miniset/build-wasm/CMakeFiles/miniset_wasm.dir

@@ -4,10 +4,10 @@
 #include "surface/ellipsoid.hpp"
 #include <string>
 
+// Forward declarations to avoid including GDAL headers
+// (which trigger PROJ initialization that crashes in WASM during Embind processing)
 #ifdef MINISET_HAS_GDAL
-#include <gdal_priv.h>
-#include <cpl_conv.h>
-#include <cpl_error.h>
+class GDALDataset;  // Forward declaration
 #endif
 
 namespace surface {
@@ -43,7 +43,18 @@ protected:
 class GdalDEM : public EllipsoidDEM {
 public:
     GdalDEM(const std::string& dem_file, DEMType dem_type = DEMType::HEIGHT);
+
+    // Constructor that accepts explicit ellipsoid parameters (for WASM + proj4js workflow)
+    GdalDEM(const std::string& dem_file, DEMType dem_type, double semi_major, double semi_minor);
+
     ~GdalDEM();
+
+    // Set spatial reference from PROJ string (for WASM C API workaround)
+    // Extracts ellipsoid parameters from the spatial reference
+    void setProj(const std::string& proj_string);
+
+    // Set ellipsoid parameters directly (for WASM + proj4js workflow)
+    void setEllipsoid(double semi_major, double semi_minor);
 
     // Disable copy (GDAL dataset is not copyable)
     GdalDEM(const GdalDEM&) = delete;

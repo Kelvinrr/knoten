@@ -3,7 +3,6 @@
 
 port/CMakeFiles/cpl_iconv.dir/cpl_recode_iconv.cpp.o
  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_recode_iconv.cpp
- /Users/krodriguez/miniforge3/envs/miniset/include/iconv.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h
@@ -704,6 +703,7 @@ port/CMakeFiles/cpl_iconv.dir/cpl_recode_iconv.cpp.o
  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/ctype.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/errno.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h
+ /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/iconv.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/limits.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/locale.h
  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/math.h

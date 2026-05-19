@@ -36,8 +36,8 @@ frmts/png/libpng/CMakeFiles/libpng.dir/pngmem.c.o: \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/math.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/math.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/frmts/png/libpng/pngstruct.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zlib.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/zconf.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zlib.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/zconf.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/types.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/stdarg.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/stdarg.h \

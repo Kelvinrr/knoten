@@ -31,6 +31,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/miniset_wasm.dir/src/utils/proj_wrapper.cpp.o.d"
   "CMakeFiles/miniset_wasm.dir/src/wasm/miniset_bindings.cpp.o"
   "CMakeFiles/miniset_wasm.dir/src/wasm/miniset_bindings.cpp.o.d"
+  "CMakeFiles/miniset_wasm.dir/src/wasm/proj_wrapper.cpp.o"
+  "CMakeFiles/miniset_wasm.dir/src/wasm/proj_wrapper.cpp.o.d"
   "miniset.js"
   "miniset.pdb"
 )

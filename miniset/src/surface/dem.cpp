@@ -2,10 +2,21 @@
 #include <cmath>
 #include <stdexcept>
 
+// Include GDAL headers here (not in header file to avoid triggering
+// PROJ initialization during Embind processing in WASM)
+#ifdef MINISET_HAS_GDAL
+#include <gdal_priv.h>
+#include <cpl_conv.h>
+#include <cpl_error.h>
+#include <ogr_spatialref.h>
+#endif
+
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 // Forward declare GDAL/PROJ configuration function from bindings
 extern "C" void configure_gdal_proj();
+// Include custom PROJ wrapper for WASM
+#include "wasm/proj_wrapper.hpp"
 #endif
 
 namespace surface {
@@ -48,7 +59,7 @@ double EllipsoidDEM::getRadius(double lat_rad, double lon_rad) const {
 
 #ifdef MINISET_HAS_GDAL
 GdalDEM::GdalDEM(const std::string& dem_file, DEMType dem_type)
-    : EllipsoidDEM(6378137.0, 6356752.314245),  // Temporary - will be overwritten
+    : EllipsoidDEM(6378137.0, 6356752.314245),  // Default WGS84, will be overwritten if SRS available
       dataset_(nullptr), dem_type_(dem_type), no_data_value_(0.0) {
 
 #ifdef __EMSCRIPTEN__
@@ -74,67 +85,47 @@ GdalDEM::GdalDEM(const std::string& dem_file, DEMType dem_type)
 
     // Extract ellipsoid parameters from spatial reference
 #ifdef __EMSCRIPTEN__
-    EM_ASM({ console.log('About to call GetSpatialRef...'); });
+    // WASM: Use C API (GetProjectionRef now works with proper exception handling!)
+    const char* wkt = GDALGetProjectionRef((GDALDatasetH)dataset_);
+    if (wkt && strlen(wkt) > 0) {
+        EM_ASM({ console.log('Got WKT from GDALGetProjectionRef'); });
 
-    // Install error handler to catch GDAL errors
-    CPLPushErrorHandler(CPLQuietErrorHandler);
+        // Create OGRSpatialReference from WKT to extract ellipsoid
+        OGRSpatialReferenceH hSRS = OSRNewSpatialReference(wkt);
+        if (hSRS) {
+            double semi_major = OSRGetSemiMajor(hSRS, nullptr);
+            double semi_minor = OSRGetSemiMinor(hSRS, nullptr);
 
-    // Try GetSpatialRef with error checking
-    const OGRSpatialReference* srs = nullptr;
-    try {
-        srs = dataset_->GetSpatialRef();
-        EM_ASM({ console.log('GetSpatialRef returned pointer: ' + $0); }, (void*)srs);
-
-        if (srs) {
-            EM_ASM({ console.log('SRS is not null, getting ellipsoid...'); });
-
-            OGRErr err;
-            double semi_major = srs->GetSemiMajor(&err);
-            EM_ASM({ console.log('GetSemiMajor: value=' + $0 + ', err=' + $1); }, semi_major, (int)err);
-
-            if (err == OGRERR_NONE && semi_major > 0) {
+            if (semi_major > 0) {
                 a_ = semi_major;
                 b_ = semi_major;
-                EM_ASM({ console.log('Set semi-major to: ' + $0); }, semi_major);
+                if (semi_minor > 0) {
+                    c_ = semi_minor;
+                } else {
+                    c_ = semi_major;  // Sphere
+                }
+                EM_ASM({
+                    console.log('Extracted ellipsoid from spatial reference: a=' + $0 + ' m, c=' + $1 + ' m');
+                }, a_, c_);
             }
-
-            double semi_minor = srs->GetSemiMinor(&err);
-            EM_ASM({ console.log('GetSemiMinor: value=' + $0 + ', err=' + $1); }, semi_minor, (int)err);
-
-            if (err == OGRERR_NONE && semi_minor > 0) {
-                c_ = semi_minor;
-                EM_ASM({ console.log('Set semi-minor to: ' + $0); }, semi_minor);
-            }
-        } else {
-            EM_ASM({ console.warn('GetSpatialRef returned null, using default ellipsoid'); });
+            OSRDestroySpatialReference(hSRS);
         }
-    } catch (...) {
-        EM_ASM({ console.error('Exception caught in GetSpatialRef block'); });
+    } else {
+        EM_ASM({ console.warn('No spatial reference found in DEM, using default WGS84'); });
     }
-
-    CPLPopErrorHandler();
-
-    // Check for any CPL errors
-    if (CPLGetLastErrorType() != CE_None) {
-        const char* err_msg = CPLGetLastErrorMsg();
-        EM_ASM({ console.error('CPL Error: ' + UTF8ToString($0)); }, err_msg);
-        CPLErrorReset();
-    }
-
-    EM_ASM({ console.log('Spatial reference extraction complete'); });
 #else
-    // Native builds
+    // Native builds - use C++ API
     const OGRSpatialReference* srs = dataset_->GetSpatialRef();
     if (srs) {
         OGRErr err;
         double semi_major = srs->GetSemiMajor(&err);
-        if (err == OGRERR_NONE) {
+        if (err == OGRERR_NONE && semi_major > 0) {
             a_ = semi_major;
             b_ = semi_major;
         }
 
         double semi_minor = srs->GetSemiMinor(&err);
-        if (err == OGRERR_NONE) {
+        if (err == OGRERR_NONE && semi_minor > 0) {
             c_ = semi_minor;
         }
     }
@@ -163,6 +154,70 @@ GdalDEM::GdalDEM(const std::string& dem_file, DEMType dem_type)
             no_data_value_ = -9999.0;  // Default
         }
     }
+}
+
+// Constructor with explicit ellipsoid parameters (for WASM + proj4js workflow)
+GdalDEM::GdalDEM(const std::string& dem_file, DEMType dem_type, double semi_major, double semi_minor)
+    : EllipsoidDEM(semi_major, semi_minor),
+      dataset_(nullptr), dem_type_(dem_type), no_data_value_(0.0) {
+
+#ifdef __EMSCRIPTEN__
+    configure_gdal_proj();
+    CPLSetConfigOption("CPL_DEBUG", "ON");
+    EM_ASM({ console.log('Opening GDAL file with explicit ellipsoid: ' + UTF8ToString($0)); }, dem_file.c_str());
+#else
+    GDALAllRegister();
+#endif
+
+    dataset_ = (GDALDataset*)GDALOpen(dem_file.c_str(), GA_ReadOnly);
+
+    if (!dataset_) {
+#ifdef __EMSCRIPTEN__
+        const char* err = CPLGetLastErrorMsg();
+        EM_ASM({ console.error('GDALOpen failed: ' + UTF8ToString($0)); }, err);
+#endif
+        throw std::runtime_error("Failed to open DEM file: " + dem_file);
+    }
+
+    // Ellipsoid already set in constructor - skip spatial reference extraction
+
+    // Get geotransform
+    CPLErr geoerr = dataset_->GetGeoTransform(geotransform_);
+    if (geoerr != CE_None) {
+        std::string error_msg = "Failed to get geotransform from DEM: " + dem_file;
+        if (geoerr == CE_Failure) {
+            error_msg += " (CE_Failure - file may not have georeference info)";
+        } else if (geoerr == CE_Fatal) {
+            error_msg += " (CE_Fatal)";
+        }
+        GDALClose(dataset_);
+        dataset_ = nullptr;
+        throw std::runtime_error(error_msg);
+    }
+
+    // Get no-data value
+    GDALRasterBand* band = dataset_->GetRasterBand(1);
+    if (band) {
+        int has_no_data;
+        no_data_value_ = band->GetNoDataValue(&has_no_data);
+        if (!has_no_data) {
+            no_data_value_ = -9999.0;
+        }
+    }
+}
+
+// Set ellipsoid parameters directly
+void GdalDEM::setEllipsoid(double semi_major, double semi_minor) {
+    if (semi_major <= 0 || semi_minor <= 0) {
+        throw std::invalid_argument("Ellipsoid radii must be positive");
+    }
+    a_ = semi_major;
+    b_ = semi_major;  // Triaxial ellipsoid
+    c_ = semi_minor;
+
+#ifdef __EMSCRIPTEN__
+    EM_ASM({ console.log('[WASM] Ellipsoid set: a=' + $0 + ', c=' + $1); }, semi_major, semi_minor);
+#endif
 }
 
 double GdalDEM::extractSemiMajor(const std::string& dem_file) {
@@ -217,6 +272,47 @@ GdalDEM::~GdalDEM() {
     if (dataset_) {
         GDALClose(dataset_);
     }
+}
+
+void GdalDEM::setProj(const std::string& proj_string) {
+#ifdef __EMSCRIPTEN__
+    // Use custom PROJ wrapper that works without database
+    EM_ASM({ console.log('setProj: Parsing projection string with PROJ wrapper...'); });
+
+    miniset::wasm::EllipsoidInfo ellipsoid = miniset::wasm::extractEllipsoidFromString(proj_string);
+
+    a_ = ellipsoid.semi_major_axis;
+    b_ = ellipsoid.semi_major_axis;  // Assuming tri-axial ellipsoid
+    c_ = ellipsoid.semi_minor_axis;
+
+    EM_ASM({ console.log('setProj: Updated ellipsoid to a=' + $0 + ', c=' + $1); }, a_, c_);
+#else
+    // Use OSR C API for native builds
+    OGRSpatialReferenceH srs = OSRNewSpatialReference(nullptr);
+    if (!srs) {
+        throw std::runtime_error("Failed to create spatial reference");
+    }
+
+    OGRErr err = OSRSetFromUserInput(srs, proj_string.c_str());
+    if (err != OGRERR_NONE) {
+        OSRDestroySpatialReference(srs);
+        throw std::runtime_error("Failed to parse PROJ string: " + proj_string);
+    }
+
+    // Extract ellipsoid parameters
+    double semi_major = OSRGetSemiMajor(srs, &err);
+    if (err == OGRERR_NONE && semi_major > 0) {
+        a_ = semi_major;
+        b_ = semi_major;
+    }
+
+    double semi_minor = OSRGetSemiMinor(srs, &err);
+    if (err == OGRERR_NONE && semi_minor > 0) {
+        c_ = semi_minor;
+    }
+
+    OSRDestroySpatialReference(srs);
+#endif
 }
 
 void GdalDEM::latLonToPixel(double lat_rad, double lon_rad, int& pixel_x, int& pixel_y) const {

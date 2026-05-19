@@ -841,16 +841,6 @@ gcore/CMakeFiles/gcore.dir/gdal_mdreader.cpp.o: /Users/krodriguez/repos/knoten/m
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cplkeywordparser.h
 
 gcore/CMakeFiles/gcore.dir/gdal_misc.cpp.o: /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdal_misc.cpp \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curl.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/curlver.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/easy.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/header.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/mprintf.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/multi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/options.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/system.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/urlapi.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/curl/websockets.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___gnuc_va_list.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg_header_macro.h \
@@ -876,7 +866,6 @@ gcore/CMakeFiles/gcore.dir/gdal_misc.cpp.o: /Users/krodriguez/repos/knoten/minis
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/fcntl.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/limits.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/posix.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/socket.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stat.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/stdint.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/adjacent_find.h \
@@ -1658,7 +1647,6 @@ gcore/CMakeFiles/gcore.dir/gdal_misc.cpp.o: /Users/krodriguez/repos/knoten/minis
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/sys/stat.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/ctype.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/endian.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/errno.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/fcntl.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
@@ -1675,11 +1663,7 @@ gcore/CMakeFiles/gcore.dir/gdal_misc.cpp.o: /Users/krodriguez/repos/knoten/minis
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/stdlib.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/string.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/strings.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/select.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/socket.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/stat.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/time.h \
-  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/types.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/unistd.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/wasi/api.h \
@@ -1704,7 +1688,6 @@ gcore/CMakeFiles/gcore.dir/gdal_misc.cpp.o: /Users/krodriguez/repos/knoten/minis
   /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogr_srs_api.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_atomic_ops.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_conv.h \
-  /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_curl_priv.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_error.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_json.h \
   /Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_minixml.h \
@@ -7415,6 +7398,15 @@ gcore/CMakeFiles/gcore.dir/gdaldataset.cpp.o: /Users/krodriguez/repos/knoten/min
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/sys/stat.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/compat/time.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/ctype.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_asm.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_js.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_macros.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_types.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/emscripten.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/promise.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/version.h \
+  /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/wget.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/errno.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/features.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/limits.h \
@@ -42119,6 +42111,12 @@ gcore/CMakeFiles/gcore.dir/tilematrixset.cpp.o: /Users/krodriguez/repos/knoten/m
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalrasterblock.cpp:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/types.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/select.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/endian.h:
+
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalpython.cpp:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalproxypool.cpp:
@@ -42126,6 +42124,8 @@ gcore/CMakeFiles/gcore.dir/tilematrixset.cpp.o: /Users/krodriguez/repos/knoten/m
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalpamrasterband.cpp:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalpamproxydb.cpp:
+
+/Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalorienteddataset.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdal_priv_templates.hpp:
 
@@ -42175,8 +42175,6 @@ gcore/CMakeFiles/gcore.dir/tilematrixset.cpp.o: /Users/krodriguez/repos/knoten/m
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/alg/gdal_alg.h:
 
-/Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdaldrivermanager.cpp:
-
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdaldriver.cpp:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalpython.h:
@@ -42198,6 +42196,18 @@ gcore/CMakeFiles/gcore.dir/tilematrixset.cpp.o: /Users/krodriguez/repos/knoten/m
 /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ograpispy.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogr_p.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/wget.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_types.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_macros.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_js.h:
+
+/Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdaldrivermanager.cpp:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/set:
 
@@ -42259,25 +42269,13 @@ gcore/CMakeFiles/gcore.dir/tilematrixset.cpp.o: /Users/krodriguez/repos/knoten/m
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdal_rat.cpp:
 
-/Users/krodriguez/repos/knoten/miniset/external/gdal/port/cpl_curl_priv.h:
-
 /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogr_geos.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/ogr/ogrsf_frmts/geojson/libjson/linkhash.h:
 
 /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/include/proj.h:
 
-/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/types.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/time.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/socket.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/sys/select.h:
-
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/fcntl.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/endian.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/queue:
 
@@ -42308,20 +42306,6 @@ gcore/CMakeFiles/gcore.dir/tilematrixset.cpp.o: /Users/krodriguez/repos/knoten/m
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__format/container_adaptor.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__charconv/to_chars_floating_point.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/urlapi.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/system.h:
-
-/Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalorienteddataset.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/header.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/easy.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/curlver.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/curl.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdal_misc.cpp:
 
@@ -42510,8 +42494,6 @@ gcore/gdal_version_full/gdal_version.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__ranges/view_interface.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__utility/forward_like.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/options.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__utility/forward.h:
 
@@ -42826,6 +42808,8 @@ gcore/gdal_version_full/gdal_version.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__tuple/make_tuple_types.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__tree:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/promise.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/cstddef:
 
@@ -43261,6 +43245,8 @@ gcore/gdal_version_full/gdal_version.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__exception/terminate.h:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/em_asm.h:
+
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__type_traits/unwrap_ref.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__memory/align.h:
@@ -43424,6 +43410,8 @@ gcore/gdal_version_full/gdal_version.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/pstl_fill.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit/bit_ceil.h:
+
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/emscripten.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__bit/bit_cast.h:
 
@@ -43843,6 +43831,8 @@ port/cpl_config.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__functional/pointer_to_binary_function.h:
 
+/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/emscripten/version.h:
+
 /Users/krodriguez/miniforge3/envs/miniset/lib/clang/19/include/__stdarg___va_copy.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/ranges_partial_sort.h:
@@ -43965,15 +43955,11 @@ port/cpl_config.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__memory/allocator_arg_t.h:
 
-/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/bits/socket.h:
-
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/iter_swap.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/ranges_all_of.h:
 
 /Users/krodriguez/repos/knoten/miniset/external/gdal/gcore/gdalrescaledalphaband.cpp:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/websockets.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__type_traits/copy_cv.h:
 
@@ -44069,8 +44055,6 @@ port/cpl_config.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__stop_token/stop_token.h:
 
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/mprintf.h:
-
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/ranges_find_end.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/pstl_merge.h:
@@ -44092,8 +44076,6 @@ port/cpl_config.h:
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__algorithm/min_max_result.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__iterator/advance.h:
-
-/Users/krodriguez/miniforge3/envs/miniset/include/curl/multi.h:
 
 /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/__type_traits/copy_cvref.h:
 

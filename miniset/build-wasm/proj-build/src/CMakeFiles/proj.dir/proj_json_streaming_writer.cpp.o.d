@@ -795,4 +795,4 @@ src/CMakeFiles/proj.dir/proj_json_streaming_writer.cpp.o: \
   /Users/krodriguez/repos/knoten/miniset/external/PROJ/include/proj/nn.hpp \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/cassert \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/assert.h \
-  /Users/krodriguez/miniforge3/envs/miniset/include/sqlite3.h
+  /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/sqlite/include/sqlite3.h

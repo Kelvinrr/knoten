@@ -491,7 +491,6 @@ GDAL_EXTERNAL_OBJECTS = \
 "/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/hfa/CMakeFiles/gdal_HFA.dir/hfaopen.cpp.o" \
 "/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/hfa/CMakeFiles/gdal_HFA.dir/hfatype.cpp.o" \
 "/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/hfa/CMakeFiles/gdal_HFA.dir/hfa_overviews.cpp.o" \
-"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/http/CMakeFiles/gdal_HTTP.dir/httpdriver.cpp.o" \
 "/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/frmts/CMakeFiles/gdal_frmts.dir/gdalallregister.cpp.o" \
 "/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/CMakeFiles/ogrsf_frmts.dir/generic/ogrregisterall.cpp.o" \
 "/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/ogr/ogrsf_frmts/mem/CMakeFiles/ogr_MEM.dir/ogrmemdatasource.cpp.o" \
@@ -1061,7 +1060,6 @@ libgdal.a: frmts/hfa/CMakeFiles/gdal_HFA.dir/hfafield.cpp.o
 libgdal.a: frmts/hfa/CMakeFiles/gdal_HFA.dir/hfaopen.cpp.o
 libgdal.a: frmts/hfa/CMakeFiles/gdal_HFA.dir/hfatype.cpp.o
 libgdal.a: frmts/hfa/CMakeFiles/gdal_HFA.dir/hfa_overviews.cpp.o
-libgdal.a: frmts/http/CMakeFiles/gdal_HTTP.dir/httpdriver.cpp.o
 libgdal.a: frmts/CMakeFiles/gdal_frmts.dir/gdalallregister.cpp.o
 libgdal.a: ogr/ogrsf_frmts/CMakeFiles/ogrsf_frmts.dir/generic/ogrregisterall.cpp.o
 libgdal.a: ogr/ogrsf_frmts/mem/CMakeFiles/ogr_MEM.dir/ogrmemdatasource.cpp.o

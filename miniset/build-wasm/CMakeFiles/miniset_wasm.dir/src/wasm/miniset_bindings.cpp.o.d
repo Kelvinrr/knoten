@@ -879,6 +879,7 @@ CMakeFiles/miniset_wasm.dir/src/wasm/miniset_bindings.cpp.o: \
   /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/include/cpl_json.h \
   /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/include/ogr_spatialref.h \
   /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/include/ogr_srs_api.h \
+  /Users/krodriguez/repos/knoten/miniset/src/wasm/proj_wrapper.hpp \
   /Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/include/proj.h \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/iostream \
   /Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/include/c++/v1/fstream \

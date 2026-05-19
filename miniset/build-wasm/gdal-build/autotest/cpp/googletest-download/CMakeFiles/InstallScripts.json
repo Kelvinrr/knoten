@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/Users/krodriguez/repos/knoten/miniset/build-wasm/gdal-build/autotest/cpp/googletest-download/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

@@ -27,6 +27,8 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/ExternalProject/RepositoryInfo.txt.in"
   "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/ExternalProject/UpdateInfo.txt.in"
   "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/ExternalProject/cfgcmd.txt.in"
+  "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/ExternalProject/download.cmake.in"
+  "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/ExternalProject/extractfile.cmake.in"
   "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/ExternalProject/mkdirs.cmake.in"
   "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/ExternalProject/shared_internal_commands.cmake"
   "/Users/krodriguez/miniforge3/envs/miniset/share/cmake-4.3/Modules/FindGDAL.cmake"
@@ -54,6 +56,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.3.2/CMakeSystem.cmake"
   "gdal_external-prefix/tmp/gdal_external-mkdirs.cmake"
   "proj_external-prefix/tmp/proj_external-mkdirs.cmake"
+  "sqlite_external-prefix/tmp/sqlite_external-mkdirs.cmake"
   "/Users/krodriguez/repos/knoten/miniset/cmake/BuildWasmDependencies.cmake"
   "/Users/krodriguez/repos/knoten/miniset/cmake/FindCSMAPI.cmake"
   "/Users/krodriguez/repos/knoten/miniset/cmake/FindUSGSCSM.cmake"
@@ -69,6 +72,14 @@ set(CMAKE_MAKEFILE_OUTPUTS
 
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
+  "sqlite_external-prefix/tmp/sqlite_external-mkdirs.cmake"
+  "sqlite_external-prefix/src/sqlite_external-stamp/download-sqlite_external.cmake"
+  "sqlite_external-prefix/src/sqlite_external-stamp/verify-sqlite_external.cmake"
+  "sqlite_external-prefix/src/sqlite_external-stamp/extract-sqlite_external.cmake"
+  "sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-urlinfo.txt"
+  "sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-update-info.txt"
+  "sqlite_external-prefix/src/sqlite_external-stamp/sqlite_external-patch-info.txt"
+  "sqlite_external-prefix/tmp/sqlite_external-cfgcmd.txt"
   "proj_external-prefix/tmp/proj_external-mkdirs.cmake"
   "proj_external-prefix/src/proj_external-stamp/proj_external-source_dirinfo.txt"
   "proj_external-prefix/src/proj_external-stamp/proj_external-update-info.txt"
@@ -87,6 +98,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/miniset.dir/DependInfo.cmake"
+  "CMakeFiles/sqlite_external.dir/DependInfo.cmake"
   "CMakeFiles/proj_external.dir/DependInfo.cmake"
   "CMakeFiles/gdal_external.dir/DependInfo.cmake"
   "CMakeFiles/miniset_wasm.dir/DependInfo.cmake"

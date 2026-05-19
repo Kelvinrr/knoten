@@ -24,6 +24,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/krodriguez/repos/knoten/miniset/src/utils/coordinate_transforms.cpp" "CMakeFiles/miniset_wasm.dir/src/utils/coordinate_transforms.cpp.o" "gcc" "CMakeFiles/miniset_wasm.dir/src/utils/coordinate_transforms.cpp.o.d"
   "/Users/krodriguez/repos/knoten/miniset/src/utils/proj_wrapper.cpp" "CMakeFiles/miniset_wasm.dir/src/utils/proj_wrapper.cpp.o" "gcc" "CMakeFiles/miniset_wasm.dir/src/utils/proj_wrapper.cpp.o.d"
   "/Users/krodriguez/repos/knoten/miniset/src/wasm/miniset_bindings.cpp" "CMakeFiles/miniset_wasm.dir/src/wasm/miniset_bindings.cpp.o" "gcc" "CMakeFiles/miniset_wasm.dir/src/wasm/miniset_bindings.cpp.o.d"
+  "/Users/krodriguez/repos/knoten/miniset/src/wasm/proj_wrapper.cpp" "CMakeFiles/miniset_wasm.dir/src/wasm/proj_wrapper.cpp.o" "gcc" "CMakeFiles/miniset_wasm.dir/src/wasm/proj_wrapper.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

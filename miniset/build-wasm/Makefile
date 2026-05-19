@@ -185,6 +185,19 @@ miniset/fast:
 .PHONY : miniset/fast
 
 #=============================================================================
+# Target rules for targets named sqlite_external
+
+# Build rule for target.
+sqlite_external: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sqlite_external
+.PHONY : sqlite_external
+
+# fast build rule for target.
+sqlite_external/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sqlite_external.dir/build.make CMakeFiles/sqlite_external.dir/build
+.PHONY : sqlite_external/fast
+
+#=============================================================================
 # Target rules for targets named proj_external
 
 # Build rule for target.
@@ -652,6 +665,30 @@ src/wasm/miniset_bindings.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniset_wasm.dir/build.make CMakeFiles/miniset_wasm.dir/src/wasm/miniset_bindings.cpp.s
 .PHONY : src/wasm/miniset_bindings.cpp.s
 
+src/wasm/proj_wrapper.o: src/wasm/proj_wrapper.cpp.o
+.PHONY : src/wasm/proj_wrapper.o
+
+# target to build an object file
+src/wasm/proj_wrapper.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniset_wasm.dir/build.make CMakeFiles/miniset_wasm.dir/src/wasm/proj_wrapper.cpp.o
+.PHONY : src/wasm/proj_wrapper.cpp.o
+
+src/wasm/proj_wrapper.i: src/wasm/proj_wrapper.cpp.i
+.PHONY : src/wasm/proj_wrapper.i
+
+# target to preprocess a source file
+src/wasm/proj_wrapper.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniset_wasm.dir/build.make CMakeFiles/miniset_wasm.dir/src/wasm/proj_wrapper.cpp.i
+.PHONY : src/wasm/proj_wrapper.cpp.i
+
+src/wasm/proj_wrapper.s: src/wasm/proj_wrapper.cpp.s
+.PHONY : src/wasm/proj_wrapper.s
+
+# target to generate assembly for a file
+src/wasm/proj_wrapper.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniset_wasm.dir/build.make CMakeFiles/miniset_wasm.dir/src/wasm/proj_wrapper.cpp.s
+.PHONY : src/wasm/proj_wrapper.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -667,6 +704,7 @@ help:
 	@echo "... test"
 	@echo "... gdal_external"
 	@echo "... proj_external"
+	@echo "... sqlite_external"
 	@echo "... miniset"
 	@echo "... miniset_wasm"
 	@echo "... src/core/math.o"
@@ -717,6 +755,9 @@ help:
 	@echo "... src/wasm/miniset_bindings.o"
 	@echo "... src/wasm/miniset_bindings.i"
 	@echo "... src/wasm/miniset_bindings.s"
+	@echo "... src/wasm/proj_wrapper.o"
+	@echo "... src/wasm/proj_wrapper.i"
+	@echo "... src/wasm/proj_wrapper.s"
 .PHONY : help
 
 

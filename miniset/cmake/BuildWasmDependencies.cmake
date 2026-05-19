@@ -13,12 +13,47 @@ set(WASM_DEPS_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external")
 set(WASM_DEPS_INSTALL_DIR "${CMAKE_CURRENT_BINARY_DIR}/wasm-deps")
 
 # ==============================================================================
+# SQLite3 External Project (custom build with SQLITE_THREADSAFE=0)
+# ==============================================================================
+
+set(SQLITE_VERSION "3450100")
+set(SQLITE_INSTALL_DIR "${WASM_DEPS_INSTALL_DIR}/sqlite")
+
+ExternalProject_Add(sqlite_external
+    URL "https://www.sqlite.org/2024/sqlite-autoconf-${SQLITE_VERSION}.tar.gz"
+    SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/sqlite-src"
+    BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}/sqlite-build"
+    CONFIGURE_COMMAND ""
+    BUILD_COMMAND ${CMAKE_C_COMPILER}
+        -DSQLITE_THREADSAFE=0
+        -DSQLITE_DISABLE_LFS
+        -DSQLITE_ENABLE_FTS3
+        -DSQLITE_ENABLE_FTS3_PARENTHESIS
+        -DSQLITE_ENABLE_JSON1
+        -DSQLITE_ENABLE_NORMALIZE
+        -O2
+        -c <SOURCE_DIR>/sqlite3.c
+        -o sqlite3.o
+    COMMAND ${CMAKE_AR} rcs libsqlite3.a sqlite3.o
+    INSTALL_COMMAND ${CMAKE_COMMAND} -E make_directory ${SQLITE_INSTALL_DIR}/lib
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${SQLITE_INSTALL_DIR}/include
+    COMMAND ${CMAKE_COMMAND} -E copy libsqlite3.a ${SQLITE_INSTALL_DIR}/lib/
+    COMMAND ${CMAKE_COMMAND} -E copy <SOURCE_DIR>/sqlite3.h ${SQLITE_INSTALL_DIR}/include/
+    COMMAND ${CMAKE_COMMAND} -E copy <SOURCE_DIR>/sqlite3ext.h ${SQLITE_INSTALL_DIR}/include/
+    BUILD_BYPRODUCTS
+        ${SQLITE_INSTALL_DIR}/lib/libsqlite3.a
+        ${SQLITE_INSTALL_DIR}/include/sqlite3.h
+    INSTALL_DIR ${SQLITE_INSTALL_DIR}
+)
+
+# ==============================================================================
 # PROJ External Project
 # ==============================================================================
 
 set(PROJ_INSTALL_DIR "${WASM_DEPS_INSTALL_DIR}/proj")
 
 ExternalProject_Add(proj_external
+    DEPENDS sqlite_external
     SOURCE_DIR "${WASM_DEPS_SOURCE_DIR}/proj"
     BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}/proj-build"
     BUILD_COMMAND ${CMAKE_MAKE_PROGRAM} -j4
@@ -26,6 +61,8 @@ ExternalProject_Add(proj_external
         -DCMAKE_MAKE_PROGRAM=${CMAKE_MAKE_PROGRAM}
         -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
         -DCMAKE_BUILD_TYPE=Release
+        -DCMAKE_C_FLAGS=-fexceptions
+        -DCMAKE_CXX_FLAGS=-fexceptions
         -DCMAKE_INSTALL_PREFIX=${PROJ_INSTALL_DIR}
         -DBUILD_SHARED_LIBS=OFF
         -DENABLE_TIFF=OFF
@@ -39,6 +76,8 @@ ExternalProject_Add(proj_external
         -DBUILD_GIE=OFF
         -DBUILD_PROJ=OFF
         -DBUILD_PROJINFO=OFF
+        -DSQLITE3_INCLUDE_DIR=${SQLITE_INSTALL_DIR}/include
+        -DSQLITE3_LIBRARY=${SQLITE_INSTALL_DIR}/lib/libsqlite3.a
     BUILD_BYPRODUCTS
         ${PROJ_INSTALL_DIR}/lib/libproj.a
         ${PROJ_INSTALL_DIR}/include/proj.h
@@ -53,23 +92,6 @@ ExternalProject_Add(proj_external
 
 set(GDAL_INSTALL_DIR "${WASM_DEPS_INSTALL_DIR}/gdal")
 
-# Create a CURL configuration file that GDAL can use
-# Get the actual Emscripten sysroot include path
-get_filename_component(EMSCRIPTEN_SYSROOT "${CMAKE_C_COMPILER}" DIRECTORY)
-get_filename_component(EMSCRIPTEN_SYSROOT "${EMSCRIPTEN_SYSROOT}/../lib/emscripten-3.1.58/cache/sysroot/include" ABSOLUTE)
-
-file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/CURLConfig.cmake" "
-if(NOT TARGET CURL::libcurl)
-    add_library(CURL::libcurl INTERFACE IMPORTED)
-    set_target_properties(CURL::libcurl PROPERTIES
-        INTERFACE_LINK_LIBRARIES \"-lfetch\"
-    )
-endif()
-set(CURL_FOUND TRUE)
-set(CURL_LIBRARIES \"-lfetch\")
-set(CURL_VERSION_STRING \"8.0.0\")
-")
-
 ExternalProject_Add(gdal_external
     DEPENDS proj_external
     SOURCE_DIR "${WASM_DEPS_SOURCE_DIR}/gdal"
@@ -79,6 +101,8 @@ ExternalProject_Add(gdal_external
         -DCMAKE_MAKE_PROGRAM=${CMAKE_MAKE_PROGRAM}
         -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
         -DCMAKE_BUILD_TYPE=Release
+        -DCMAKE_C_FLAGS=-fexceptions
+        -DCMAKE_CXX_FLAGS=-fexceptions
         -DCMAKE_INSTALL_PREFIX=${GDAL_INSTALL_DIR}
         -DBUILD_SHARED_LIBS=OFF
         -DGDAL_BUILD_OPTIONAL_DRIVERS=OFF
@@ -91,10 +115,9 @@ ExternalProject_Add(gdal_external
         -DGDAL_USE_PROJ=ON
         -DPROJ_INCLUDE_DIR=${PROJ_INSTALL_DIR}/include
         -DPROJ_LIBRARY=${PROJ_INSTALL_DIR}/lib/libproj.a
-        -DGDAL_USE_CURL=ON
-        -DCURL_DIR=${CMAKE_CURRENT_BINARY_DIR}
-        -DCMAKE_PREFIX_PATH=${CMAKE_CURRENT_BINARY_DIR}
-        -DGDAL_ENABLE_DRIVER_HTTP=ON
+        -DACCEPT_MISSING_SQLITE3_MUTEX_ALLOC=ON  # Critical: Allow GDAL to use SQLite without mutex
+        -DGDAL_USE_CURL=OFF  # Disable CURL to avoid dependency issues
+        -DGDAL_ENABLE_DRIVER_HTTP=OFF  # Disable HTTP driver
         -DGDAL_USE_HDF4=OFF
         -DGDAL_USE_HDF5=OFF
         -DGDAL_USE_NETCDF=OFF

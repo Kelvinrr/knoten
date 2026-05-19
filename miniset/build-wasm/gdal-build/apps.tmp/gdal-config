@@ -1,12 +1,12 @@
 #!/bin/sh
-CONFIG_LIBS="-L/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/lib -lgdal -L/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten -L/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/lib -lz -lfetch -lproj"
+CONFIG_LIBS="-L/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/lib -lgdal -L/Users/krodriguez/miniforge3/envs/miniset/lib/emscripten-3.1.58/cache/sysroot/lib/wasm32-emscripten -L/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/proj/lib -lz -lproj"
 CONFIG_DEP_LIBS=""
 CONFIG_PREFIX="/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal"
 CONFIG_CFLAGS="-I/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/include"
 CONFIG_DATA="/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/share/gdal"
 CONFIG_VERSION="3.8.5dev"
 CONFIG_GNM_ENABLED=yes
-CONFIG_FORMATS="GTIFF MEM vrt Derived HFA HTTP MEM geojson TAB Shape KML VRT"
+CONFIG_FORMATS="GTIFF MEM vrt Derived HFA MEM geojson TAB Shape KML VRT"
 CONFIG_PLUGINDIR="/Users/krodriguez/repos/knoten/miniset/build-wasm/wasm-deps/gdal/lib/gdalplugins"
 usage()
 
